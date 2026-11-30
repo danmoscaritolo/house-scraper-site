@@ -2104,10 +2104,7 @@ header.pt .pl-sug button.out{opacity:0;transform:translateY(4px)}
 html[data-still] .on-home .pl-planw,html[data-still] .pl-plan>.pl-peg,html[data-still] .pl-home .pl-hsrch,html[data-still] .pl-home .pl-chips,html[data-still] .pl-home .pl-hfoot,html[data-still] .pl-kick.kick-in span{animation:none}
 html[data-still] .pl-kick.kick-in span{opacity:1}
 
-/* Budget: the short answer under step 1 (30 Nov) */
-.bx-quick .bx-qa{border:1px solid var(--hair);border-radius:14px;padding:16px 18px;background:var(--sheet)}
-.bx-qa-l{font-size:17px;line-height:1.45;margin:0 0 8px}.bx-qa-l b{font-weight:600}
-.bx-qa-s{margin:6px 0 0;color:var(--slate);font-size:14px}.bx-qa-s a{color:var(--hi-t);margin-left:6px}
+.pt-key{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-size:12.5px}.pt-key i{display:inline-block;width:11px;height:11px;border-radius:2px}.pt-key i.est{border:1.5px dashed;background:rgba(127,140,230,.28)}
 </style></head><body>
 <header class="top"><div class="top-in">
 <div class="sb-head"><button type="button" class="pt-logo top-logo" data-tab="market" aria-label="Plotted, home"><svg class="pl-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10.5 23.5 5.5 27 25 8 27.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 10.5 27 25" stroke="currentColor" stroke-width="1" stroke-dasharray="1.6 2.2" opacity=".55"/><circle cx="23.5" cy="5.5" r="4" class="pl-dot"/></svg><span class="pl-word">plotted</span></button><button type="button" class="sbBtn" id="sbBtn" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 2.5v11" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
@@ -2354,7 +2351,7 @@ html[data-still] .pl-kick.kick-in span{opacity:1}
  <header class="bx-top">
   <h2 class="sec">Buy or rent, on your numbers</h2>
   <p class="lede">Four steps: what you can borrow, the home, the loan, then buying against renting for every year of the loan. Shorthand like 250k or 1.2m works. Nothing leaves this browser.</p>
-  <aside class="bx-legal" role="note"><b>A calculator, not advice.</b> It shows what happens to your money under the assumptions on this page, all of which you can change. It doesn't know your full situation and doesn't recommend any property, loan or lender. Results are estimates, not a forecast or a lender's assessment. Don't rely on them to make a decision: get advice from a licensed financial adviser first. Step 4 can show amounts in future dollars (as they'd actually be paid) or today's dollars (scaled back by inflation); the result and net worth are always also given in today's dollars. <span class="bx-legal-a"><button type="button" class="bx-link" id="bxPrint">Print or save as PDF</button><a href="terms.html">Terms of use</a></span></aside>
+  <aside class="bx-legal" role="note"><b>A calculator, not advice.</b> It shows what happens to your money under the assumptions on this page, all of which you can change. It doesn't know your full situation and doesn't recommend any property, loan or lender. Results are estimates, not a forecast or a lender's assessment. Don't rely on them to make a decision: get advice from a licensed financial adviser first. Step 4 shows amounts in today's dollars (future amounts scaled back by living costs growth, so they compare with money now); you can switch to future dollars, and the result and net worth are always also given in today's dollars. <span class="bx-legal-a"><button type="button" class="bx-link" id="bxPrint">Print or save as PDF</button><a href="terms.html">Terms of use</a></span></aside>
  </header>
 
  <section class="bx-step" aria-label="Your money">
@@ -2378,8 +2375,6 @@ html[data-still] .pl-kick.kick-in span{opacity:1}
    <div class="bx-panel" id="bxCap" aria-live="polite"></div>
   </div>
  </section>
-
- <section class="bx-step bx-quick" id="bxQuick" aria-label="The short answer" hidden></section>
 
  <div id="bxRest" hidden>
  <section class="bx-step" aria-label="The home">
@@ -2432,7 +2427,7 @@ html[data-still] .pl-kick.kick-in span{opacity:1}
  <section class="bx-step" aria-label="Buy or rent, year by year">
   <div class="bx-rail"><span class="bx-n">4</span><h3 id="bx4T">Buy or rent, year by year</h3><p id="bx4P">Drag the year to see where each choice leaves you.</p>
    <div class="seg bx-dol" id="bxDol" role="group" aria-label="Show amounts in"><button data-dol="future" aria-pressed="true">Future dollars</button><button data-dol="today" aria-pressed="false">Today's dollars</button></div>
-   <p class="bx-dolnote">Future dollars: the amounts as they'd actually be paid or held. Today's dollars: scaled back by inflation, to compare with money now. <span class="i" tabindex="0" data-tip="Future dollars show what you'd actually have: a home bought for $1m that grows 2% a year is worth about $1.81m after 30 years. Today's dollars take inflation off, so they compare with what money buys now: at 3% inflation that $1.81m is about $0.75m in today's money, less than you paid, because the home grew more slowly than prices in general. Both are right; they answer different questions. The comparison between buying and the alternative comes out the same way round in either.">i</span></p></div>
+   <p class="bx-dolnote">Future dollars: the amounts as they'd actually be paid or held. Today's dollars (the default): scaled back by how fast living costs rise, to compare with money now. <span class="i" tabindex="0" data-tip="Future dollars show what you'd actually have: a home bought for $1m that grows 2% a year is worth about $1.81m after 30 years. Today's dollars take inflation off, so they compare with what money buys now: at 3% inflation that $1.81m is about $0.75m in today's money, less than you paid, because the home grew more slowly than prices in general. Both are right; they answer different questions. The comparison between buying and the alternative comes out the same way round in either.">i</span></p></div>
   <div>
    <div class="bx-year">
     <button class="pbtn" id="bxPlay" aria-pressed="false" aria-label="Play through the years"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path id="bxPlayIco" d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg></button>
@@ -2457,7 +2452,8 @@ html[data-still] .pl-kick.kick-in span{opacity:1}
  <label class="ar" id="gCustL" hidden><span class="lt">Custom growth</span><input id="gCust" type="number" step="0.25" value="4"> %</label>
  <label class="ar"><span class="lt">Rental increase</span><input id="rentG" type="number" step="0.25"> % <span class="i" tabindex="0" data-tip="How much rent goes up each year. Sydney rents rose faster than this from 2021 to 2026, but closer to 3 to 4% a year over the long run.">i</span></label>
  <label class="ar"><span class="lt">Wage growth</span><input id="wageG" type="number" step="0.25"> % <span class="i" tabindex="0" data-tip="How much your pay rises each year. Australian wages have grown about 3% a year over the long run, roughly in line with inflation; set it higher if you expect promotions or pay rises above that.">i</span></label>
-   <label class="ar"><span class="lt">Inflation</span><input id="costG" type="number" step="0.25"> % <span class="i" tabindex="0" data-tip="How fast prices rise in general: your living costs and the home's running costs (rates, insurance, upkeep) go up at this rate each year. The loan repayment stays fixed. It is also the rate used to turn future dollars into today's dollars.">i</span></label>
+   <label class="ar"><span class="lt">Living costs growth</span><input id="costG" type="number" step="0.25"> % <span class="i" tabindex="0" data-tip="How fast your everyday living costs rise each year (groceries, bills, transport). It is also the rate used to turn future dollars into today's dollars, so a today's-dollar figure means what that money would buy for you now.">i</span></label>
+ <label class="ar"><span class="lt">Running costs growth</span><input id="runG" type="number" step="0.25"> % <span class="i" tabindex="0" data-tip="How fast the home's running costs rise each year: council rates, insurance, strata and upkeep. The loan repayment stays fixed.">i</span></label>
  <label class="ar"><span class="lt">Savings rate</span><input id="invR" type="number" step="0.25"> % <span class="i" tabindex="0" id="invTip" data-tip="">i</span></label>
  <h4>Costs of owning</h4>
  <label>Maintenance, houses (% of value)<input data-a="maint_house" data-pct type="number" step="0.1"></label>
@@ -2651,7 +2647,7 @@ function buyRent(p,rw,unit,g,{years=30}={}){const d=duty(p);let L,dep,lmi=0,own=
  const pl=mine()?planAt(p):null;
  if(pl&&pl.ok){L=pl.L;dep=pl.dep;lmi=pl.lmi;own=true;}else{dep=p*A.deposit;L=p-dep;}
  const cashUsed=dep+d+A.buy_costs,R=L*pmt(A.mortgage_rate,BB.term_years),O0=ownPM(p,unit),Rt0=rw*52/12;
- const ro=Math.pow(1+netReturn(),1/12)-1,gm=Math.pow(1+g,1/12)-1,rg=Math.pow(1+A.rent_growth,1/12)-1,cg=Math.pow(1+A.cost_growth,1/12)-1,ri=A.mortgage_rate/12;
+ const ro=Math.pow(1+netReturn(),1/12)-1,gm=Math.pow(1+g,1/12)-1,rg=Math.pow(1+A.rent_growth,1/12)-1,cg=Math.pow(1+(A.run_growth??A.cost_growth),1/12)-1,ri=A.mortgage_rate/12;
  let val=p,bal=L,D=-cashUsed,O=O0,Rt=Rt0,prin=0;const out=[val*(1-A.sell_pct)-bal+D];
  for(let m=1;m<=years*12;m++){val*=1+gm;let pay=0;if(bal>0){const it=bal*ri;pay=Math.min(R,bal+it);bal=bal+it-pay;if(m<=12)prin+=pay-it;}
   D=D*(1+ro)+(Rt-pay-O);O*=1+cg;Rt*=1+rg;if(m%12===0)out.push(val*(1-A.sell_pct)-Math.max(0,bal)+D);}
@@ -3244,7 +3240,7 @@ function planChip(){const c=$("mbud"),on=metric==="afford"||metric==="rent";c.hi
  const inp=$("mbudIn");if(inp){const v=rent?B.own_rent:B.map_price;if(document.activeElement!==inp)inp.value=v>0?Math.round(v).toLocaleString("en-AU"):"";mbudW(inp);}
  if(!rent&&!own){const p=maxP&&maxP.price>0?maxP.price:null;$("mbudV").textContent=p?money(p):"Not set";$("mbudE").textContent=p?"Change in Your budget →":"Set it in Your budget →";}}
 function planUI(){planChip();bxUI();}
-A.rent_growth=A.rent_growth??.035;A.cost_growth=A.cost_growth??.03;A.wage_growth=A.wage_growth??.03;A.let_pct=A.let_pct??.10;A.land_house=A.land_house??.65;A.land_unit=A.land_unit??.25;let gSrc="auto",gCust=.04;
+A.rent_growth=A.rent_growth??.035;A.cost_growth=A.cost_growth??.03;A.run_growth=A.run_growth??.03;A.wage_growth=A.wage_growth??.03;A.let_pct=A.let_pct??.10;A.land_house=A.land_house??.65;A.land_unit=A.land_unit??.25;let gSrc="auto",gCust=.04;
 function growthChoice(){const unit=seg==="unit",syd=Math.min(mkt(mreg(),seg).cagr_10y||.04,A.growth_cap),r=sel?rowFor(sel):null,sg=r?growth(r):null;
  const opts=[["sydney",`${mregName().replace(/^r/,"R")} ${unit?"units":"houses"}, last 10 years (${pct(syd,1)})`,syd]];if(r&&sg!=null)opts.unshift(["suburb",`${title(sel)} expected (${pct(sg,1)})`,sg]);opts.push(["custom","Your own figure",gCust]);
  const pick=gSrc==="auto"?opts[0][0]:opts.some(o=>o[0]===gSrc)?gSrc:opts[0][0];return{opts,pick,g:opts.find(o=>o[0]===pick)[2]};}
@@ -3342,7 +3338,7 @@ const ownRentPW=()=>B.own_rent||0,rentW=i=>{i.style.width=Math.max(4,(i.value||"
 // Live in it: buy the home, or keep paying the rent you pay now (step 1; $0 means you just save). Investment: buy it and let it out,
 // or don't buy; either way you keep paying your own rent. The extra each month sits in an offset; anything else left over is saved at the after-tax rate.
 function bxSim(g,exIn){const pl=maxP,unit=seg==="unit",inv=isInv(),N=BB.term_years,ex=exIn??(B.extra||0);
- // Monthly: loan, offset, property value, investment returns. Once a year: pay rises with wage growth, living and running costs with inflation, rents with rent growth.
+ // Monthly: loan, offset, property value, investment returns. Once a year: pay rises with wage growth, living costs and running costs with their own growth rates, rents with rent growth.
  const ro=Math.pow(1+netReturn(),1/12)-1,gm=Math.pow(1+g,1/12)-1,rgy=A.rent_growth,cgy=A.cost_growth,wgy=A.wage_growth??A.cost_growth,ri=A.mortgage_rate/12;
  const mtr=marginal(Math.max(B.inc1||0,B.inc2||0)),debts=B.debts_pm||0,basis=pl.price+pl.duty+A.buy_costs,land=unit?A.land_unit:A.land_house;
  let take=netPM(),liv=livingPM(),O=ownPM(pl.price,unit),Rt=compRent().pw*52/12,Ro=inv?ownRentPW()*52/12:0,val=pl.price,bal=pl.L,off=0+Math.max(0,cashAvail()-pl.dep-pl.duty-A.buy_costs);
@@ -3367,13 +3363,13 @@ function bxSim(g,exIn){const pl=maxP,unit=seg==="unit",inv=isInv(),N=BB.term_yea
   off+=x;invA+=rA+(sB-x);invB+=rB+sR;goneB+=deadB;goneR+=cashR;
   if(bal===0&&off>0){invA+=off;off=0;}   // loan gone: the offset moves into investments
   val*=1+gm;
-  if(m%12===0){FK.forEach(k=>S[k].push(acc[k]/12));zero();take*=1+wgy;liv*=1+cgy;O*=1+cgy;cpi*=1+cgy;Rt*=1+rgy;Ro*=1+rgy;snap();}}   // flows: average month of each year
+  if(m%12===0){FK.forEach(k=>S[k].push(acc[k]/12));zero();take*=1+wgy;liv*=1+cgy;O*=1+(A.run_growth??cgy);cpi*=1+cgy;Rt*=1+rgy;Ro*=1+rgy;snap();}}   // flows: average month of each year
  // The model runs in future dollars (the amounts as they'd actually be paid or held). "Today's dollars" scales year y back
  // by inflation, (1+inflation)^y, so it compares with money now. The headline figures always show both (ASIC generic calculator
  // condition: amounts 2+ years out in today's dollars). S.dfl converts: today = future / dfl^y.
  const dfl=1+cgy;S.dfl=dfl;S.today=bxDol==="today";if(S.today)for(const k of Object.keys(S))if(Array.isArray(S[k]))S[k]=S[k].map((v,i)=>v/Math.pow(dfl,i));
  S.done=done;S.N=N;S.gf=take0>0?grossPA()/12/take0:1;S.dep=pl.dep-pl.lmi;return S;}
-let bxDol=store.get("hs_dol")==="today"?"today":"future";   // Dan, 25 Nov: future dollars by default, toggle for today's
+let bxDol=store.get("hs_dol")==="future"?"future":"today";   // Dan, 30 Nov: today's dollars by default (was future, 25 Nov)
 const dolWord=()=>bxDol==="today"?"in today's dollars":"in future dollars",toToday=(v,y)=>SIM&&!SIM.m.today?v/Math.pow(SIM.m.dfl,y):v;
 let SIM=null,bxYr=10,bxK="nw",bxLay=(()=>{try{return localStorage.getItem("hs_lay")==="2"?2:1;}catch(e){return 1;}})(),bxTimer=null;
 function bxStop(){if(bxTimer){clearInterval(bxTimer);bxTimer=null;}const b=$("bxPlay");if(b){b.setAttribute("aria-pressed","false");$("bxPlayIco").setAttribute("d","M3 1.5v11l9-5.5z");}}
@@ -3387,9 +3383,9 @@ function bxUI(){const cap=$("bxCap"),has=!!(ML&&maxP&&maxP.price>0);
  const inv=isInv();for(const id of["fhbLbl","schemeLbl"]){const off=inv||(id==="schemeLbl"&&!B.fhb);$(id).classList.toggle("dis",off);$(id).querySelector("input").disabled=off;}
  document.querySelectorAll("[data-use]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.use===(inv?"inv":"live")));
  document.querySelectorAll(".seg button[data-seg]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.seg===seg));
- $("bxRest").hidden=!has;if(!has&&$("bxQuick"))$("bxQuick").hidden=true;
+ $("bxRest").hidden=!has;
  if(!ML||!maxP){cap.innerHTML=`<p class="bx-hint">${B.cash!=null&&!grossPA()?"Add your income too, so the loan you could service can be worked out.":"Add your cash and income to see what you could borrow."}</p><button class="bx-link" id="bxEx">Try it with example numbers</button>`;
-  $("bxEx").addEventListener("click",()=>{Object.assign(B,{cash:300000,buffer:0,inc1:150000,inc2:100000,price:null,own_rent:600});save();fillInputs();all();});SIM=null;if($("bxQuick"))$("bxQuick").hidden=true;return;}
+  $("bxEx").addEventListener("click",()=>{Object.assign(B,{cash:300000,buffer:0,inc1:150000,inc2:100000,price:null,own_rent:600});save();fillInputs();all();});SIM=null;return;}
  const unit=seg==="unit",noun=unit?"unit":"house",mx=maxP.max,ch=maxP;
  // ---- 1. capacity
  const cashL=cashLoan(),incL=ML.bw.loan,byCash=ML.by!=="income";
@@ -3443,7 +3439,7 @@ function bxUI(){const cap=$("bxCap"),has=!!(ML&&maxP&&maxP.price>0);
   $("rentNote").textContent=cr.own?"Your figure.":cr.y?`Typical for a ${money(ch.price)} ${noun}${cr.sub?` in ${title(sel)}`:""}: a ${pct(cr.y,1)} yield. Type your own to change it.`:"";}
  if(document.activeElement!==$("ownRent"))$("ownRent").value=B.own_rent==null?"":Math.round(B.own_rent).toLocaleString("en-AU");
  $("gSrc").innerHTML=gc.opts.map(o=>`<option value="${o[0]}">${esc(o[1])}</option>`).join("");$("gSrc").value=gc.pick;$("gCustL").hidden=gc.pick!=="custom";
- for(const[id,k]of[["rentG","rent_growth"],["costG","cost_growth"],["wageG","wage_growth"],["invR","opportunity_rate"]])if(document.activeElement!==$(id))$(id).value=+(A[k]*100).toFixed(2);
+ for(const[id,k]of[["rentG","rent_growth"],["costG","cost_growth"],["runG","run_growth"],["wageG","wage_growth"],["invR","opportunity_rate"]])if(document.activeElement!==$(id))$(id).value=+(A[k]*100).toFixed(2);
  $("invTip").dataset.tip=`Cash not spent on property, and whatever is left over each month, is assumed to sit in savings earning ${pct(A.opportunity_rate,1)} a year. Interest is taxed every year at the lower earner's marginal rate (${pct(invTax(),0)} here), so it's ${pct(netReturn(),1)} after tax. A home you live in pays no capital gains tax.`;
  SIM={m:bxSim(gc.g),lo:bxSim(gc.g-.02),hi:bxSim(gc.g+.02),g:gc.g};
  const y=$("bxY");y.max=N;if(bxYr>N)bxYr=N;y.value=bxYr;
@@ -3455,19 +3451,7 @@ function bxUI(){const cap=$("bxCap"),has=!!(ML&&maxP&&maxP.price>0);
  if(M.done)marks.push([Math.min(N,Math.ceil(M.done/12)),"Loan fully paid off"]);
  $("bxTicks").innerHTML=Array.from({length:Math.floor(N/5)+1},(_,i)=>i*5).map(v=>`<span style="left:${v/N*100}%">${v?v+" yrs":"Today"}</span>`).join("")+marks.filter(m=>m[0]!=null).map(([yy,l])=>`<em data-y="${yy}" data-tip="Year ${yy}: ${esc(l)}. Click to jump here." style="left:${yy/N*100}%"></em>`).join("");
  $("bxMarks").innerHTML=marks.filter(m=>m[0]==null).map(([,l])=>`<span class="none">${l}</span>`).join("");
- bxQuick(first(M.nwB,M.nwR));
  bxYear();}
-// The short answer under step 1 (Dan, 30 Nov): what you could buy, and where buying leaves you after 10 years,
-// before the four steps. Same simulation as step 4; the steps below change it.
-function bxQuick(over){const el=$("bxQuick");if(!el)return;const M=SIM&&SIM.m;if(!M||!maxP){el.hidden=true;return;}
- const N=M.N,Y=Math.min(10,N),d=M.nwB[Y]-M.nwR[Y],SD=sides(),inv=isInv(),alt=SD.r?(inv?"renting and saving":"renting"):"saving instead",
-  td=!M.today&&Y>=2?toToday(d,Y):d,lim=maxP.max&&maxP.max.price;
- el.hidden=false;
- el.innerHTML=`<div class="bx-rail"><span class="bx-n">→</span><h3>The short answer</h3><p>From your numbers above. The steps below let you change the home, the loan and the assumptions.</p></div>
-  <div class="bx-qa"><p class="bx-qa-l">You could buy up to <b class="num">${money(lim||maxP.price)}</b>.</p>
-  <p class="bx-qa-l">Buying a <b class="num">${money(maxP.price)}</b> ${seg==="unit"?"unit":"house"}${inv?" to rent out":""}, after ${Y} years you'd be <b class="${d>=0?"pos":"neg"} num">${fM(Math.abs(td))} ${d>=0?"ahead of":"behind"}</b> ${alt} (in today's dollars, at ${pct(SIM.g,1)} price growth).</p>
-  <p class="bx-qa-s">${over?`Buying ${over<=Y?"pulls ahead":"would pull ahead"} on net worth in year ${over}.`:`${SD.b} stays ahead for all ${N} years at these assumptions.`} <a href="#" id="bxQgo">See it year by year</a></p></div>`;
- $("bxQgo").onclick=e=>{e.preventDefault();const t=document.querySelector('#tabBudget [aria-label="Buy or rent, year by year"]')||$("bxVerdict");t&&t.scrollIntoView({behavior:"smooth",block:"start"});};}
 // the parts that follow the year slider: label, verdict, cards and chart
 function bxYear(){if(!SIM)return;const M=SIM.m,N=M.N,Y=Math.min(bxYr,N),inv=isInv(),SD=sides(),A_=SD.a,B_=SD.b,thisYear=new Date().getFullYear();
  $("bxYL").innerHTML=`${Y?`After ${Y} year${Y>1?"s":""}`:"Today"}<small>${Y?thisYear+Y:"before any repayments"}</small>`;
@@ -3497,13 +3481,13 @@ function bxYear(){if(!SIM)return;const M=SIM.m,N=M.N,Y=Math.min(bxYr,N),inv=isIn
  let h=`<div class="sb-h"><div>${A_}<small>${fM(maxP.price)} ${seg==="unit"?"unit":"house"}, ${fM(maxP.L)} loan</small></div><div></div><div>${B_}<small>${SD.r?`$${Math.round(B.own_rent).toLocaleString("en-AU")} a week rent to start${inv?", cash saved":""}`:inv?"keep the cash in savings":"no rent, save the rest"}</small></div></div>
   <div class="sb-key"><span><i style="background:${CK.take}"></i>Kept or saved</span><span><i style="background:${CK.ret}"></i>Interest earned</span><span><i style="background:${CK.off}"></i>Offset</span><span><i style="background:${CK.prin}"></i>Pays off the loan</span><span><i style="background:${CK.int}"></i>Interest or rent</span><span><i style="background:${CK.run}"></i>Running costs</span><span><i style="background:${CK.liv}"></i>Living costs</span><span><i style="background:${CK.growth}"></i>Price growth</span><span><i style="background:${CK.tax}"></i>Tax</span><span class="hint">Hover a bar for amounts</span></div>
   <div class="sb-g"><span>Cash flow · ${Y?`year ${Y}${M.done&&Math.ceil(M.done/12)===Y?`, loan paid off in month ${M.done-(Y-1)*12}`:""}`:`nothing yet, move the year`}</span><span class="seg" role="group" aria-label="Monthly or yearly"><button data-per="m" aria-pressed="${bxPer==="m"}">Monthly</button><button data-per="y" aria-pressed="${bxPer==="y"}">Yearly</button></span></div>`;
- h+=row("+","Take-home pay",`Pay after tax, ${pw}. Before tax it's ${fm(gross)}; the grey part of the bar is income tax and Medicare. ${M.today?`In today's dollars: it grows only if wage growth (${pct(A.wage_growth,1)}) beats inflation (${pct(A.cost_growth,1)}).`:`In future dollars: it rises ${pct(A.wage_growth,1)} a year with wage growth.`}`,pay,pay,gross);
+ h+=row("+","Take-home pay",`Pay after tax, ${pw}. Before tax it's ${fm(gross)}; the grey part of the bar is income tax and Medicare. ${M.today?`In today's dollars: it grows only if wage growth (${pct(A.wage_growth,1)}) beats living costs growth (${pct(A.cost_growth,1)}).`:`In future dollars: it rises ${pct(A.wage_growth,1)} a year with wage growth.`}`,pay,pay,gross);
  if(inv){h+=row("+","Rent from the property",`What the tenant pays, ${pw}, before agent fees.`,{txt:fm(inc),segs:[[inc,CK.inc,"Rent received"]]},null,gross);
   h+=row("−","Loan and property costs",`The repayment (interest, plus the part that pays off the loan), any extra into the offset, and running costs: rates, insurance, upkeep, agent fees and vacancy, and land tax.`,hB,null,gross,{k:"pay"});
   h+=row(tax>=0?"+":"−",tax>=0?"Tax saved on the rental loss":"Tax on the rental profit",`Rent less interest and running costs is the rental result. A loss cuts your income tax (negative gearing); a profit is taxed. Worked out at the higher earner's marginal rate.`,{txt:fm(Math.abs(tax)),segs:[[Math.abs(tax),tax>=0?CK.inc:CK.tax,tax>=0?"Tax saved":"Tax owed"]]},null,gross);
-  h+=row("−",SD.r?"Your rent and living costs":"Living costs",SD.r?`You keep paying your rent from step 1, either way.`:`From step 1, rising with inflation (${pct(A.cost_growth,1)} a year)${M.today?", so level in today's dollars":""}. The same either way.`,lv,lv,gross);}
+  h+=row("−",SD.r?"Your rent and living costs":"Living costs",SD.r?`You keep paying your rent from step 1, either way.`:`From step 1, rising ${pct(A.cost_growth,1)} a year (living costs growth)${M.today?", so level in today's dollars":""}. The same either way.`,lv,lv,gross);}
  else{h+=row("−","Housing costs",`Buying: the repayment is part interest (gone) and part paying off the loan (yours, as equity), plus rates, insurance and upkeep${X>0?", plus the extra you chose to put in the offset":""}. ${SD.r?"Renting: the rent.":"Saving: nothing, you pay no rent."}`,hB,{txt:fm(rent),segs:[[rent,CK.rent,"Rent"]]},gross,{k:"pay",chip:chip(I+P+X+run,rent,1,fm,"costs")});
-  h+=row("−","Living costs",`From step 1, rising with inflation (${pct(A.cost_growth,1)} a year)${M.today?", so level in today's dollars":""}. The same either way.`,lv,lv,gross);}
+  h+=row("−","Living costs",`From step 1, rising ${pct(A.cost_growth,1)} a year (living costs growth)${M.today?", so level in today's dollars":""}. The same either way.`,lv,lv,gross);}
  h+=row("=","Money saved",`What's left ${pw} after housing and living costs. It adds to your savings below, earning ${pct(netReturn(),1)} a year after tax.`,lo_(leftB),lo_(leftR),gross,{k:"save",cls:"tot",chip:chip(leftB,leftR,0,fm,"saves")});
  const offB=M.offB[Y],invA=M.invA[Y],potR=M.potR[Y],dep=M.dep,paid=Math.max(0,M.paid[Y]),gr=M.val[Y]-maxP.price,eq=M.eq[Y],sellc=M.sell[Y]+M.cgt[Y],retA=Math.min(M.retA[Y],Math.max(0,invA)),retR=Math.min(M.retR[Y],Math.max(0,potR)),sc=Math.max(M.val[Y],potR,offB+invA+eq,1);
  h+=`<div class="sb-g sb-g2"><span>Where you'd stand · ${Y?`after ${Y} year${Y>1?"s":""}`:"on day one"}</span></div>`;
@@ -3515,16 +3499,16 @@ function bxYear(){if(!SIM)return;const M=SIM.m,N=M.N,Y=Math.min(bxYr,N),inv=isIn
   h+=row("−","Loan still owed",`Already taken off inside the equity line, so it isn't subtracted again below.`,{txt:fM(M.bal[Y]),f:fM,segs:[[M.bal[Y],CK.owed,"Loan still owed"]]},null,sc,{k:"bal",cls:"sub"});
   h+=`<div class="sb-sn">Equity is built from: deposit ${fM(dep)} · loan paid off ${fM(paid)} · price growth ${fM(gr)}</div>`;}
  h+=row("=","Net worth","Savings plus equity: what you own at market value, with no selling costs or tax taken off (the way rich lists count it). Hover the bar to see what it's made of.",{txt:fM(M.nwB[Y]),neg:M.nwB[Y]<0,f:fM,segs:nwSegs([[offB,CK.off,"Offset account"],[invA-retA,CK.inv,"Money put in"],[retA,CK.ret,"Interest earned"],[dep,CK.dep,"Your deposit"],[paid,CK.prin,"Loan paid off"],[gr,CK.growth,"Price growth"]],0)},{txt:fM(M.nwR[Y]),neg:M.nwR[Y]<0,f:fM,segs:nwSegs([[potR-retR,CK.inv,"Money put in"],[retR,CK.ret,"Interest earned"]],0)},sc,{k:"nw",cls:"tot nw",chip:chip(M.nwB[Y],M.nwR[Y],0,fM,"ahead by").replace(/ more<\/span>$/,"</span>")});
- if(!M.today&&Y>=2)h+=`<div class="sb-sn">In today's dollars: ${esc(A_)} ${fM(toToday(M.nwB[Y],Y))}, ${esc(B_.toLowerCase())} ${fM(toToday(M.nwR[Y],Y))} (future amounts scaled back by ${pct(A.cost_growth,1)} inflation a year).</div>`;
+ if(!M.today&&Y>=2)h+=`<div class="sb-sn">In today's dollars: ${esc(A_)} ${fM(toToday(M.nwB[Y],Y))}, ${esc(B_.toLowerCase())} ${fM(toToday(M.nwR[Y],Y))} (future amounts scaled back by living costs growth, ${pct(A.cost_growth,1)} inflation a year).</div>`;
  if(Y)h+=`<div class="sb-sn sb-warn">If you sold after ${Y} year${Y>1?"s":""}: about ${fM(M.sell[Y])} in agent and legal costs${inv?`, and roughly ${fM(M.cgt[Y])} capital gains tax ${tipI("Rough estimate under the rules from 1 July 2027: the gain above inflation, taxed at the higher earner's marginal rate or 30%, whichever is higher. Get advice before relying on it.")}`:", and no capital gains tax on a home you live in"}. Not taken off net worth.</div>`;
  const el=$("bxCards");el.className="bx-sbs";el.innerHTML=h;
  bxChart();}
 let asmMode=store.get("hs_asm")==="a"?"a":"s";
 function simp(){return asmMode==="s";}
 let bxCum=store.get("hs_cum")!==0,bxV=store.get("hs_bxv")==="pyr"?"pyr":"line";   // lines and running totals by default (Dan, 24 Nov)
-function asmNote(g){const el=$("asmSimple");if(el)el.innerHTML=`Using typical long-run rates: property growth ${g!=null?pct(g,1)+" ":""}from the suburb's record, rents +${pct(A.rent_growth,1)}, wages +${pct(A.wage_growth,1)}, inflation ${pct(A.cost_growth,1)}, savings ${pct(A.opportunity_rate,1)} a year. ${tipI("Switch to Advanced to change any of them. Wage growth lifts your pay, and inflation your living and running costs, once a year; the loan repayment stays fixed.")}`;}
+function asmNote(g){const el=$("asmSimple");if(el)el.innerHTML=`Using typical long-run rates: property growth ${g!=null?pct(g,1)+" ":""}from the suburb's record, rents +${pct(A.rent_growth,1)}, wages +${pct(A.wage_growth,1)}, living costs +${pct(A.cost_growth,1)}, running costs +${pct(A.run_growth??A.cost_growth,1)}, savings ${pct(A.opportunity_rate,1)} a year. ${tipI("Switch to Advanced to change any of them. Wage growth lifts your pay, and inflation your living and running costs, once a year; the loan repayment stays fixed.")}`;}
 function setAsm(m,reset){asmMode=m;store.set("hs_asm",m);$("bxAsm").classList.toggle("simple",m==="s");document.querySelectorAll("#asmMode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
- if(m==="s"&&reset){A.rent_growth=.035;A.cost_growth=.03;A.wage_growth=.03;A.opportunity_rate=D.assumptions.opportunity_rate;gSrc="auto";const a=document.querySelector("[data-a=opportunity_rate]");if(a)a.value=+(A.opportunity_rate*100).toFixed(2);}asmNote();}
+ if(m==="s"&&reset){A.rent_growth=.035;A.cost_growth=.03;A.run_growth=.03;A.wage_growth=.03;A.opportunity_rate=D.assumptions.opportunity_rate;gSrc="auto";const a=document.querySelector("[data-a=opportunity_rate]");if(a)a.value=+(A.opportunity_rate*100).toFixed(2);}asmNote();}
 // Net worth bar: what it's made of, with selling costs (and any negative part) taken off the last parts
 function nwSegs(parts,less){const out=parts.map(p=>[Math.max(0,p[0]),p[1],p[2]]);let r=less+parts.reduce((t,p)=>t+Math.max(0,-p[0]),0);for(let i=out.length-1;i>=0&&r>0;i--){const t=Math.min(out[i][0],r);out[i][0]-=t;r-=t;}return out;}
 function bxChart(){if(!SIM)return;const M=SIM.m,N=M.N,inv=isInv(),k=BXC[bxK]?bxK:"nw",c=BXC[k],mon=k==="pay"||k==="save",cum=mon&&bxCum;
@@ -3559,7 +3543,7 @@ function bxChart(){if(!SIM)return;const M=SIM.m,N=M.N,inv=isInv(),k=BXC[bxK]?bxK
   const ls=two?bars.map(s=>({name:`${s.name}`,c:s.c,v:tot(s)})):[{name:bars[0].segs.length>1?"Total":bars[0].segs[0].name,c:k==="bal"?"#8A90A0":BUY,v:tot(bars[0])}].concat(bars[0].segs.length>1?bars[0].segs.map(g=>({name:g.name,c:g.c,v:g.v,w:1.4,dash:"4 3"})):[]);
   $("bxCK").innerHTML=lineKey(ls);
   $("bxChart").innerHTML=lineChart(ls,{years:N,w:1040,h:290,fmt,lab:labF,mark:Math.min(bxYr,N),note});}
- $("bxCN").textContent=`Click a row above to chart it, or click a year to move there. ${SIM.m.today?"All figures are in today's dollars (future amounts scaled back by inflation)":"All figures are in future dollars, as they'd actually be paid or held; switch to today's dollars to compare with money now"}. They assume the loan rate stays put.`;}
+ $("bxCN").textContent=`Click a row above to chart it, or click a year to move there. ${SIM.m.today?"All figures are in today's dollars (future amounts scaled back by living costs growth)":"All figures are in future dollars, as they'd actually be paid or held; switch to today's dollars to compare with money now"}. They assume the loan rate stays put.`;}
 let pend=0;const soon=()=>{if(!pend)pend=requestAnimationFrame(()=>{pend=0;all();});};
 // when a suburb is chosen, start from its median price for this type of home (capped at your limit)
 function toMedian(){const r=sel?rowFor(sel):null;if(r&&r[C.med_now]){B.price=Math.round(r[C.med_now]/5000)*5000;B.inv_rent=null;save();}}
@@ -3590,7 +3574,7 @@ function planWire(){$("plTerm").innerHTML=[10,15,20,25,30].map(y=>`<option value
  $("bxCards").addEventListener("click",pickCard);$("bxCards").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pickCard(e);}});
  $("bxChart").addEventListener("click",e=>{const row=e.target.closest("svg.pyr [data-y]");if(row){bxYr=+row.dataset.y;$("bxY").value=bxYr;bxYear();return;}const svg=e.target.closest("svg[data-hov]");if(!svg)return;const hov=JSON.parse(svg.dataset.hov),r=svg.getBoundingClientRect(),vx=(e.clientX-r.left)/r.width*hov.vw;let k=0;hov.xs.forEach((x,i)=>{if(Math.abs(x-vx)<Math.abs(hov.xs[k]-vx))k=i;});bxYr=k;$("bxY").value=k;bxYear();});
  $("gSrc").addEventListener("change",e=>{gSrc=e.target.value;all();});$("gCust").addEventListener("input",e=>{const v=+e.target.value;if(isFinite(v)){gCust=v/100;soon();}});
- for(const[id,k]of[["rentG","rent_growth"],["costG","cost_growth"],["wageG","wage_growth"],["invR","opportunity_rate"]])$(id).addEventListener("input",e=>{const v=+e.target.value;if(isFinite(v)){A[k]=v/100;if(k==="opportunity_rate"){const a=document.querySelector("[data-a=opportunity_rate]");if(a)a.value=v;}soon();}});
+ for(const[id,k]of[["rentG","rent_growth"],["costG","cost_growth"],["runG","run_growth"],["wageG","wage_growth"],["invR","opportunity_rate"]])$(id).addEventListener("input",e=>{const v=+e.target.value;if(isFinite(v)){A[k]=v/100;if(k==="opportunity_rate"){const a=document.querySelector("[data-a=opportunity_rate]");if(a)a.value=v;}soon();}});
  // one floating tooltip for every info icon: hover or focus on a pointer device, tap on touch
  const tip=document.createElement("div");tip.id="tip";tip.hidden=true;document.body.appendChild(tip);let tipEl=null;
  const show=el=>{tipEl=el;tip.textContent=el.dataset.tip.replace(/\.\s+(Renting|Not buying)\b/g,".\n\n$1");tip.hidden=false;const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,x=Math.max(8,Math.min(window.innerWidth-w-8,r.left+r.width/2-w/2)),below=r.bottom+8+h<window.innerHeight;
@@ -4089,13 +4073,15 @@ function ptSales(noun,an){const el=$("ptFig"),S=((D.market_series||{})[mreg()]||
  const bw=(W-L-R)/q.length,X=i=>L+i*bw,Y=v=>T+(1-v/hi)*(H-T-Bm),ql=s=>s.replace(/(\d{4})Q(\d)/,(m,y,k)=>["Mar","Jun","Sep","Dec"][k-1]+" "+y.slice(2));
  let g=`<line x1="${L}" x2="${W-R}" y1="${H-Bm}" y2="${H-Bm}" stroke="rgba(255,255,255,.18)"/>`;const last=q.length-1;
  n.forEach((v,i)=>{if(v==null)return;const x=X(i)+bw*.14,w=bw*.72;
-  if(i===last&&est>v)g+=`<rect x="${x.toFixed(1)}" y="${Y(est).toFixed(1)}" width="${w.toFixed(1)}" height="${(Y(0)-Y(est)).toFixed(1)}" fill="none" stroke="#EAF0EA" stroke-opacity=".6" stroke-dasharray="3 2"><title>Estimate for the whole quarter: about ${Math.round(est).toLocaleString("en-AU")}</title></rect>`;
-  g+=`<rect x="${x.toFixed(1)}" y="${Y(v).toFixed(1)}" width="${w.toFixed(1)}" height="${(Y(0)-Y(v)).toFixed(1)}" rx="2" fill="${i===last?hiC():"#EAF0EA"}" fill-opacity="${i===last?1:.75}"><title>${ql(q[i])}${i===last&&est?" so far":""}: ${v.toLocaleString("en-AU")} sales</title></rect>`;
+  if(i===last&&est>v)g+=`<rect x="${x.toFixed(1)}" y="${Y(est).toFixed(1)}" width="${w.toFixed(1)}" height="${(Y(0)-Y(est)).toFixed(1)}" fill="${hiC()}" fill-opacity=".28" stroke="${hiC()}" stroke-opacity=".8" stroke-dasharray="3 2"/>`;
+  g+=`<rect x="${x.toFixed(1)}" y="${Y(v).toFixed(1)}" width="${w.toFixed(1)}" height="${(Y(0)-Y(v)).toFixed(1)}" rx="2" fill="${i===last?hiC():"#EAF0EA"}" fill-opacity="${i===last?1:.75}"/>`;
   if(q.length<=6||(last-i)%(ptYrs>1?4:1)===0)g+=`<text x="${(X(i)+bw/2).toFixed(1)}" y="${H-6}" text-anchor="middle">${ql(q[i])}</text>`;
-  if(i===last||i===last-4)g+=`<text class="call" x="${(X(i)+bw/2).toFixed(1)}" y="${(Y(i===last&&est>v?est:v)-6).toFixed(1)}" text-anchor="middle">${v.toLocaleString("en-AU")}</text>`;});
+  if(i===last||i===last-4)g+=`<text class="call" x="${(X(i)+bw/2).toFixed(1)}" y="${(Y(i===last&&est>v?est:v)-6).toFixed(1)}" text-anchor="middle">${v.toLocaleString("en-AU")}${i===last&&est>v?" so far":""}</text>`;});
  $("ptLab").textContent=`${noun==="house"?"House":"Unit"} sales a quarter, ${an}`;
- $("ptNow").textContent=est?`The last bar is this quarter so far; the dashed outline is its likely total once every sale is recorded.`:"";
- el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Sales each quarter: ${q.map((x,i)=>ql(x)+" "+n[i]).join(", ")}">${g}</svg>`;}
+ $("ptNow").innerHTML=est?`<span class="pt-key"><i style="background:${hiC()}"></i>Recorded so far this quarter</span> <span class="pt-key"><i class="est" style="border-color:${hiC()}"></i>Likely total once every sale is recorded</span>`:"";
+ const fmtN=v=>Math.round(v).toLocaleString("en-AU"),hov={vw:W,t:T,b:H-Bm,bars:1,xs:q.map((_,i)=>+(X(i)+bw/2).toFixed(1)),lab:q.map((x,i)=>ql(x)+(i===last&&est?" (so far)":"")),
+  rows:n.map((v,i)=>v==null?[]:i===last&&est?[[hiC(),0,`${fmtN(v)} recorded so far`],["rgba(127,140,230,.45)",0,`about ${fmtN(est)} likely in total`]]:[["#EAF0EA",0,`${fmtN(v)} sales`]])};
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" data-hov="${esc(JSON.stringify(hov))}" aria-label="Sales each quarter: ${q.map((x,i)=>ql(x)+" "+n[i]).join(", ")}">${g}</svg>`;}
 function ptLine3(M,noun,an,sub){document.querySelectorAll("[data-ptv]").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.ptv===(sub?"price":ptView));b.parentNode.hidden=!!sub;});
  if(!sub&&ptView==="sales"){document.querySelectorAll("[data-pty]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.pty===ptYrs));return ptSales(noun,an);}
  const el=$("ptFig"),i0=Math.max(0,M.n-12*ptYrs),idx=[];for(let i=i0;i<=M.n;i++)if(M.a[i]!=null)idx.push(i);
@@ -5026,7 +5012,7 @@ budget:[
  [".bx-year","Pick a year","Drag the slider or press play. Dots mark milestones: hover one to see what happens, click to jump there."],
  ["#bxCards","Side by side","Buying on the left, renting on the right: money in and out that year, then where each leaves you. Click a row to chart it."],
  [".bx-chart","Over time","The row you clicked, across every year of the loan."],
- ["#assume","More assumptions","Price growth, rent rises, inflation, the savings rate and running costs. Typical values are set; change any of them here."]]};
+ ["#assume","More assumptions","Price growth, rent rises, cost growth, the savings rate and running costs. Typical values are set; change any of them here."]]};
 let tourS=null,tourMap=null;const tourEls=sel=>sel.split("|").map(x=>document.querySelector(x)).filter(Boolean);
 function tourStart(name){const steps=TOURS[name].filter(st=>{const el=tourEls(st[0])[0];return el&&el.getClientRects().length;});if(!steps.length)return;tourS={name,steps,i:0};
  let o=$("tourO");if(!o){o=document.createElement("div");o.id="tourO";o.innerHTML='<div class="tr-hole"></div><div class="tr-card" role="dialog" aria-label="Guided tour"><div class="tr-n"></div><h4></h4><p></p><div class="tr-b"><button class="tr-skip">Skip tour</button><span><button class="tr-back">Back</button><button class="tr-next">Next</button></span></div></div>';document.body.appendChild(o);
