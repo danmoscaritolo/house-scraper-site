@@ -2203,6 +2203,7 @@ html:not([data-theme=dark]) .c2-dlg{background:#fff}
 .c2-popw{position:relative}.c2-pop{position:absolute;z-index:26;top:calc(100% + 4px);left:0;min-width:230px;padding:10px;background:#1E222D;border:1px solid rgba(128,128,128,.3);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:12.5px var(--sans)}
 html:not([data-theme=dark]) .c2-pop{background:#fff}.c2-popr{left:auto;right:0}
 .c2-pop p{margin:0 0 8px;opacity:.7}.c2-pop label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0}.c2-pop input{width:110px;padding:5px 8px;border-radius:6px;border:1px solid rgba(128,128,128,.35);background:transparent;color:inherit;font:12.5px var(--mono)}
+.c2-pop label.c2-chk{justify-content:flex-start;margin-top:10px}.c2-pop .c2-chk input{width:auto;margin:0}.c2-rk{margin-left:auto;opacity:.75;font-size:11.5px}.c2-rk i{display:inline-block;width:10px;height:2px;margin:0 3px 3px 6px;vertical-align:middle}
 .c2-pop ul{list-style:none;margin:8px 0 0;padding:0}.c2-pop li{display:flex;justify-content:space-between}.c2-pop li button{border:0;background:none;color:inherit;padding:6px 4px;cursor:pointer;font:12.5px var(--sans);text-align:left}.c2-pop li button:hover{color:#5B8DEF}
 .c2-b.on{border-color:#5B8DEF;color:#5B8DEF}
 .c2-toast{position:absolute;left:50%;bottom:48px;transform:translateX(-50%);z-index:50;padding:8px 14px;border-radius:8px;background:#5B8DEF;color:#fff;font:13px var(--sans)}
@@ -6280,6 +6281,7 @@ const C2_M={
  dots:{u:"$",w:"every sale",t:"Every sale (scatter)",dots:1,only:a=>a.k==="s"||anSubsOf(a).length<=160},
  rent1:{u:"r",w:"1-bed rent",t:"1-bed rent",only:a=>a.k==="s"},rent2:{u:"r",w:"2-bed rent",t:"2-bed rent",only:a=>a.k==="s"},
  rent3:{u:"r",w:"3-bed rent",t:"3-bed rent",only:a=>a.k==="s"},rent4:{u:"r",w:"4+ bed rent",t:"4+ bed rent",only:a=>a.k==="s"}};
+const C2_UP="#22AB94",C2_DN="#F23645";   // repeat-sale lines: price rose / fell
 const C2_MORDER=["price","price12","dots","sales","vol","rent","yield","low","high"];
 const C2_UNIT={"$":"Price","n":"Sales","r":"Rent a week","%":"Per cent","v":"Dollars traded","x":"Value"};
 const C2_FNDOC=[
@@ -6337,9 +6339,11 @@ const C2_MAXDOTS=160,c2DotS={};
 function c2Dots(a){const key=a.k+"|"+a.id+"|"+a.seg;let D_=c2DotS[key];if(D_)return D_;
  const subs=a.k==="s"?[a.id]:anSubsOf(a);D_=c2DotS[key]={i:new Float32Array(0),p:new Float32Array(0),n:0,got:0,total:subs.length,done:false,err:subs.length>C2_MAXDOTS?`${subs.length} suburbs is too many sales to draw: pick a region or a suburb`:null};
  if(D_.err){D_.done=true;return D_;}
- const I=[],P=[],Ld=[];(async()=>{for(const loc of subs){try{if(!(window.PR&&window.PR[loc]))await loadJS(`data/props/${pslug(loc)}.js`);const R=window.PR&&window.PR[loc];
-   if(R)for(const row of R.p){if(!!row[5]!==(a.seg==="unit"))continue;for(const t of row[7]){if(t[3]&&(t[3]>1||t[3]<0))continue;const p=t[2];if(!p)continue;const i=anMi(t[1]??t[0]);if(i<0)continue;I.push(i);P.push(p);Ld.push(row[6]||0);}}}catch(e){}
-  D_.got++;if(D_.got%4===0||D_.got===subs.length){D_.i=Float32Array.from(I);D_.p=Float32Array.from(P);D_.l=Float32Array.from(Ld);D_.n=I.length;c2Draw();await new Promise(r=>setTimeout(r,0));}}
+ const I=[],P=[],Ld=[],RA=[],RB=[];(async()=>{for(const loc of subs){try{if(!(window.PR&&window.PR[loc]))await loadJS(`data/props/${pslug(loc)}.js`);const R=window.PR&&window.PR[loc];
+   if(R)for(const row of R.p){if(!!row[5]!==(a.seg==="unit"))continue;let pj=-1,pd=0;for(const t of row[7]){if(t[3]&&(t[3]>1||t[3]<0)){pj=-1;continue;}const p=t[2];if(!p){pj=-1;continue;}const i=anMi(t[1]??t[0]);if(i<0){pj=-1;continue;}
+     // repeat sale: the same home's previous sale, as the data build pairs them (not a bulk or flagged sale, 60+ days apart)
+     const j=I.length;if(pj>=0&&t[0]-pd>=60){RA.push(pj);RB.push(j);}pj=j;pd=t[0];I.push(i);P.push(p);Ld.push(row[6]||0);}}}catch(e){}
+  D_.got++;if(D_.got%4===0||D_.got===subs.length){D_.i=Float32Array.from(I);D_.p=Float32Array.from(P);D_.l=Float32Array.from(Ld);D_.n=I.length;D_.ra=Int32Array.from(RA);D_.rb=Int32Array.from(RB);c2Draw();await new Promise(r=>setTimeout(r,0));}}
   D_.done=true;c2Cache.forEach((v,k)=>{if(k.includes("every sale"))c2Cache.delete(k);});c2Draw();})();
  return D_;}
 
@@ -6379,7 +6383,7 @@ function c2Eval(node,ctx){const n=N2();
 const c2Cache=new Map();
 function c2Series(s){const hit=c2Cache.get(s.e);if(hit&&hit.done)return hit;
  try{const tree=c2Parse(s.e);
-  if(tree.a&&tree.a.m==="dots"){const D_=c2Dots(tree.a);const r={dots:D_,v:new Float64Array(N2()).fill(NaN),unit:"$",lab:c2AtomTxt(tree.a).slice(1,-1)+(D_.done?` · ${D_.n.toLocaleString("en-AU")} sales`:` · loading ${D_.got} of ${D_.total} suburbs`),done:D_.done,err:D_.err};c2Cache.set(s.e,r);return r;}
+  if(tree.a&&tree.a.m==="dots"){const D_=c2Dots(tree.a);const r={dots:D_,v:new Float64Array(N2()).fill(NaN),unit:"$",lab:c2AtomTxt(tree.a).slice(1,-1)+(D_.done?` · ${D_.n.toLocaleString("en-AU")} sales`+(D_.ra&&D_.ra.length&&S2.rep!==false?`, ${D_.ra.length.toLocaleString("en-AU")} resales linked`:""):` · loading ${D_.got} of ${D_.total} suburbs`),done:D_.done,err:D_.err};c2Cache.set(s.e,r);return r;}
   const ctx={atoms:[]},v=c2Eval(tree,ctx);
   const single=tree.a?tree.a:null,unit=single?C2_M[single.m].u:(tree.f==="yoy"||tree.f==="chg")?"%":"x";
   const done=ctx.atoms.every(a=>/^rent[1-4]$/.test(a.m)?!!c2Arr[a.k+"|"+a.id+"|"+a.seg+"|"+a.m]:(a.k!=="s"&&a.m!=="sales")||c2AllLoaded());
@@ -6406,7 +6410,7 @@ root.innerHTML=`<section class="c2" aria-label="Charts">
   <button class="c2-b" id="c2fit" type="button" title="Fit every chart to its data">Fit</button>
   <div class="c2-popw"><button class="c2-b" id="c2fb" type="button" title="Filter every-sale scatters by price and land size">Filters</button><div class="c2-pop" id="c2fp" hidden>
    <p>Every-sale scatters only</p><label>Price from <input data-f="pmin" inputmode="numeric" placeholder="any"></label><label>to <input data-f="pmax" inputmode="numeric" placeholder="any"></label>
-   <label>Land from (m²) <input data-f="lmin" inputmode="numeric" placeholder="any"></label><label>to <input data-f="lmax" inputmode="numeric" placeholder="any"></label><button class="c2-b c2-sm" id="c2fclr" type="button">Clear filters</button></div></div>
+   <label>Land from (m²) <input data-f="lmin" inputmode="numeric" placeholder="any"></label><label>to <input data-f="lmax" inputmode="numeric" placeholder="any"></label><label class="c2-chk"><input type="checkbox" id="c2rep"> Link resales <span class="c2-rk"><i style="background:${C2_UP}"></i>up <i style="background:${C2_DN}"></i>down</span></label><button class="c2-b c2-sm" id="c2fclr" type="button">Clear filters</button></div></div>
   <span class="c2-err" id="c2err" role="alert"></span>
   <span class="c2-grow"></span>
   <div class="c2-popw"><button class="c2-b" id="c2sv" type="button" title="Save this chart setup, or open a saved one">Saved ▾</button><div class="c2-pop c2-popr" id="c2svp" hidden></div></div>
@@ -6507,7 +6511,11 @@ function c2Paint(){if(root.hidden||!MS)return;const V=c2View(),TH=c2Theme();let 
    if(p!==cell.panes[0]){const gy=p.y0-10,hot=hover&&hover.ci===ci&&hover.div===cell.panes.indexOf(p)||drag&&drag.mode==="pane"&&drag.ci===ci&&drag.k===cell.panes.indexOf(p);g.fillStyle=hot?"rgba(91,141,239,.28)":`rgba(${TH.line},.07)`;g.fillRect(0,gy,W,10);g.strokeStyle=hot?"#5B8DEF":`rgba(${TH.line},.22)`;g.beginPath();g.moveTo(0,gy+.5);g.lineTo(W,gy+.5);g.moveTo(0,gy+9.5);g.lineTo(W,gy+9.5);g.stroke();g.fillStyle=hot?"#5B8DEF":TH.mute;for(let q=-2;q<=2;q++){g.beginPath();g.arc((W-R)/2+q*7,gy+5,1.4,0,7);g.fill();}g.fillStyle=TH.mute;g.textAlign="left";g.textBaseline="top";g.fillText(C2_UNIT[p.u]||"",6,p.y0+3);}
    g.save();g.beginPath();g.rect(0,p.y0,W-R,p.h);g.clip();
    ss.forEach(x=>{const col=x.s.c;
-    if(x.d.dots){const D_=x.d.dots,r=D_.n>20000?1.1:D_.n>5000?1.5:2,ok=c2FOk();g.fillStyle=col;g.globalAlpha=D_.n>20000?.35:.55;for(let j=0;j<D_.n;j++){const i=D_.i[j];if(i<V.a-1||i>V.b+1||!ok(D_,j))continue;g.fillRect(X(i)-r/2,Y(D_.p[j])-r/2,r,r);}g.globalAlpha=1;return;}
+    if(x.d.dots){const D_=x.d.dots,r=D_.n>20000?1.1:D_.n>5000?1.5:2,ok=c2FOk();
+     if(S2.rep!==false&&D_.ra&&D_.ra.length){const m=D_.ra.length,up=new Path2D(),dn=new Path2D();let nu=0,nd=0;   // repeat sales: a line from a home's previous sale, green if the price rose, red if it fell
+      for(let k=0;k<m;k++){const a=D_.ra[k],b=D_.rb[k],ia=D_.i[a],ib=D_.i[b];if(ib<V.a-1||ia>V.b+1||!ok(D_,a)||!ok(D_,b))continue;const pa=D_.p[a],pb=D_.p[b];if(pb===pa)continue;const P_=pb>pa?up:dn;P_.moveTo(X(ia),Y(pa));P_.lineTo(X(ib),Y(pb));pb>pa?nu++:nd++;}
+      g.lineWidth=m>3000?.8:1;g.globalAlpha=Math.min(.55,Math.max(.06,9/Math.sqrt(nu+nd||1)));g.strokeStyle=C2_UP;g.stroke(up);g.strokeStyle=C2_DN;g.stroke(dn);g.globalAlpha=1;}
+     g.fillStyle=col;g.globalAlpha=D_.n>20000?.35:.55;for(let j=0;j<D_.n;j++){const i=D_.i[j];if(i<V.a-1||i>V.b+1||!ok(D_,j))continue;g.fillRect(X(i)-r/2,Y(D_.p[j])-r/2,r,r);}g.globalAlpha=1;return;}
     const v=x.d.v;
     if(x.s.sty==="col"){const bw=Math.max(1,pxm*.7),y0b=Y(Math.max(mn,0));g.fillStyle=col;g.globalAlpha=.55;for(let i=lo;i<=hi;i++){const q=v[i];if(isNaN(q))continue;const xx=X(i),yy=Y(q);g.fillRect(xx-bw/2,Math.min(yy,y0b),bw,Math.abs(y0b-yy)||1);}g.globalAlpha=1;}
     else{g.strokeStyle=col;g.lineWidth=1.8;g.lineJoin="round";g.beginPath();let pen=false;for(let i=lo;i<=hi;i++){const q=v[i];if(isNaN(q)||!isFinite(q)){pen=false;continue;}const xx=X(i),yy=Y(q);pen?g.lineTo(xx,yy):g.moveTo(xx,yy);pen=true;}g.stroke();}
@@ -6759,10 +6767,11 @@ const popT=(btn,pop)=>{$(btn).addEventListener("click",()=>{const was=$(pop).hid
 popT("c2fb","c2fp");popT("c2sv","c2svp");
 document.addEventListener("pointerdown",e=>{if(!e.target.closest(".c2-popw"))root.querySelectorAll(".c2-pop").forEach(x=>x.hidden=true);});
 const numIn=v=>{const t=String(v||"").trim().toLowerCase().replace(/[$,\s]/g,"");if(!t)return null;const m=t.match(/^([\d.]+)(k|m)?$/);return m?+m[1]*(m[2]==="m"?1e6:m[2]==="k"?1e3:1):null;};
-function c2FUI(){const F=S2.f||{};root.querySelectorAll("[data-f]").forEach(i=>{const v=F[i.dataset.f];i.value=v?(i.dataset.f[0]==="p"?money(v):v.toLocaleString("en-AU")):"";});
+function c2FUI(){const F=S2.f||{};$("c2rep").checked=S2.rep!==false;root.querySelectorAll("[data-f]").forEach(i=>{const v=F[i.dataset.f];i.value=v?(i.dataset.f[0]==="p"?money(v):v.toLocaleString("en-AU")):"";});
  const on=Object.values(F).some(Boolean);$("c2fb").classList.toggle("on",on);$("c2fb").textContent=on?"Filters •":"Filters";}
 root.querySelectorAll("[data-f]").forEach(i=>i.addEventListener("change",()=>{S2.f=S2.f||{};S2.f[i.dataset.f]=numIn(i.value);c2Save();c2FUI();c2Draw();}));
 $("c2fclr").addEventListener("click",()=>{S2.f={};c2Save();c2FUI();c2Draw();});
+$("c2rep").addEventListener("change",e=>{S2.rep=e.target.checked;c2Save();c2Cache.forEach((v,k)=>{if(k.includes("every sale"))c2Cache.delete(k);});c2Draw();});
 const c2Setup=()=>JSON.parse(JSON.stringify({lay:S2.lay,charts:S2.charts.slice(0,c2N()).map(c=>({s:c.s,dr:(c.dr||[]).map(d=>({...d,sel:false})),log:c.log||0,ph:c.ph||null}))}));
 function c2Use(x){if(!x||!Array.isArray(x.charts))return;x=JSON.parse(JSON.stringify(x));S2.lay=x.lay||"1";S2.charts=x.charts.map(c=>({s:c.s||[],dr:c.dr||[],log:c.log||0,ph:c.ph||null,ys:{}}));S2.act=0;V2=null;c2Save();c2Build();c2Top();c2Draw();}
 function c2SavedUI(){const L=S2.saved||[];$("c2svp").innerHTML=`<button class="c2-b c2-sm" data-sv="new" type="button">Save this setup…</button>`+(L.length?`<ul>${L.map((x,k)=>`<li><button data-sv="use" data-k="${k}" type="button">${esc(x.name)}</button><button data-sv="del" data-k="${k}" type="button" title="Delete">×</button></li>`).join("")}</ul>`:`<p>Nothing saved yet. Saving keeps the layout, every chart's series, drawings and scales.</p>`);}
