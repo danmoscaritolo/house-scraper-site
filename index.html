@@ -6456,10 +6456,10 @@ function c2Res(){c2Hint();const el=$("c2res"),inp=$("c2q");
  el.innerHTML=L.map((x,k)=>{const cur=tk&&k===0?tk.a:null,seg=cur?cur.seg:"house",m=cur?cur.m:null,ms=C2_MORDER.filter(mm=>c2Has(x,mm)),rb=/^rent[1-4]$/.test(m||"")?m.slice(4):"";
   return`<div class="c2-place${k===sel?" sel":""}${cur?" cur":""}" data-k="${k}"><div class="c2-pn"><b>${esc(x.n)}</b><span>${x.k==="a"?"Region":"Suburb"}</span>
    <span class="c2-seg c2-hu"><button data-seg="house" aria-pressed="${seg==="house"}">Houses</button><button data-seg="unit" aria-pressed="${seg==="unit"}">Units</button></span></div>
-   <div class="c2-pm">${ms.map(mm=>mm==="rent"&&x.k==="s"?`<span class="c2-rg"><button data-m="rent" aria-pressed="${m==="rent"||!!rb}">Rent</button>${["1","2","3","4"].map(b=>`<button data-m="rent${b}" aria-pressed="${rb===b}" title="${b==="4"?"4 or more":b}-bedroom rent">${b==="4"?"4+":b}</button>`).join("")}</span>`
+   <div class="c2-pm">${ms.map(mm=>mm==="rent"&&x.k==="s"?`<span class="c2-rg"><button data-m="rent" aria-pressed="${m==="rent"||!!rb}">Rent</button>${["1","2","3","4"].map(b=>`<button data-m="rent${b}" aria-pressed="${rb===b}" title="${b==="4"?"4 or more":b}-bedroom rent">${b==="4"?"4+":b}</button>`).join("")}<button data-m="rentall" title="Every bedroom size at once: 1, 2, 3 and 4+ beds">All beds</button></span>`
     :`<button data-m="${mm}" aria-pressed="${m===mm}" title="${esc(C2_M[mm].t)}">${esc(C2_SHORT(x,mm))}</button>`).join("")}</div></div>`;}).join("")||`<p class="c2-dnote">No suburb or region matches “${esc(q)}”.</p>`;}
 // put a place token into the box (replacing the word being typed, or the token under the cursor)
-function c2Put(x,seg,m,keepSpan){const inp=$("c2q"),v=inp.value,tok=c2AtomTxt({n:x.n,seg,m});let s0,e0;
+function c2Put(x,seg,m,keepSpan){const inp=$("c2q"),v=inp.value,tok=m==="rentall"?["1","2","3","4"].map(b=>c2AtomTxt({n:x.n,seg,m:"rent"+b})).join(", "):c2AtomTxt({n:x.n,seg,m});let s0,e0;
  const tk=c2Tok_(inp),w=c2Word(inp);if(span_){s0=span_.s;e0=span_.e;}else if(tk){s0=tk.s;e0=tk.e;}else if(w){s0=w.s;e0=w.e;if(v[e0]==="]")e0++;}else{s0=e0=inp.selectionStart??v.length;}
  let after=v.slice(e0);const pre=v.slice(0,s0)+tok,opens=(pre.match(/\(/g)||[]).length-(pre.match(/\)/g)||[]).length-((after.match(/\)/g)||[]).length-(after.match(/\(/g)||[]).length);if(opens>0)after=")".repeat(opens)+after;
  inp.value=pre+after;inp.setSelectionRange(pre.length,pre.length);span_=keepSpan?{s:s0,e:pre.length}:null;inp.focus();}
