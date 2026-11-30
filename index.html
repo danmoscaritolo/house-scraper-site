@@ -6143,8 +6143,8 @@ function c2Paint(){if(root.hidden||!MS)return;const V=c2View(),TH=c2Theme();let 
   const ser=ch.s.map(s=>({s,d:c2Series(s)}));if(ser.some(x=>!x.d.done))pending=true;
   // panes: one per unit, in order of first appearance; the first is the tallest
   const units=[];ser.forEach(x=>{if(x.s.on&&!units.includes(x.d.unit))units.push(x.d.unit);});if(!units.length)units.push("$");
-  const wts=units.map((u,k)=>k?1.2:3),ws=wts.reduce((a,b)=>a+b,0),avail=H-B-T-(units.length-1)*6;let y0=T;
-  cell.panes=units.map((u,k)=>{const h=avail*wts[k]/ws,p={u,y0,h};y0+=h+6;return p;});
+  const GAP=10,phv=ch.ph?Object.values(ch.ph):[],phm=phv.length?phv.reduce((x,y)=>x+y,0)/phv.length:1,wts=units.map((u,k)=>ch.ph?(ch.ph[u]||phm*.4):(k?1.2:3)),ws=wts.reduce((a,b)=>a+b,0),avail=H-B-T-(units.length-1)*GAP;let y0=T;
+  cell.panes=units.map((u,k)=>{const h=avail*wts[k]/ws,p={u,y0,h};y0+=h+GAP;return p;});
   const lo=Math.max(0,Math.floor(V.a)),hi=Math.min(N2()-1,Math.ceil(V.b));
   // years before records: hatched, with a marker where records begin
   const ext=c2DataExt(),x0=X(ext.a-.5);
@@ -6164,7 +6164,7 @@ function c2Paint(){if(root.hidden||!MS)return;const V=c2View(),TH=c2Theme();let 
    if(!ss.length&&!ch.s.length)return;
    g.textAlign="left";g.textBaseline="middle";for(const t of anTicks(mn,mx,lg,Math.max(2,Math.round(p.h/70)))){const y=Y(t);if(y<p.y0+6||y>p.y0+p.h-4)continue;g.strokeStyle=`rgba(${TH.line},${S2.grid})`;g.beginPath();g.moveTo(0,Math.round(y)+.5);g.lineTo(W-R,Math.round(y)+.5);g.stroke();g.fillStyle=TH.mute;g.fillText(c2Fmt(p.u,t,1),W-R+6,y);}
    g.strokeStyle=`rgba(${TH.line},.12)`;g.beginPath();g.moveTo(W-R+.5,p.y0);g.lineTo(W-R+.5,p.y0+p.h);g.stroke();
-   if(p!==cell.panes[0]){g.beginPath();g.moveTo(0,p.y0-3);g.lineTo(W,p.y0-3);g.stroke();g.fillStyle=TH.mute;g.textAlign="left";g.textBaseline="top";g.fillText(C2_UNIT[p.u]||"",6,p.y0+3);}
+   if(p!==cell.panes[0]){const gy=p.y0-10,hot=hover&&hover.ci===ci&&hover.div===cell.panes.indexOf(p)||drag&&drag.mode==="pane"&&drag.ci===ci&&drag.k===cell.panes.indexOf(p);g.fillStyle=hot?"rgba(91,141,239,.28)":`rgba(${TH.line},.07)`;g.fillRect(0,gy,W,10);g.strokeStyle=hot?"#5B8DEF":`rgba(${TH.line},.22)`;g.beginPath();g.moveTo(0,gy+.5);g.lineTo(W,gy+.5);g.moveTo(0,gy+9.5);g.lineTo(W,gy+9.5);g.stroke();g.fillStyle=hot?"#5B8DEF":TH.mute;for(let q=-2;q<=2;q++){g.beginPath();g.arc((W-R)/2+q*7,gy+5,1.4,0,7);g.fill();}g.fillStyle=TH.mute;g.textAlign="left";g.textBaseline="top";g.fillText(C2_UNIT[p.u]||"",6,p.y0+3);}
    g.save();g.beginPath();g.rect(0,p.y0,W-R,p.h);g.clip();
    ss.forEach(x=>{const v=x.d.v,col=x.s.c;if(x.s.sty==="col"){const bw=Math.max(1,pxm*.7),y0b=Y(Math.max(mn,0));g.fillStyle=col;g.globalAlpha=.55;for(let i=lo;i<=hi;i++){const q=v[i];if(isNaN(q))continue;const xx=X(i),yy=Y(q);g.fillRect(xx-bw/2,Math.min(yy,y0b),bw,Math.abs(y0b-yy)||1);}g.globalAlpha=1;return;}
     g.strokeStyle=col;g.lineWidth=1.8;g.lineJoin="round";g.beginPath();let pen=false;for(let i=lo;i<=hi;i++){const q=v[i];if(isNaN(q)||!isFinite(q)){pen=false;continue;}const xx=X(i),yy=Y(q);pen?g.lineTo(xx,yy):g.moveTo(xx,yy);pen=true;}g.stroke();
@@ -6183,7 +6183,7 @@ function c2Paint(){if(root.hidden||!MS)return;const V=c2View(),TH=c2Theme();let 
    g.setLineDash([]);const L=c2Lab(i).s;g.font="11px Geist Mono, ui-monospace, monospace";const tw=g.measureText(L).width+12;g.fillStyle=TH.dk?"#363A45":"#E0E3EB";g.fillRect(x-tw/2,H-B+2,tw,18);g.fillStyle=TH.ink;g.textAlign="center";g.textBaseline="middle";g.fillText(L,x,H-B+11);}
   // legend: name, value at the crosshair (else the latest), hide and remove
   const at=hover?Math.round(IX(hover.x)):null;
-  cell.leg.innerHTML=ser.map((x,k)=>{const v=x.d.v;let i=at!=null?Math.max(0,Math.min(N2()-1,at)):N2()-1;if(at==null)while(i>0&&isNaN(v[i]))i--;const q=v[i],q12=v[i-12];const ch12=!isNaN(q)&&!isNaN(q12)&&x.d.unit!=="%"&&x.d.unit!=="x"?q/q12-1:null;
+  cell.leg.innerHTML=ser.map((x,k)=>{const v=x.d.v;let i=at!=null?Math.max(0,Math.min(N2()-1,at)):N2()-1;if(at==null)while(i>0&&isNaN(v[i]))i--;else for(let k=0;k<2&&i>0&&isNaN(v[i]);k++)i--;const q=v[i],q12=v[i-12];const ch12=!isNaN(q)&&!isNaN(q12)&&x.d.unit!=="%"&&x.d.unit!=="x"?q/q12-1:null;
    return`<div class="c2-li${x.s.on?"":" off"}${x.d.err?" err":""}" data-k="${k}"><i style="background:${x.s.c}" data-act="col" title="Change colour"></i><span class="n" data-act="edit" title="Edit">${esc(x.d.lab)}</span>${x.d.err?`<span class="e">${esc(x.d.err)}</span>`:`<b>${c2Fmt(x.d.unit,q)}</b>${ch12!=null?`<span class="${ch12>=0?"pos":"neg"}">${ch12>=0?"+":""}${(ch12*100).toFixed(1)}% on a year</span>`:""}`}<button data-act="eye" title="${x.s.on?"Hide":"Show"}">${x.s.on?"◉":"○"}</button><button data-act="del" title="Remove">×</button></div>`;}).join("")||`<div class="c2-li off"><span class="n">Empty chart: type a suburb or area above and press Show</span></div>`;
   cell.el.classList.toggle("act",ci===S2.act&&c2N()>1);});
  $("c2note").textContent=pending?"Loading suburb history…":"";
@@ -6192,21 +6192,24 @@ function c2Paint(){if(root.hidden||!MS)return;const V=c2View(),TH=c2Theme();let 
 /* ---- interaction ---- */
 function c2Wire(cell,ci){const cv=cell.cv,pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top,W:r.width,H:r.height};};
  const toData=(p,pt)=>{const V=c2View(),span=V.b-V.a,R=72;const pane=cell.panes.find(q=>pt.y>=q.y0&&pt.y<=q.y0+q.h)||cell.panes[0];return{i:V.a+pt.x/(p.W-R)*span,v:pane.inv?pane.inv(pt.y):0,u:pane.u};};
+ const divAt=y=>{for(let k=1;k<cell.panes.length;k++){const gy=cell.panes[k].y0-10;if(y>=gy-3&&y<=gy+13)return k;}return -1;};
  cv.addEventListener("pointerdown",e=>{if(e.button!==0)return;S2.act=ci;const pt=pos(e);const ch=S2.charts[ci];c2HideMenu();
+  const dk=divAt(pt.y);if(dk>0){ch.ph=Object.fromEntries(cell.panes.map(q=>[q.u,q.h]));drag={mode:"pane",ci,k:dk,y:pt.y,a:cell.panes[dk-1].h,b:cell.panes[dk].h,ua:cell.panes[dk-1].u,ub:cell.panes[dk].u};cv.setPointerCapture(e.pointerId);return;}
   if(tool){const d=toData(pt,pt);const dw={t:tool,u:d.u,a:[d.i,d.v]};if(tool==="hl"||tool==="vl"){ch.dr.push(dw);c2SetTool("");c2Save();c2Draw();return;}dw.b=[d.i,d.v];ch.dr.push(dw);drag={mode:"draw",dw,cell,ci};cv.setPointerCapture(e.pointerId);return;}
   // select a drawing near the pointer
   const hit=c2HitDraw(cell,ch,pt);ch.dr.forEach(d=>d.sel=false);if(hit){hit.sel=true;c2Draw();}
   drag={mode:"pan",x:pt.x,V:{...c2View()},W:pt.W};cv.setPointerCapture(e.pointerId);cv.style.cursor="grabbing";});
- cv.addEventListener("pointermove",e=>{const pt=pos(e);hover={ci,x:pt.x,y:pt.y};
+ cv.addEventListener("pointermove",e=>{const pt=pos(e);hover={ci,x:pt.x,y:pt.y,div:drag?-1:divAt(pt.y)};if(!drag)cv.style.cursor=hover.div>0?"row-resize":"";
+  if(drag&&drag.mode==="pane"){const ch=S2.charts[ci],dy=pt.y-drag.y,a=Math.max(40,Math.min(drag.a+drag.b-40,drag.a+dy));ch.ph[drag.ua]=a;ch.ph[drag.ub]=drag.a+drag.b-a;c2Draw();return;}
   if(drag&&drag.mode==="pan"){const span=drag.V.b-drag.V.a,dx=(pt.x-drag.x)/(drag.W-72)*span;V2={a:drag.V.a-dx,b:drag.V.b-dx};c2Clamp();}
   else if(drag&&drag.mode==="draw"){const d=toData(pt,pt);drag.dw.b=[d.i,d.v];}
   c2Draw();});
- cv.addEventListener("pointerup",()=>{if(drag&&drag.mode==="draw"){c2Save();c2SetTool("");}drag=null;cv.style.cursor="";c2Draw();});
+ cv.addEventListener("pointerup",()=>{if(drag&&drag.mode==="pane")c2Save();if(drag&&drag.mode==="draw"){c2Save();c2SetTool("");}drag=null;cv.style.cursor="";c2Draw();});
  cv.addEventListener("pointerleave",()=>{if(!drag){hover=null;c2Draw();}});
  cv.addEventListener("wheel",e=>{e.preventDefault();const pt=pos(e),V=c2View(),span=V.b-V.a,R=72,at=V.a+pt.x/(pt.W-R)*span;
   if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&!e.ctrlKey){const dx=e.deltaX/(pt.W-R)*span;V2={a:V.a+dx,b:V.b+dx};}
   else{const k=Math.exp((e.ctrlKey?e.deltaY*3:e.deltaY)*.0015),ns=Math.max(6,Math.min(1200,span*k));V2={a:at-(at-V.a)*ns/span,b:at+(V.b-at)*ns/span};}c2Clamp();c2Draw();},{passive:false});
- cv.addEventListener("dblclick",()=>{V2=null;c2Draw();});
+ cv.addEventListener("dblclick",e=>{if(divAt(pos(e).y)>0){S2.charts[ci].ph=null;c2Save();c2Draw();return;}V2=null;c2Draw();});
  cv.addEventListener("contextmenu",e=>{e.preventDefault();S2.act=ci;c2Menu(e.clientX,e.clientY,ci,pos(e));});
  cell.leg.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const k=+b.closest("[data-k]").dataset.k,ch=S2.charts[ci],s=ch.s[k];if(!s)return;S2.act=ci;
   if(b.dataset.act==="eye")s.on=s.on?0:1;else if(b.dataset.act==="del")ch.s.splice(k,1);else if(b.dataset.act==="col"){const j=C2_COL.indexOf(s.c);s.c=C2_COL[(j+1)%C2_COL.length];}else if(b.dataset.act==="edit"){$("c2q").value=s.e;$("c2q").focus();}
@@ -6256,7 +6259,7 @@ $("c2s").addEventListener("pointerdown",e=>{const li=e.target.closest("li");if(l
 function c2Norm(src){const t=src.trim();if(!t)return"";if(!/[[\]+*/^()×÷]/.test(t)&&!/\s-\s/.test(t)){const a=c2Atom(t)||c2Atom(t+" houses");if(a)return c2AtomTxt(a);const hit=c2Names().find(x=>x.n.toUpperCase().startsWith(t.toUpperCase()));if(hit)return c2AtomTxt({n:hit.n,seg:"house",m:"price"});}return t;}
 function c2Apply(mode){const e=c2Norm($("c2q").value),err=$("c2err");if(!e)return;c2Cache.delete(e);const r=c2Series({e});if(r.err){err.textContent=r.err;return;}err.textContent="";
  const ch=S2.charts[S2.act]||S2.charts[0],used=ch.s.map(s=>s.c),col=C2_COL.find(c=>!used.includes(c))||C2_COL[ch.s.length%C2_COL.length];
- if(mode==="show"){const tree=c2Parse(e);ch.s=[{e,c:C2_COL[0],on:1}];if(tree.a&&tree.a.m==="price"){const se=c2AtomTxt({...tree.a,m:"sales"}),sv_=c2Series({e:se}).v;if(sv_.some(x=>!isNaN(x))||(tree.a.k==="s"&&!c2AllLoaded()))ch.s.push({e:se,c:C2_COL[0],on:1,sty:"col"});}V2=null;}
+ if(mode==="show"){const tree=c2Parse(e);ch.s=[{e,c:C2_COL[0],on:1}];ch.ph=null;if(tree.a&&tree.a.m==="price"){const se=c2AtomTxt({...tree.a,m:"sales"}),sv_=c2Series({e:se}).v;if(sv_.some(x=>!isNaN(x))||(tree.a.k==="s"&&!c2AllLoaded()))ch.s.push({e:se,c:C2_COL[0],on:1,sty:"col"});}V2=null;}
  else ch.s.push({e,c:col,on:1});c2Save();c2Draw();}
 $("c2show").addEventListener("click",()=>c2Apply("show"));$("c2add").addEventListener("click",()=>c2Apply("add"));
 $("c2lay").addEventListener("click",e=>{const b=e.target.closest("[data-lay]");if(!b)return;S2.lay=b.dataset.lay;S2.act=Math.min(S2.act,c2N()-1);c2Save();c2Build();c2Top();c2Draw();});
