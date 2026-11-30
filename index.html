@@ -1733,13 +1733,13 @@ header.pt .pl-home h1 mark{color:var(--hi-t);background:none;padding:0}
 /* Time bar: the date and its line never wrap, so choosing a period doesn't push the map down (27 Nov) */
 .mapctl .timebar{grid-template-columns:auto auto 260px minmax(0,1fr) auto}
 .tdate,.tsub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tdate.rng{font-size:17px;line-height:27px}
-@media(max-width:720px){.mapctl .timebar{grid-template-columns:auto auto 1fr}}
+@media(max-width:720px){.mapctl .timebar{grid-template-columns:auto auto minmax(0,1fr)}.mapctl .timebar>*{min-width:0}}
 /* Search on the map lives in its sticky control bar; other pages use their own search (27 Nov) */
 .srch-park .top-srch{display:none!important}
 .map-srch{flex:0 1 320px;min-width:220px}
 .map-srch #find{width:100%;box-sizing:border-box;padding:9px 16px;border:1px solid var(--hair);border-radius:999px;background:var(--sheet);color:var(--ink);font:400 14.5px var(--sans)}
 .map-srch #find::placeholder{color:var(--mist)}.map-srch #find:focus{outline:2px solid var(--hi);outline-offset:1px}
-.map-srch #sugg{left:0;right:auto;min-width:100%;border-radius:12px}
+.map-srch #sugg{left:0;right:auto;min-width:min(440px,calc(100vw - 32px));border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.28)}
 @media(max-width:720px){.map-srch{grid-column:1/-1;min-width:0}}
 /* ===== Map side panel refresh (Dan, 27 Nov): no hyperlink-looking links, quiet pill buttons, calmer boxes ===== */
 aside#detail{padding:20px 22px}
@@ -2345,7 +2345,7 @@ header.pt .pl-sug button.out{opacity:0;transform:translateY(4px)}
  <header class="bx-top">
   <h2 class="sec">Buy or rent, on your numbers</h2>
   <p class="lede">Four steps: what you can borrow, the home, the loan, then buying against renting for every year of the loan. Shorthand like 250k or 1.2m works. Nothing leaves this browser.</p>
-  <aside class="bx-legal" role="note"><b>A calculator, not advice.</b> It shows what happens to your money under the assumptions on this page, all of which you can change. It doesn't know your full situation and doesn't recommend any property, loan or lender. Results are estimates, not a forecast or a lender's assessment. Don't rely on them to make a decision: get advice from a licensed financial adviser first. Step 4 shows every year in today's dollars, so a figure 20 years out means what that money would buy now. <span class="bx-legal-a"><button type="button" class="bx-link" id="bxPrint">Print or save as PDF</button><a href="terms.html">Terms of use</a></span></aside>
+  <aside class="bx-legal" role="note"><b>A calculator, not advice.</b> It shows what happens to your money under the assumptions on this page, all of which you can change. It doesn't know your full situation and doesn't recommend any property, loan or lender. Results are estimates, not a forecast or a lender's assessment. Don't rely on them to make a decision: get advice from a licensed financial adviser first. Step 4 can show amounts in future dollars (as they'd actually be paid) or today's dollars (scaled back by inflation); the result and net worth are always also given in today's dollars. <span class="bx-legal-a"><button type="button" class="bx-link" id="bxPrint">Print or save as PDF</button><a href="terms.html">Terms of use</a></span></aside>
  </header>
 
  <section class="bx-step" aria-label="Your money">
@@ -2470,7 +2470,7 @@ header.pt .pl-sug button.out{opacity:0;transform:translateY(4px)}
 </div>
 <footer>
 <div class="pt-foot"><span class="pt-logo"><svg class="pl-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10.5 23.5 5.5 27 25 8 27.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 10.5 27 25" stroke="currentColor" stroke-width="1" stroke-dasharray="1.6 2.2" opacity=".55"/><circle cx="23.5" cy="5.5" r="4" class="pl-dot"/></svg><span class="pl-word">plotted</span></span><p>Every sale, <mark>plotted.</mark></p>
-<small>Every figure here is a recorded sale or a lodged rental bond from NSW Government records. Nothing you type leaves your browser.</small></div>
+<small>Sales and rents come from NSW Government records; estimates and plans are worked out from them. Nothing you type leaves your browser.</small></div>
 <details class="how"><summary>How the numbers work<span>Methods, definitions and what to watch for</span></summary>
 <dl>
 <dt>Buy or rent</dt>
@@ -2527,7 +2527,7 @@ function invTax(){if(A.inv_tax!=null&&isFinite(A.inv_tax))return A.inv_tax;const
 const netReturn=()=>A.opportunity_rate*(1-invTax());
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const title=s=>s.toLowerCase().replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\bMc([a-z])/g,(m,a)=>"Mc"+a.toUpperCase());
-const money=v=>v==null?"–":"$"+(v>=1e6?(v/1e6).toFixed(v>=1e7?1:2)+"m":Math.round(v/1e3)+"k");
+const money=v=>v==null?"–":Math.abs(v)<500?"$0":"$"+(v>=1e6?(v/1e6).toFixed(v>=1e7?1:2)+"m":Math.round(v/1e3)+"k");
 const dollars=v=>v==null?"–":(v<0?"−":"")+"$"+Math.abs(Math.round(v)).toLocaleString("en-AU");
 const pct=(v,d=1)=>v==null||!isFinite(v)?"–":(v<0?"−":"")+Math.abs(v*100).toFixed(d)+"%";
 const signed=(v,d=1)=>v==null||!isFinite(v)?"–":(v>0?"+":v<0?"−":"")+Math.abs(v*100).toFixed(d)+"%";
@@ -2842,12 +2842,12 @@ function spApply(){if(!SPM||!MS||!MS.ad)return;const on=spMode!=="off",ys=on?spK
 function spStatus(){spStatus0();const n=$("spnote"),s=$("spinfo");if(n&&s){n.hidden=spMode==="off"||!s.textContent;n.textContent=s.textContent.replace(/^ · /,"");}}
 function spStatus0(){const el=document.getElementById("spinfo");if(!el)return;if(spMode==="off"){el.textContent="";return;}
  if(spErr){el.textContent=" · sales files missing: run tools/build_points.py";return;}
- if(ready&&map.getZoom()<SP_MINZ){el.textContent=" · zoom in to see them";return;}
+ if(ready&&map.getZoom()<SP_MINZ){el.textContent=" · zoom in to see sales";return;}
  if(Object.values(spLoading).some(Boolean)){el.textContent=" · loading…";return;}
  // count only dots inside the visible map (tiles are bigger than the view); coordinates are stored as 1e-5° offsets
  const[lo,hi]=spWindow(),u=seg==="unit"?1:0,ok=spFiltFn(),bd=map.getBounds(),x0=(bd.getWest()-150)*1e5,x1=(bd.getEast()-150)*1e5,y0=(bd.getSouth()+34)*1e5,y1=(bd.getNorth()+34)*1e5;let n=0;
  for(const y of spKeys()){const P=window.SP&&window.SP[y];if(!P)continue;for(let i=0;i<P.d.length;i++){const X=P.x[i],Y=P.y[i];if(X>=x0&&X<=x1&&Y>=y0&&Y<=y1&&P.d[i]>lo&&P.d[i]<=hi&&P.u[i]===u&&ok(P,i)&&sfOk(P.p[i],P.a[i]||0))n++;}}
- el.textContent=` · ${n.toLocaleString("en-AU")} ${spFilt==="loss"?"sold at a loss":spFilt==="odd"?"unusual sales":seg==="unit"?"units":"houses"} in view${sfOn()?" (filtered)":""}`;}
+ el.textContent=` · ${n.toLocaleString("en-AU")} ${spFilt==="loss"?(n===1?"sale at a loss":"sales at a loss"):spFilt==="odd"?(n===1?"unusual sale":"unusual sales"):(seg==="unit"?"unit":"house")+(n===1?" sale":" sales")} shown${sfOn()?" (filtered)":""}`;}
 function spLegend(){const abs=document.getElementById("spcol").value==="abs",st=abs?HEX:[HREL[0],HREL[1],"#D8D2C2",HREL[3],HREL[4]];
  if(spFilt!=="all")return`<div class="t" style="margin-top:10px"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${spFilt==="loss"?"#B23A48":"#5E4B8B"};margin-right:6px"></i>Each dot is ${spFilt==="loss"?"a sale for less than the home last sold for":"an unusual sale (several homes at one price, or far from the suburb's typical price), left out of medians"}, settled ${RNG?`from ${mlabel(RNG.a)} to ${mlabel(RNG.b)}`:spMode==="year"?`from ${mshift(ti,-12)} to ${mlabel()}`:spMode==="week"?`in the week to ${dday(MS.ad[ti])}`:`in the month to ${mlabel()}`}. Click one for details.</div>`;
  return`<div class="t" style="margin-top:10px">Each dot is ${spFilt==="loss"?"a sale for less than the home last sold for":spFilt==="odd"?"an unusual sale (several homes at one price, or far from the suburb's typical price), left out of medians":"a sale"}, settled ${RNG?`from ${mlabel(RNG.a)} to ${mlabel(RNG.b)}`:spMode==="year"?`from ${mshift(ti,-12)} to ${mlabel()}`:spMode==="week"?`in the week to ${dday(MS.ad[ti])}`:`in the month to ${mlabel()}`}</div><div class="ramp" style="background:linear-gradient(90deg,${st.join(",")})"></div>
@@ -3189,7 +3189,9 @@ function propHtml(){const S=P_SEL,loc=S.loc;if(S.bld&&S.R)return pmBldHtml(S);co
  if(!S.p){const tn=parseInt(S.num)||0,L=S.list.slice().sort((a,b)=>(tn?Math.abs((parseInt(a[1])||0)-tn)-Math.abs((parseInt(b[1])||0)-tn):0)||(parseInt(a[1])||0)-(parseInt(b[1])||0)||String(a[2]).localeCompare(String(b[2]),undefined,{numeric:true}));
   return back+`<h2>${esc(S.st)}</h2><p class="sub">${esc(title(loc))}</p><p class="note">${S.miss&&S.num?`No recorded sale at ${esc((S.unit?S.unit+"/":"")+S.num)} ${esc(S.st)} since 1990. `:""}${L.length} ${L.length===1?"property has":"properties have"} sold on this street${S.num&&!S.miss?" at that number":""}. Pick one:</p>
   <div class="plist">${L.slice(0,300).map(p=>{const last=p[7][p[7].length-1];return`<button data-k="${R.p.indexOf(p)}">${esc(addr(p))}<span>${money(last[2])}${last[3]>1?` (${last[3]}-property sale)`:""}${p[8]&&p[8][0]==="p"?" (subdivided)":""} · ${dday(last[0]).replace(/^\d+ /,"")}</span></button>`;}).join("")}</div>`;}
- const p=S.p,unit=p[5]===1,sales=p[7],single=sales.filter(x=>!x[3]),latest=sales[sales.length-1],sub=p[8]||null,last=single.length?single[single.length-1]:latest,est=!(latest[3]>1)&&single.length&&!(sub&&sub[0]==="p")?propEstimate(loc,unit,last[2],last[0]):null;
+ const p=S.p,unit=p[5]===1,sales=p[7],single=sales.filter(x=>!x[3]),latest=sales[sales.length-1],sub=p[8]||null,last=single.length?single[single.length-1]:latest,estAge=single.length?(MS&&MS.ad?(MS.ad[MS.ad.length-1]-last[0])/365.25:0):0,tooOld=estAge>20,est=!(latest[3]>1)&&single.length&&!(sub&&sub[0]==="p")&&!tooOld?propEstimate(loc,unit,last[2],last[0]):null;
+ // Range as in Portfolio: 6% + 0.6% a year since the sale, +4% on regional figures, capped at 25%; over 20 years old, no estimate.
+ if(est){est.band=Math.min(.25,.06+.006*estAge+(est.src==="suburb"?0:.04));est.ev=est.band<.1?"Good evidence":est.band<.16?"Fair evidence":"Rough";}
  // Sale history as a timeline, newest first: a dated node per sale and a card with the price, change on the sale before, and dates.
  const MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"],L=sales.length;
  let rows="";sales.slice().reverse().forEach((x,k)=>{const j=L-1-k,pv=sales[j-1],ok=pv&&!x[3]&&!pv[3],yrs=pv?(x[0]-pv[0])/365.25:0,ch=ok?x[2]/pv[2]-1:null,pa=ok&&yrs>=1?Math.pow(x[2]/pv[2],1/yrs)-1:null;
@@ -3198,11 +3200,13 @@ function propHtml(){const S=P_SEL,loc=S.loc;if(S.bld&&S.R)return pmBldHtml(S);co
    <div class="tl-h"><span class="tl-b${x[3]?" odd":""}">${x[3]>1?`Sold · ${x[3]} homes`:"Sold"}</span><span class="tl-p num">${dollars(x[2])}</span>${ch!=null?`<span class="tl-ch num ${ch<0?"neg":"pos"}">${signed(ch,0)}</span>`:""}</div>
    <div class="tl-m">Settled ${dday(x[0])}${x[1]&&x[1]!==x[0]?` · contract ${dday(x[1])}`:""}</div>
    ${pv?`<div class="tl-m">${ok?`${ch<0?"Down":"Up"} ${dollars(Math.abs(x[2]-pv[2]))} on ${dollars(pv[2])}, held ${held}${pa!=null?` · <b class="${pa<0?"neg":"pos"}">${signed(pa,1)} a year</b>`:""}`:`Held ${held} since the sale before`}</div>`:`<div class="tl-m">First sale on record</div>`}
-   ${x[3]>1?`<div class="tl-m">Total for ${x[3]} properties sold together, not this home alone.</div>`:x[3]<0?`<div class="tl-m">Unusual for the suburb that year, not in medians.</div>`:""}</div></li>`;});
+   ${x[3]>1?`<div class="tl-m">Total for ${x[3]} properties sold together, not this home alone.</div>`:x[3]<0?`<div class="tl-m">Unusual for the suburb that year (often a development site, part share or family transfer), so it's left out of medians and value estimates.</div>`:""}</div></li>`;});
  let h=back+`<div class="prop"><h2>${esc(addr(p))}</h2><p class="sub">${esc(title(loc))} · ${unit?"Unit (strata)":"House"}${p[6]?` · ${unit?"lot":"land"} ${p[6].toLocaleString("en-AU")} m²`:""}</p>`;h+=pmBldLine(S)+pmTabs(S,"History");if(S.tab==="bud")return h+pmHomeBudget(S,p,unit,est,last,latest,sub)+"</div>";
  if(sub&&sub[0]==="p")h+=`<div class="est"><div class="l" style="font-size:12.5px;color:var(--slate)">This lot was subdivided</div><p style="margin:4px 0 0">Around ${sub[1]} it was redeveloped as ${esc(sub[3])}: ${sub[4].map(a=>`<a href="#" data-sub="${esc(JSON.stringify(a))}">${esc(sAddr(a))}</a>`).join(", ")}${sub[2]>sub[4].length?` and ${sub[2]-sub[4].length} more`:""}. The home that sold here no longer exists, so there's no value estimate.</p><p class="note" style="margin:4px 0 0">Worked out from the sales records: the old property stopped selling and new ones appeared at the same number. The type of home is a best guess from titles and lot sizes.</p></div>`;
  else if(sub&&sub[0]==="c")h+=`<p class="note" style="margin:0 0 10px">Built after the original lot, ${esc(sAddr(sub[2]))}, was subdivided around ${sub[1]}. <a href="#" data-sub="${esc(JSON.stringify(sub[2]))}">See its earlier sales</a>.</p>`;
- if(est)h+=`<div class="est"><div class="l" style="font-size:12.5px;color:var(--slate)">Rough value today</div><div class="v num">${money(est.v)}</div><p class="note" style="margin:4px 0 0">The last sale of ${dollars(last[2])} moved with the ${est.src==="suburb"?esc(title(loc))+" median "+(unit?"unit":"house"):"regional median"} price since then (${signed(est.ch,0)}). Renovations, condition and the particular home can move it a long way either side.</p></div>`;
+ const skipped=latest!==last&&latest[3]<0?`The latest sale (${dollars(latest[2])}, ${new Date(SP_EP+latest[0]*864e5).getUTCFullYear()}) was unusual for the suburb, so it isn't used here. `:"";
+ if(tooOld&&!(latest[3]>1)&&!(sub&&sub[0]==="p"))h+=`<div class="est"><div class="l" style="font-size:12.5px;color:var(--slate)">No value estimate</div><p class="note" style="margin:4px 0 0">${skipped}The last usable sale was in ${new Date(SP_EP+last[0]*864e5).getUTCFullYear()}, too long ago for a useful estimate: the home may have been renovated or rebuilt since.</p></div>`;
+ if(est)h+=`<div class="est"><div class="l" style="font-size:12.5px;color:var(--slate)">Rough value today</div><div class="v num">${money(est.v)}</div><div class="note num" style="margin:2px 0 0">Likely ${money(est.v*(1-est.band))} to ${money(est.v*(1+est.band))} · ${est.ev}</div><p class="note" style="margin:4px 0 0">${skipped}The last sale of ${dollars(last[2])} moved with the ${est.src==="suburb"?esc(title(loc))+" median "+(unit?"unit":"house"):"regional median"} price since then (${signed(est.ch,0)}). Renovations, condition and the particular home can move it a long way either side.</p></div>`;
  
  h+=`<h3 class="tl-t">Sale history</h3><ol class="tl">${rows}</ol>
   <p class="note">${latest[3]>1?`Last sold ${dday(latest[0]).replace(/^\d+ /,"")} as one of ${latest[3]} properties in a single sale (often a developer buying a site), so there's no estimate: the home may since have been redeveloped. `:`Contract signed ${dday(latest[1])} for the latest sale. `} NSW Valuer General records from 1990. Sales before 2001 have estimated settlement dates (contract + 6 weeks).</p></div>`;
@@ -3376,7 +3380,7 @@ function bxUI(){const cap=$("bxCap"),has=!!(ML&&maxP&&maxP.price>0);
  document.querySelectorAll(".seg button[data-seg]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.seg===seg));
  $("bxRest").hidden=!has;
  if(!ML||!maxP){cap.innerHTML=`<p class="bx-hint">${B.cash!=null&&!grossPA()?"Add your income too, so the loan you could service can be worked out.":"Add your cash and income to see what you could borrow."}</p><button class="bx-link" id="bxEx">Try it with example numbers</button>`;
-  $("bxEx").addEventListener("click",()=>{Object.assign(B,{cash:300000,buffer:0,inc1:150000,inc2:100000,price:null});save();fillInputs();all();});SIM=null;return;}
+  $("bxEx").addEventListener("click",()=>{Object.assign(B,{cash:300000,buffer:0,inc1:150000,inc2:100000,price:null,own_rent:600});save();fillInputs();all();});SIM=null;return;}
  const unit=seg==="unit",noun=unit?"unit":"house",mx=maxP.max,ch=maxP;
  // ---- 1. capacity
  const cashL=cashLoan(),incL=ML.bw.loan,byCash=ML.by!=="income";
@@ -4914,8 +4918,8 @@ function showTab(t,how){t=String(t||"").split("?")[0];if(t==="check")t="extensio
  if(t==="portfolio"&&typeof pfUI==="function")pfUI();
  if(t==="analysis")setTimeout(anDraw,0);
  if(t==="weekly")setTimeout(()=>{try{headline();}catch(e){}weekly();},0);
- setTimeout(()=>{if(typeof tourS==="undefined"||tourS)return;if(t==="budget"&&SIM&&!store.get("hs_tour_budget"))tourStart("budget");
-  else if(t==="map"&&!store.get("hs_tour_map"))tourStart("map");},t==="map"?1200:700);}
+}
+// Tours start only from the Tour button (no auto-start: it interrupted the first search; tours to be redone).
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.goto)));
 addEventListener("popstate",()=>showTab((location.hash||"").slice(1)||"market","pop"));
@@ -5249,7 +5253,8 @@ plHome();
   recent.push(shown[s]);if(recent.length>4)recent.shift();shown[s]=k;
   const b=el.children[s];b.classList.add("out");setTimeout(()=>{b.dataset.sg=k;b.innerHTML=`<b>${SUG[k][0]}</b>`;b.classList.remove("out");},260);};
  const tick=()=>{swap();setTimeout(tick,2200+Math.random()*1800);};   // 2.2-4 s, irregular on purpose
- if(!rm)setTimeout(tick,3000);}
+ // Suggestions stay put (Dan, 30 Nov: rotating them was distracting); a fresh 4 on each visit.
+ void tick;}
 // Plotted shell (prototype): search sits centre stage on Home and in the top bar elsewhere;
 // on wide screens the tabs live in a collapsible left sidebar (html[data-sb=mini], saved in hs_sb).
 (function(){
