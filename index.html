@@ -2098,10 +2098,20 @@ header.pt .pl-sug button{justify-content:center;width:100%!important;transition:
 header.pt .pl-sug button b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header.pt .pl-sug button.out{opacity:0;transform:translateY(4px)}
 @media(max-width:720px){header.pt .pt-ask.pl-chips.pl-sug{grid-template-columns:minmax(0,1fr);width:100%}}
+.pt-labrow .pt-lab{flex:1;min-width:0}
+
+/* Alive runs on the first visit only (21-alive.js sets data-still afterwards) */
+html[data-still] .on-home .pl-planw,html[data-still] .pl-plan>.pl-peg,html[data-still] .pl-home .pl-hsrch,html[data-still] .pl-home .pl-chips,html[data-still] .pl-home .pl-hfoot,html[data-still] .pl-kick.kick-in span{animation:none}
+html[data-still] .pl-kick.kick-in span{opacity:1}
+
+/* Budget: the short answer under step 1 (30 Nov) */
+.bx-quick .bx-qa{border:1px solid var(--hair);border-radius:14px;padding:16px 18px;background:var(--sheet)}
+.bx-qa-l{font-size:17px;line-height:1.45;margin:0 0 8px}.bx-qa-l b{font-weight:600}
+.bx-qa-s{margin:6px 0 0;color:var(--slate);font-size:14px}.bx-qa-s a{color:var(--hi-t);margin-left:6px}
 </style></head><body>
 <header class="top"><div class="top-in">
 <div class="sb-head"><button type="button" class="pt-logo top-logo" data-tab="market" aria-label="Plotted, home"><svg class="pl-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10.5 23.5 5.5 27 25 8 27.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 10.5 27 25" stroke="currentColor" stroke-width="1" stroke-dasharray="1.6 2.2" opacity=".55"/><circle cx="23.5" cy="5.5" r="4" class="pl-dot"/></svg><span class="pl-word">plotted</span></button><button type="button" class="sbBtn" id="sbBtn" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 2.5v11" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
-<button type="button" class="sb-new" id="sbSearch"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.4 10.4 3.6 3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Search</span></button><nav class="tabs" role="tablist"><button role="tab" data-tab="market" aria-selected="false" class="t-home"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.2 8 2l6 5.2V14H2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Home</span></button><span class="sb-lab" aria-hidden="true">Explore</span><button role="tab" data-tab="weekly" aria-selected="false"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5V3.2C2 2.5 2.5 2 3.2 2H5M11 2h1.8c.7 0 1.2.5 1.2 1.2V5M14 11v1.8c0 .7-.5 1.2-1.2 1.2H11M5 14H3.2C2.5 14 2 13.5 2 12.8V11M4.8 10.2 7 8l1.6 1.4 2.6-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t-l">Snapshot</span><span class="t-s">Snapshot</span></button><button role="tab" data-tab="map" aria-selected="false"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5 5.5 2l5 1.5 4-1.5v10.5l-4 1.5-5-1.5-4 1.5zM5.5 2v10.5M10.5 3.5V14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Map</span></button><button role="tab" data-tab="suburbs" aria-selected="false"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h1M6 3.5h8M2 8h1M6 8h8M2 12.5h1M6 12.5h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Suburbs</span></button><button role="tab" data-tab="analysis" aria-selected="false"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 1.5v3M4.5 11v3.5M3 4.5h3V11H3zM11.5 2.5V5M11.5 10v3.5M10 5h3v5h-3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Analysis</span></button><span class="sb-lab" aria-hidden="true">Yours</span><button role="tab" data-tab="portfolio" aria-selected="false"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5.5h12v8H2zM6 5.5V3.5h4v2M2 9h12M7 9v1.5h2V9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="t-l">Portfolio</span><span class="t-s">Portfolio</span></button><button role="tab" data-tab="budget" aria-selected="false"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h9v13h-9zM5.5 4h5M5.5 7.5h1M8 7.5h1M10.5 7.5h0M5.5 10h1M8 10h1M5.5 12.5h1M8 12.5h1M10.5 10v2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t-l">Your budget</span><span class="t-s">Budget</span></button><button role="tab" data-tab="extension" aria-selected="false" class="t-ext"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 2.5h3v1.6a1.4 1.4 0 0 0 2.8 0V2.5h1.2v4h-1.6a1.4 1.4 0 0 0 0 2.8h1.6v4.2h-4.2v-1.6a1.4 1.4 0 0 0-2.8 0v1.6H2.5V9.3h1.6a1.4 1.4 0 0 0 0-2.8H2.5v-4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="t-l">Extension</span><span class="t-s">Extension</span></button></nav>
+<button type="button" class="sb-new" id="sbSearch"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.4 10.4 3.6 3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Search</span></button><nav class="tabs" role="tablist"><button role="tab" data-tab="market" aria-selected="false" class="t-home"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.2 8 2l6 5.2V14H2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Home</span></button><span class="sb-lab" aria-hidden="true">Explore</span><button role="tab" data-tab="weekly" aria-selected="false"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5V3.2C2 2.5 2.5 2 3.2 2H5M11 2h1.8c.7 0 1.2.5 1.2 1.2V5M14 11v1.8c0 .7-.5 1.2-1.2 1.2H11M5 14H3.2C2.5 14 2 13.5 2 12.8V11M4.8 10.2 7 8l1.6 1.4 2.6-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t-l">Snapshot</span><span class="t-s">Snapshot</span></button><button role="tab" data-tab="map" aria-selected="false"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.5 5.5 2l5 1.5 4-1.5v10.5l-4 1.5-5-1.5-4 1.5zM5.5 2v10.5M10.5 3.5V14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Map</span></button><button role="tab" data-tab="suburbs" aria-selected="false"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h1M6 3.5h8M2 8h1M6 8h8M2 12.5h1M6 12.5h8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Suburbs</span></button><button role="tab" data-tab="analysis" aria-selected="false"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 1.5v3M4.5 11v3.5M3 4.5h3V11H3zM11.5 2.5V5M11.5 10v3.5M10 5h3v5h-3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Charts</span></button><span class="sb-lab" aria-hidden="true">Yours</span><button role="tab" data-tab="portfolio" aria-selected="false"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5.5h12v8H2zM6 5.5V3.5h4v2M2 9h12M7 9v1.5h2V9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg><span class="t-l">Portfolio</span><span class="t-s">Portfolio</span></button><button role="tab" data-tab="budget" aria-selected="false"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h9v13h-9zM5.5 4h5M5.5 7.5h1M8 7.5h1M10.5 7.5h0M5.5 10h1M8 10h1M5.5 12.5h1M8 12.5h1M10.5 10v2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t-l">Your budget</span><span class="t-s">Budget</span></button><button role="tab" data-tab="extension" aria-selected="false" class="t-ext"><svg class="ti" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 2.5h3v1.6a1.4 1.4 0 0 0 2.8 0V2.5h1.2v4h-1.6a1.4 1.4 0 0 0 0 2.8h1.6v4.2h-4.2v-1.6a1.4 1.4 0 0 0-2.8 0v1.6H2.5V9.3h1.6a1.4 1.4 0 0 0 0-2.8H2.5v-4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg><span class="t-l">Extension</span><span class="t-s">Extension</span></button></nav>
 <div class="top-srch"><div class="field srch"><input id="find" placeholder="Search any NSW suburb or street address" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-label="Search a suburb or address"><ul id="sugg" role="listbox" hidden></ul></div></div>
 <div class="sb-foot"><button type="button" class="sb-ext" data-tab="extension" title="Plotted for Chrome"><span class="sb-ext-ic"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 2.5h3v1.6a1.4 1.4 0 0 0 2.8 0V2.5h1.2v4h-1.6a1.4 1.4 0 0 0 0 2.8h1.6v4.2h-4.2v-1.6a1.4 1.4 0 0 0-2.8 0v1.6H2.5V9.3h1.6a1.4 1.4 0 0 0 0-2.8H2.5v-4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span><span class="sb-ext-t"><b>Get the extension</b><small>Check listing prices</small></span><span class="sb-ext-go" aria-hidden="true">→</span></button><button type="button" class="themeBtn" id="themeBtn" aria-label="Dark mode" title="Light or dark"><svg class="su" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="mo" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10A6 6 0 0 1 6 2.5a6 6 0 1 0 7.5 7.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
 <button type="button" class="tourBtn" id="tourBtn">Tour</button></div>
@@ -2133,7 +2143,7 @@ header.pt .pl-sug button.out{opacity:0;transform:translateY(4px)}
 <p class="sn-step"><b>01</b>The market</p>
 <div class="pt-kick wk-head"><div class="wk-place"><span class="wk-q">The market in</span><button type="button" id="wkPick" class="wk-pick" aria-haspopup="listbox" aria-expanded="false" aria-controls="wkPop"><span id="wkPickT">Greater Sydney</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="wkFav"></span><button type="button" id="wkClr" class="wk-clr" hidden></button><div class="wk-pop" id="wkPop" hidden><input id="wkQ" placeholder="Search a suburb or area" autocomplete="off" aria-label="Search a suburb or area"><div id="wkList" class="wk-list" role="listbox"></div></div></div><span class="pt-ctl"><span class="seg" role="group" aria-label="Dwelling type"><button data-seg="house" aria-pressed="true">Houses</button><button data-seg="unit" aria-pressed="false">Units</button></span><select id="ptArea" aria-label="Area"></select></span></div>
 <div class="sn-grid"><div class="pt-ans sn-card sn-verdict"><p class="sn-lab">In a sentence</p><h2 id="ptH1"></h2><p id="headline"></p></div>
-<div class="pt-ev sn-card sn-chart" id="ptEv"><div class="pt-labrow"><p class="pt-lab" id="ptLab"></p><span class="seg pt-yrs" role="group" aria-label="Years shown"><button data-pty="1" aria-pressed="true">1 yr</button><button data-pty="3" aria-pressed="false">3 yrs</button></span></div><p class="pt-now" id="ptNow"></p><div id="ptFig"></div></div></div>
+<div class="pt-ev sn-card sn-chart" id="ptEv"><div class="pt-labrow"><p class="pt-lab" id="ptLab"></p><span class="seg pt-yrs pt-view" role="group" aria-label="Chart"><button data-ptv="price" aria-pressed="true">Price</button><button data-ptv="sales" aria-pressed="false">Sales</button></span><span class="seg pt-yrs" role="group" aria-label="Years shown"><button data-pty="1" aria-pressed="true">1 yr</button><button data-pty="3" aria-pressed="false">3 yrs</button></span></div><p class="pt-now" id="ptNow"></p><div id="ptFig"></div></div></div>
 <p class="sn-step sn-sub">The three numbers that matter</p>
 <div class="pt-tiles num sn-tiles" id="ptTiles"></div>
 <details class="pt-cap"><summary>How this is worked out</summary><div id="ptCap"></div></details>
@@ -2217,7 +2227,7 @@ header.pt .pl-sug button.out{opacity:0;transform:translateY(4px)}
 
 </div>
 <div id="tabAnalysis" role="tabpanel" hidden>
-<section class="tv" id="tv" aria-label="Analysis">
+<section class="tv" id="tv" aria-label="Charts">
  <div class="tv-top" id="tvTop">
   <button class="tv-sym" id="tvSym" type="button" title="Change the main series (or just start typing on the chart)"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M8 3.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM11.5 11.5 15 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="tvSymN">Pick a suburb or area</span></button>
   <button class="tv-b" id="tvAdd" type="button" title="Compare: add another suburb or area"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tv-l">Compare</span></button>
@@ -2282,8 +2292,17 @@ header.pt .pl-sug button.out{opacity:0;transform:translateY(4px)}
 <div class="wrap"><details class="tv-how"><summary>How these figures are worked out</summary><p>Suburb prices are 12-month medians (each point covers the year to that month); areas use 3-month medians. Suburb rents are by postcode. Area sales are counted by quarter. Sale-by-sale charts use contract dates; the price and land filters apply to them (land to houses only), and sales over four times or under a quarter of their suburb&rsquo;s typical price that year are left out (development sites, part shares). Candles take each month&rsquo;s first, highest, lowest and last sale: these are different homes, so a candle shows spread and timing, not one price moving.</p><p>Drag to move through time, scroll to zoom, drag the price scale to stretch it and the date scale to zoom, double-click the chart (or press auto, bottom right) to fit the data again, and double-click a scale to reset just that one. Click a drawing to select it, drag its handles to change it, Delete to remove it. Start typing anywhere on the chart to change the main series.</p></details></div>
 </div>
 <div id="tabSuburbs" role="tabpanel" hidden>
+<section class="list"><header class="v-head"><div class="sub-area"><label class="field">Area <select id="subArea" aria-label="Area"></select></label></div><h2 class="sec">All suburbs</h2><p class="lede">Every suburb in one table. Sort by any column; click a suburb to see it on the map.</p></header>
+ <div class="listhead">
+  <div class="field srch sub-srch"><input id="subQ" type="search" placeholder="Search suburbs, e.g. Marrickville" autocomplete="off" aria-label="Search suburbs"></div>
+  <div class="filters">
+   <label><input type="checkbox" id="fTrack"> Only suburbs I track</label>
+   <label><input type="checkbox" id="fAfford"> Only what I can afford</label>
+   <label>Min sales, last year <input id="minn" type="number" value="15" style="width:68px"></label>
+   <span id="count"></span></div></div>
+ <div class="tbl"><table class="t"><thead></thead><tbody></tbody></table></div>
+</section>
 <div id="subMkt">
-<div class="sub-area"><label class="field">Area <select id="subArea" aria-label="Area"></select></label></div>
 <section class="market" aria-label="Market">
  <h2 class="sec" id="mtitle">The market</h2>
  <p class="lede" id="mlede"></p>
@@ -2296,16 +2315,6 @@ header.pt .pl-sug button.out{opacity:0;transform:translateY(4px)}
  </div>
 </section>
 </div>
-<section class="list"><header class="v-head"><h2 class="sec">All suburbs</h2><p class="lede">Every suburb in one table. Sort by any column; click a suburb to see it on the map.</p></header>
- <div class="listhead">
-  <div class="field srch sub-srch"><input id="subQ" type="search" placeholder="Search suburbs, e.g. Marrickville" autocomplete="off" aria-label="Search suburbs"></div>
-  <div class="filters">
-   <label><input type="checkbox" id="fTrack"> Only suburbs I track</label>
-   <label><input type="checkbox" id="fAfford"> Only what I can afford</label>
-   <label>Min sales, last year <input id="minn" type="number" value="15" style="width:68px"></label>
-   <span id="count"></span></div></div>
- <div class="tbl"><table class="t"><thead></thead><tbody></tbody></table></div>
-</section>
 </div>
 <div id="tabCheck" hidden></div>
 <div id="tabExt" role="tabpanel" hidden><div class="ex">
@@ -2369,6 +2378,8 @@ header.pt .pl-sug button.out{opacity:0;transform:translateY(4px)}
    <div class="bx-panel" id="bxCap" aria-live="polite"></div>
   </div>
  </section>
+
+ <section class="bx-step bx-quick" id="bxQuick" aria-label="The short answer" hidden></section>
 
  <div id="bxRest" hidden>
  <section class="bx-step" aria-label="The home">
@@ -3189,9 +3200,7 @@ function propHtml(){const S=P_SEL,loc=S.loc;if(S.bld&&S.R)return pmBldHtml(S);co
  if(!S.p){const tn=parseInt(S.num)||0,L=S.list.slice().sort((a,b)=>(tn?Math.abs((parseInt(a[1])||0)-tn)-Math.abs((parseInt(b[1])||0)-tn):0)||(parseInt(a[1])||0)-(parseInt(b[1])||0)||String(a[2]).localeCompare(String(b[2]),undefined,{numeric:true}));
   return back+`<h2>${esc(S.st)}</h2><p class="sub">${esc(title(loc))}</p><p class="note">${S.miss&&S.num?`No recorded sale at ${esc((S.unit?S.unit+"/":"")+S.num)} ${esc(S.st)} since 1990. `:""}${L.length} ${L.length===1?"property has":"properties have"} sold on this street${S.num&&!S.miss?" at that number":""}. Pick one:</p>
   <div class="plist">${L.slice(0,300).map(p=>{const last=p[7][p[7].length-1];return`<button data-k="${R.p.indexOf(p)}">${esc(addr(p))}<span>${money(last[2])}${last[3]>1?` (${last[3]}-property sale)`:""}${p[8]&&p[8][0]==="p"?" (subdivided)":""} · ${dday(last[0]).replace(/^\d+ /,"")}</span></button>`;}).join("")}</div>`;}
- const p=S.p,unit=p[5]===1,sales=p[7],single=sales.filter(x=>!x[3]),latest=sales[sales.length-1],sub=p[8]||null,last=single.length?single[single.length-1]:latest,estAge=single.length?(MS&&MS.ad?(MS.ad[MS.ad.length-1]-last[0])/365.25:0):0,tooOld=estAge>20,est=!(latest[3]>1)&&single.length&&!(sub&&sub[0]==="p")&&!tooOld?propEstimate(loc,unit,last[2],last[0]):null;
- // Range as in Portfolio: 6% + 0.6% a year since the sale, +4% on regional figures, capped at 25%; over 20 years old, no estimate.
- if(est){est.band=Math.min(.25,.06+.006*estAge+(est.src==="suburb"?0:.04));est.ev=est.band<.1?"Good evidence":est.band<.16?"Fair evidence":"Rough";}
+ const p=S.p,unit=p[5]===1,sales=p[7],single=sales.filter(x=>!x[3]),latest=sales[sales.length-1],sub=p[8]||null,last=single.length?single[single.length-1]:latest,estAge=single.length?(MS&&MS.ad?(MS.ad[MS.ad.length-1]-last[0])/365.25:0):0,tooOld=estAge>20,est=!(latest[3]>1)&&single.length&&!(sub&&sub[0]==="p")&&!tooOld?homeValue(loc,unit,last[2],last[0]):null;   // the shared method (23-portfolio.js); over 20 years old, no estimate
  // Sale history as a timeline, newest first: a dated node per sale and a card with the price, change on the sale before, and dates.
  const MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"],L=sales.length;
  let rows="";sales.slice().reverse().forEach((x,k)=>{const j=L-1-k,pv=sales[j-1],ok=pv&&!x[3]&&!pv[3],yrs=pv?(x[0]-pv[0])/365.25:0,ch=ok?x[2]/pv[2]-1:null,pa=ok&&yrs>=1?Math.pow(x[2]/pv[2],1/yrs)-1:null;
@@ -3206,7 +3215,7 @@ function propHtml(){const S=P_SEL,loc=S.loc;if(S.bld&&S.R)return pmBldHtml(S);co
  else if(sub&&sub[0]==="c")h+=`<p class="note" style="margin:0 0 10px">Built after the original lot, ${esc(sAddr(sub[2]))}, was subdivided around ${sub[1]}. <a href="#" data-sub="${esc(JSON.stringify(sub[2]))}">See its earlier sales</a>.</p>`;
  const skipped=latest!==last&&latest[3]<0?`The latest sale (${dollars(latest[2])}, ${new Date(SP_EP+latest[0]*864e5).getUTCFullYear()}) was unusual for the suburb, so it isn't used here. `:"";
  if(tooOld&&!(latest[3]>1)&&!(sub&&sub[0]==="p"))h+=`<div class="est"><div class="l" style="font-size:12.5px;color:var(--slate)">No value estimate</div><p class="note" style="margin:4px 0 0">${skipped}The last usable sale was in ${new Date(SP_EP+last[0]*864e5).getUTCFullYear()}, too long ago for a useful estimate: the home may have been renovated or rebuilt since.</p></div>`;
- if(est)h+=`<div class="est"><div class="l" style="font-size:12.5px;color:var(--slate)">Rough value today</div><div class="v num">${money(est.v)}</div><div class="note num" style="margin:2px 0 0">Likely ${money(est.v*(1-est.band))} to ${money(est.v*(1+est.band))} · ${est.ev}</div><p class="note" style="margin:4px 0 0">${skipped}The last sale of ${dollars(last[2])} moved with the ${est.src==="suburb"?esc(title(loc))+" median "+(unit?"unit":"house"):"regional median"} price since then (${signed(est.ch,0)}). Renovations, condition and the particular home can move it a long way either side.</p></div>`;
+ if(est)h+=`<div class="est"><div class="l" style="font-size:12.5px;color:var(--slate)">Rough value today</div><div class="v num">${money(est.v)}</div><div class="note num" style="margin:2px 0 0">Likely ${money(est.v*(1-est.band))} to ${money(est.v*(1+est.band))} · ${est.ev}</div><p class="note" style="margin:4px 0 0">${skipped}The last sale of ${dollars(last[2])} moved with ${est.src==="suburb"?esc(title(loc))+"'s median "+(unit?"unit":"house"):"the suburb's and region's median"} price since then${est.prem!=null&&Math.abs(est.prem)>=.1?`, allowing for part of its ${est.prem>0?"premium over":"discount to"} the suburb median fading, as it usually does`:""} (${signed(est.ch,0)}). Same method as Portfolio. Renovations, condition and the particular home can move it a long way either side.</p></div>`;
  
  h+=`<h3 class="tl-t">Sale history</h3><ol class="tl">${rows}</ol>
   <p class="note">${latest[3]>1?`Last sold ${dday(latest[0]).replace(/^\d+ /,"")} as one of ${latest[3]} properties in a single sale (often a developer buying a site), so there's no estimate: the home may since have been redeveloped. `:`Contract signed ${dday(latest[1])} for the latest sale. `} NSW Valuer General records from 1990. Sales before 2001 have estimated settlement dates (contract + 6 weeks).</p></div>`;
@@ -3378,9 +3387,9 @@ function bxUI(){const cap=$("bxCap"),has=!!(ML&&maxP&&maxP.price>0);
  const inv=isInv();for(const id of["fhbLbl","schemeLbl"]){const off=inv||(id==="schemeLbl"&&!B.fhb);$(id).classList.toggle("dis",off);$(id).querySelector("input").disabled=off;}
  document.querySelectorAll("[data-use]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.use===(inv?"inv":"live")));
  document.querySelectorAll(".seg button[data-seg]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.seg===seg));
- $("bxRest").hidden=!has;
+ $("bxRest").hidden=!has;if(!has&&$("bxQuick"))$("bxQuick").hidden=true;
  if(!ML||!maxP){cap.innerHTML=`<p class="bx-hint">${B.cash!=null&&!grossPA()?"Add your income too, so the loan you could service can be worked out.":"Add your cash and income to see what you could borrow."}</p><button class="bx-link" id="bxEx">Try it with example numbers</button>`;
-  $("bxEx").addEventListener("click",()=>{Object.assign(B,{cash:300000,buffer:0,inc1:150000,inc2:100000,price:null,own_rent:600});save();fillInputs();all();});SIM=null;return;}
+  $("bxEx").addEventListener("click",()=>{Object.assign(B,{cash:300000,buffer:0,inc1:150000,inc2:100000,price:null,own_rent:600});save();fillInputs();all();});SIM=null;if($("bxQuick"))$("bxQuick").hidden=true;return;}
  const unit=seg==="unit",noun=unit?"unit":"house",mx=maxP.max,ch=maxP;
  // ---- 1. capacity
  const cashL=cashLoan(),incL=ML.bw.loan,byCash=ML.by!=="income";
@@ -3446,7 +3455,19 @@ function bxUI(){const cap=$("bxCap"),has=!!(ML&&maxP&&maxP.price>0);
  if(M.done)marks.push([Math.min(N,Math.ceil(M.done/12)),"Loan fully paid off"]);
  $("bxTicks").innerHTML=Array.from({length:Math.floor(N/5)+1},(_,i)=>i*5).map(v=>`<span style="left:${v/N*100}%">${v?v+" yrs":"Today"}</span>`).join("")+marks.filter(m=>m[0]!=null).map(([yy,l])=>`<em data-y="${yy}" data-tip="Year ${yy}: ${esc(l)}. Click to jump here." style="left:${yy/N*100}%"></em>`).join("");
  $("bxMarks").innerHTML=marks.filter(m=>m[0]==null).map(([,l])=>`<span class="none">${l}</span>`).join("");
+ bxQuick(first(M.nwB,M.nwR));
  bxYear();}
+// The short answer under step 1 (Dan, 30 Nov): what you could buy, and where buying leaves you after 10 years,
+// before the four steps. Same simulation as step 4; the steps below change it.
+function bxQuick(over){const el=$("bxQuick");if(!el)return;const M=SIM&&SIM.m;if(!M||!maxP){el.hidden=true;return;}
+ const N=M.N,Y=Math.min(10,N),d=M.nwB[Y]-M.nwR[Y],SD=sides(),inv=isInv(),alt=SD.r?(inv?"renting and saving":"renting"):"saving instead",
+  td=!M.today&&Y>=2?toToday(d,Y):d,lim=maxP.max&&maxP.max.price;
+ el.hidden=false;
+ el.innerHTML=`<div class="bx-rail"><span class="bx-n">→</span><h3>The short answer</h3><p>From your numbers above. The steps below let you change the home, the loan and the assumptions.</p></div>
+  <div class="bx-qa"><p class="bx-qa-l">You could buy up to <b class="num">${money(lim||maxP.price)}</b>.</p>
+  <p class="bx-qa-l">Buying a <b class="num">${money(maxP.price)}</b> ${seg==="unit"?"unit":"house"}${inv?" to rent out":""}, after ${Y} years you'd be <b class="${d>=0?"pos":"neg"} num">${fM(Math.abs(td))} ${d>=0?"ahead of":"behind"}</b> ${alt} (in today's dollars, at ${pct(SIM.g,1)} price growth).</p>
+  <p class="bx-qa-s">${over?`Buying ${over<=Y?"pulls ahead":"would pull ahead"} on net worth in year ${over}.`:`${SD.b} stays ahead for all ${N} years at these assumptions.`} <a href="#" id="bxQgo">See it year by year</a></p></div>`;
+ $("bxQgo").onclick=e=>{e.preventDefault();const t=document.querySelector('#tabBudget [aria-label="Buy or rent, year by year"]')||$("bxVerdict");t&&t.scrollIntoView({behavior:"smooth",block:"start"});};}
 // the parts that follow the year slider: label, verdict, cards and chart
 function bxYear(){if(!SIM)return;const M=SIM.m,N=M.N,Y=Math.min(bxYr,N),inv=isInv(),SD=sides(),A_=SD.a,B_=SD.b,thisYear=new Date().getFullYear();
  $("bxYL").innerHTML=`${Y?`After ${Y} year${Y>1?"s":""}`:"Today"}<small>${Y?thisYear+Y:"before any repayments"}</small>`;
@@ -4033,7 +4054,7 @@ function m3(rg,sg){const a=MS&&MS.mkt3&&(MS.mkt3[rg]||{})[sg];if(!a)return null;
 const m3lab=i=>{const[y,m]=MS.m[i].split("-");return MON[+m-1]+" "+y;};
 // Colour rule for every price change in the headline: a fall is red, a rise (or being at the peak) is green, and
 // anything within 2% is "flat" and left plain. The tiles use the same red and green.
-let ptYrs=1;
+let ptYrs=1,ptView="price";   // Snapshot chart: price line or sales bars (areas only)
 // The three tiles under the headline, one card each: the change, then the dollar figure it was measured against.
 function snTiles(fp,yy,pv,now,peak,peakLab,ago3){const cl=v=>v==null?"":v>.0005?"up":v<-.0005?"dn":"",was=v=>v==null?null:money(now/(1+v));
  const t=(lab,v,c,line)=>`<div class="sn-tile"><small>${lab}</small><b class="${c}">${v}</b><span>${line}</span></div>`;
@@ -4059,7 +4080,25 @@ function headline3(M,noun,asof,an){const fp=M.fromPeak,yy=M.yoy,cl=v=>v==null?""
   it("On the map","Suburb colours use 12 months of sales: most suburbs have too few for 3.")+
   it("Keep in mind","Medians move with the mix of homes sold. Source: NSW Valuer General.")+`</dl>`;}}
 // Small line: the 3-month median at each month, 1 or 3 years back. Hover a point for its value; no labels sit on the line.
-function ptLine3(M,noun,an){const el=$("ptFig"),i0=Math.max(0,M.n-12*ptYrs),idx=[];for(let i=i0;i<=M.n;i++)if(M.a[i]!=null)idx.push(i);
+// Sales bars for an area: settled sales each quarter, the current quarter "so far" with a dashed estimate (as the market chart).
+function ptSales(noun,an){const el=$("ptFig"),S=((D.market_series||{})[mreg()]||{})[seg]||{},nq=ptYrs*4+1;
+ let q=(S.q||[]).slice(),n=(S.n||[]).slice();if(S.now&&S.now.q&&!q.includes(S.now.q)){q.push(S.now.q);n.push(S.now.n);}
+ q=q.slice(-nq);n=n.slice(-nq);const est=S.now&&q[q.length-1]===S.now.q?S.now.est:null;
+ if(q.length<2){el.innerHTML="";return;}
+ const W=Math.max(280,Math.round(el.clientWidth||480)),H=190,L=10,R=10,T=26,Bm=40,hi=Math.max(...n.filter(x=>x!=null),est||0)*1.12||1;
+ const bw=(W-L-R)/q.length,X=i=>L+i*bw,Y=v=>T+(1-v/hi)*(H-T-Bm),ql=s=>s.replace(/(\d{4})Q(\d)/,(m,y,k)=>["Mar","Jun","Sep","Dec"][k-1]+" "+y.slice(2));
+ let g=`<line x1="${L}" x2="${W-R}" y1="${H-Bm}" y2="${H-Bm}" stroke="rgba(255,255,255,.18)"/>`;const last=q.length-1;
+ n.forEach((v,i)=>{if(v==null)return;const x=X(i)+bw*.14,w=bw*.72;
+  if(i===last&&est>v)g+=`<rect x="${x.toFixed(1)}" y="${Y(est).toFixed(1)}" width="${w.toFixed(1)}" height="${(Y(0)-Y(est)).toFixed(1)}" fill="none" stroke="#EAF0EA" stroke-opacity=".6" stroke-dasharray="3 2"><title>Estimate for the whole quarter: about ${Math.round(est).toLocaleString("en-AU")}</title></rect>`;
+  g+=`<rect x="${x.toFixed(1)}" y="${Y(v).toFixed(1)}" width="${w.toFixed(1)}" height="${(Y(0)-Y(v)).toFixed(1)}" rx="2" fill="${i===last?hiC():"#EAF0EA"}" fill-opacity="${i===last?1:.75}"><title>${ql(q[i])}${i===last&&est?" so far":""}: ${v.toLocaleString("en-AU")} sales</title></rect>`;
+  if(q.length<=6||(last-i)%(ptYrs>1?4:1)===0)g+=`<text x="${(X(i)+bw/2).toFixed(1)}" y="${H-6}" text-anchor="middle">${ql(q[i])}</text>`;
+  if(i===last||i===last-4)g+=`<text class="call" x="${(X(i)+bw/2).toFixed(1)}" y="${(Y(i===last&&est>v?est:v)-6).toFixed(1)}" text-anchor="middle">${v.toLocaleString("en-AU")}</text>`;});
+ $("ptLab").textContent=`${noun==="house"?"House":"Unit"} sales a quarter, ${an}`;
+ $("ptNow").textContent=est?`The last bar is this quarter so far; the dashed outline is its likely total once every sale is recorded.`:"";
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Sales each quarter: ${q.map((x,i)=>ql(x)+" "+n[i]).join(", ")}">${g}</svg>`;}
+function ptLine3(M,noun,an,sub){document.querySelectorAll("[data-ptv]").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.ptv===(sub?"price":ptView));b.parentNode.hidden=!!sub;});
+ if(!sub&&ptView==="sales"){document.querySelectorAll("[data-pty]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.pty===ptYrs));return ptSales(noun,an);}
+ const el=$("ptFig"),i0=Math.max(0,M.n-12*ptYrs),idx=[];for(let i=i0;i<=M.n;i++)if(M.a[i]!=null)idx.push(i);
  document.querySelectorAll("[data-pty]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.pty===ptYrs));
  if(idx.length<2){el.innerHTML="";return;}const v=idx.map(i=>M.a[i]*1000);
  const W=Math.max(280,Math.round(el.clientWidth||480)),H=190,L=10,R=10,T=34,Bm=40,lo=Math.min(...v),hi=Math.max(...v),pad=Math.max((hi-lo)*.15,hi*.01);
@@ -4274,6 +4313,8 @@ function anChart(ci){const ch=AN.ch[ci],E=anE[ci],svg=E.svg,W=Math.max(240,E.cel
   const f=lg?Math.log:(v=>v),fa=f(mn),fb=f(mx),Y=v=>y0+h-(f(v)-fa)/(fb-fa||1)*h,inv=y=>{const q=fa+(y0+h-y)/h*(fb-fa);return lg?Math.exp(q):q;};
   g+=`<line class="hr" x1="${W-R}" x2="${W-R}" y1="${y0}" y2="${y0+h}"/>`;
   for(const t of xt)g+=`<line class="gl" x1="${X(t[0]).toFixed(1)}" x2="${X(t[0]).toFixed(1)}" y1="${y0}" y2="${y0+h}"/>`;
+  // Sales counts: the latest months are still being recorded (sales appear once settled and lodged), so shade them.
+  if(u==="n"&&V.b>=TL-3){const x0=Math.max(L,X(TL-3.5)),x1=W-R;if(x1>x0+2)g+=`<rect x="${x0.toFixed(1)}" y="${y0}" width="${(x1-x0).toFixed(1)}" height="${h}" fill="currentColor" opacity=".07"><title>Latest months: sales are still being recorded, so these counts will rise</title></rect>`+(x1-x0>8?`<text x="${(x1-4).toFixed(1)}" y="${y0+12}" text-anchor="end" font-size="10" fill="currentColor" opacity=".6">still coming in</text>`:"");}
   const tk=[];for(const t of anTicks(mn,mx,lg,Math.max(2,Math.round(h/78)))){const yy=Y(t);if(yy<y0+6||yy>y0+h-4)continue;tk.push(yy);g+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}"/><text x="${W-R+7}" y="${(yy+4).toFixed(1)}" data-tk="${yy.toFixed(1)}">${anFmt(u,t,sc,1)}</text>`;}
   const base=u==="i"?(sc==="idx"?100:0):(u==="%"||u==="dd"||u==="cg")?0:null;if(base!=null&&base>=mn&&base<=mx)g+=`<line class="mist" x1="${L}" x2="${W-R}" y1="${Y(base).toFixed(1)}" y2="${Y(base).toFixed(1)}" stroke-dasharray="4 3"/>`;
   g+=`<clipPath id="tvC${ci}_${pi}"><rect x="${L}" y="${y0}" width="${W-L-R}" height="${h}"/></clipPath><g clip-path="url(#tvC${ci}_${pi})">`;
@@ -4700,7 +4741,7 @@ function wkSub(){const loc=WK_SUB,k=loc+"|"+seg,noun=seg==="unit"?"unit":"house"
   (yy==null?".":`, and ${Math.abs(yy)<.0005?"level with":yy>0?pct(yy)+" above":pct(-yy)+" below"} a year earlier.`)+
   ` Based on ${n12} sales${n12<8?", so treat it with caution":""}.`;
  $("ptTiles").innerHTML=snTiles(fp,yy,pv,now*1000,pk*1000,m3lab(pi),"3 months");
- $("ptEv").hidden=false;ptLine3({a,n:TL},noun,nm);
+ $("ptEv").hidden=false;ptLine3({a,n:TL},noun,nm,1);
  const it=(t,v)=>`<div><dt>${t}</dt><dd>${v}</dd></div>`;
  $("ptCap").innerHTML=`<dl>`+it("The figure",`The 12-month median: the middle price of all ${noun} sales in ${esc(nm)} that settled in the 12 months to each month. A single suburb has too few sales for a 3-month median.`)+
   it("What that means","It is steady but slow: it runs roughly 6 months behind the market, so a turn shows up here later than in the area read.")+
@@ -5088,6 +5129,7 @@ const IC_FULL='<path d="M1 6V1h5M10 1h5v5M15 10v5h-5M6 15H1v-5" fill="none" stro
  wide.addEventListener("change",()=>setFull(wide.matches));
  if(store.get("hs_pin")===1)MN.classList.add("pin");setFull(wide.matches);}
 document.querySelectorAll("[data-pty]").forEach(b=>b.addEventListener("click",()=>{ptYrs=+b.dataset.pty;headline();}));
+document.querySelectorAll("[data-ptv]").forEach(b=>b.addEventListener("click",()=>{ptView=b.dataset.ptv;headline();}));
 // The map fills the screen under the control header (which stays at the top as you scroll).
 {const ctl=$("mapctl"),fit=()=>{document.documentElement.style.setProperty("--ctlh",ctl.offsetHeight+"px");if(map)map.resize();};
  new ResizeObserver(fit).observe(ctl);addEventListener("resize",fit);fit();}
@@ -5180,7 +5222,7 @@ rFillAll();
 /* ---------- prototype: masthead ---------- */
 {const big=n=>n>=1e6?(n/1e6).toFixed(1)+"m":Math.round(n/1e3)+"k",y0=1990,yrs=new Date(D.asof).getFullYear()-y0;
  $("ptStats").innerHTML=`<div><b>${big(D.n_sales)}</b><span>home sales</span></div><div><b>${big(D.n_leases)}</b><span>new leases</span></div><div><b>${(GEO.features.length||D.rows.length).toLocaleString("en-AU")}</b><span>suburbs</span></div><div><b>${yrs} yrs</b><span>since ${y0}</span></div>`;$("ptStats").title=$("prov").textContent;
- if(!matchMedia("(prefers-reduced-motion:reduce)").matches){const els=[...$("ptStats").querySelectorAll("b")],t0=performance.now();els.forEach(e=>{const m=e.textContent.match(/^([\d.,]+)(.*)$/);e._v=m?parseFloat(m[1].replace(/,/g,"")):null;e._s=m?m[2]:"";e._d=m&&m[1].includes(".")?1:0;e._c=m&&m[1].includes(",");e._t=e.textContent;});
+ if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&!store.get("hs_alive_seen")){const els=[...$("ptStats").querySelectorAll("b")],t0=performance.now();els.forEach(e=>{const m=e.textContent.match(/^([\d.,]+)(.*)$/);e._v=m?parseFloat(m[1].replace(/,/g,"")):null;e._s=m?m[2]:"";e._d=m&&m[1].includes(".")?1:0;e._c=m&&m[1].includes(",");e._t=e.textContent;});
   const step=t=>{const k=Math.min(1,(t-t0)/900),q=1-Math.pow(1-k,3);els.forEach(e=>{if(e._v==null)return;const v=e._v*q;e.textContent=k===1?e._t:(e._c?Math.round(v).toLocaleString("en-AU"):v.toFixed(e._d))+e._s;});if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);}
  let rzT,rzW=innerWidth;addEventListener("resize",()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(SIM&&!$("tabBudget").hidden)bxChart();if(innerWidth!==rzW){rzW=innerWidth;headline();}},200);});
  $("legend").addEventListener("click",e=>{if(e.target.closest(".lg-x,.lg-open")){lgMin=!lgMin;store.set("hs_lg",lgMin);legend();}});
@@ -5316,7 +5358,9 @@ plHome();
    3. Views fade in; Snapshot chart lines draw in; tiles count up.
    Everything is skipped when the device asks for reduced motion. */
 {const RM=matchMedia("(prefers-reduced-motion:reduce)");
- const calm=()=>RM.matches;
+ // First visit only (Dan, 30 Nov): after that the page is still, so return visits feel calm.
+ const still=!!store.get("hs_alive_seen");store.set("hs_alive_seen",1);if(still)document.documentElement.dataset.still="1";
+ const calm=()=>RM.matches||still;
  const NS="http://www.w3.org/2000/svg";
 
  /* ---- 2. streaming text ---- */
@@ -5670,6 +5714,14 @@ const PF_WORKS={reno:"renovation",rebuilt:"rebuild"},PF_PREM=.38;
 // Pins: the purchase, recorded single sales after it, and your own value when "My own value" is on (same month: the later wins).
 // Between two pins the path follows the index, bent evenly so it meets both; if works finished between them, it follows the
 // index from the first pin up to the works and from the second pin back to them (a step at completion). After the last pin: the index.
+// One home's value from one recorded sale: the method used everywhere a home's value shows (map panel, Portfolio with
+// no inputs, budget tab). Last single sale moved with the suburb's chained 12-month median (pfIndex: region where the
+// suburb jumps or is missing), the houses' above/below-median correction (PF_PREM), and the Portfolio range rule.
+function homeValue(loc,unit,price,day){if(!MS||!MS.ad||!(price>0))return null;const h={loc,uflag:unit?1:0},i0=pfMi(day),{idx,share}=pfIndex(h,i0);
+ if(!idx[TL]||!idx[i0])return null;let v=price*idx[TL]/idx[i0],prem=null;
+ if(!unit){const m=sv(loc+"|house",1,i0);if(m>0){prem=Math.max(-1.2,Math.min(1.2,Math.log(price/m)));v*=Math.exp(-PF_PREM*prem*Math.min(1,(TL-i0)/12));}}
+ const yrs=Math.max(0,(MS.ad[TL]-day)/365.25),band=Math.min(.25,.06+.006*yrs+(share<.8?.04:0));
+ return{v,ch:v/price-1,band,lo:v*(1-band),hi:v*(1+band),ev:band<.1?"Good evidence":band<.16?"Fair evidence":"Rough",src:share>=.8?"suburb":"region",prem,yrs};}
 function pfCalc(h){if(!MS)return null;const bd=pfDay(h.buy.d);if(bd==null||!(h.buy.p>0))return null;
  const ib=pfMi(bd),A=pfAnchors(h),{idx,share}=pfIndex(h,ib),wd=pfWorksDay(h),wi=wd!=null?pfMi(wd):null;
  let pins=[{d:bd,p:h.buy.p,t:"Your purchase"}];for(const a of A)if(a.k!=="buy"&&a.k!=="val"&&a.d>bd+45)pins.push(a);
