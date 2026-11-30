@@ -2149,6 +2149,53 @@ html:not([data-theme=dark]) .c2-menu{background:#fff}
 .c2-menu button{display:block;width:100%;text-align:left;padding:7px 10px;border:0;border-radius:6px;background:none;color:inherit;font:12.5px var(--sans);cursor:pointer}.c2-menu button:hover{background:rgba(91,141,239,.18)}
 .c2-menu hr{border:0;border-top:1px solid rgba(128,128,128,.25);margin:4px 0}.c2-mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px;font-size:12.5px}.c2-mrow input{width:110px}
 @media(max-width:900px){.c2-side{display:none}}
+
+/* Charts v2, round 2: compact search box + panel, layout picker, watchlists, drag between charts */
+.c2-qb{display:inline-flex;align-items:center;gap:8px;min-width:200px;max-width:320px;padding:7px 12px;border-radius:8px;border:1px solid rgba(128,128,128,.35);background:transparent;color:inherit;font:600 13px var(--sans);cursor:pointer;text-align:left}
+.c2-qb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.c2-qb:hover{background:rgba(128,128,128,.14)}
+.c2-ico{display:inline-flex;align-items:center;gap:6px}
+.c2-layw{position:relative}.c2-layp{position:absolute;z-index:25;top:calc(100% + 4px);left:0;display:flex;gap:4px;padding:6px;background:#1E222D;border:1px solid rgba(128,128,128,.3);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+html:not([data-theme=dark]) .c2-layp{background:#fff}
+.c2-layp button{width:38px;height:34px;border:0;border-radius:6px;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}.c2-layp button:hover{background:rgba(128,128,128,.16)}.c2-layp button[aria-pressed=true]{background:rgba(91,141,239,.3)}
+.c2-li .h{opacity:.35;cursor:grab;font-size:10px;letter-spacing:-2px}.c2-li[draggable=true]{cursor:grab}
+.c2-drop{display:none;position:absolute;inset:8px;border:2px dashed #5B8DEF;border-radius:10px;place-items:center;font:600 13px var(--sans);color:#5B8DEF;background:rgba(91,141,239,.08);pointer-events:none}
+.c2.dragging .c2-cell .c2-drop{display:grid;opacity:.5}.c2-cell.over .c2-drop{opacity:1!important}
+/* watchlists */
+.c2-side{width:290px;padding:8px 0}
+.c2-wlh{display:flex;align-items:center;justify-content:space-between;padding:0 10px 6px}
+.c2-wlname{border:0;background:none;color:inherit;font:600 14px var(--sans);cursor:pointer;padding:4px 2px;text-align:left}.c2-wlname span{opacity:.6;font-size:12px}
+.c2-wlact{display:flex;gap:4px}
+.c2-wltabs{display:flex;flex-wrap:wrap;gap:4px;padding:2px 10px 8px;border-bottom:1px solid rgba(128,128,128,.22)}
+.c2-wltabs button{width:28px;height:28px;border-radius:50%;border:1px solid rgba(128,128,128,.3);background:transparent;color:inherit;font-size:13px;cursor:pointer;display:grid;place-items:center;padding:0}
+.c2-wltabs button.on{border-color:#5B8DEF;background:rgba(91,141,239,.25)}.c2-wltabs button.auto{font:600 11px var(--mono)}
+.c2-wlsep{width:1px;height:20px;align-self:center;background:rgba(128,128,128,.3);margin:0 2px}
+.c2-wlcols{display:grid;grid-template-columns:1fr auto;padding:6px 14px;font:11px var(--mono);opacity:.6;text-transform:uppercase;letter-spacing:.05em}.c2-wlcols span:nth-child(3){display:none}
+.c2-side li{display:grid;grid-template-columns:1fr auto 16px;gap:8px;align-items:center;padding:8px 10px 8px 14px;border-radius:0;border-bottom:1px solid rgba(128,128,128,.12);cursor:pointer}
+.c2-wn{min-width:0}.c2-wn b{display:block;font:600 13px var(--sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.c2-wn span{display:block;font:11.5px var(--sans);opacity:.6;margin-top:1px}
+.c2-wv{text-align:right;font:12.5px var(--mono)}.c2-wv b{display:block;font-weight:600}.c2-wv span{font-size:11.5px}
+.c2-side li.c2-sec{grid-template-columns:1fr 16px;padding:10px 14px 6px;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;opacity:.75;border-bottom:0}
+.c2-side li.c2-empty{display:block;font:12.5px var(--sans);opacity:.7;line-height:1.5;cursor:default}
+.c2-icons{display:flex;flex-wrap:wrap;gap:2px;padding:4px 6px}.c2-icons button{width:30px!important;padding:4px!important;text-align:center!important;font-size:15px!important}.c2-icons button.on{background:rgba(91,141,239,.3)}
+/* the search panel */
+.c2-dlgw{position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.35);display:flex;justify-content:center;align-items:flex-start;padding-top:64px}
+.c2-dlg{width:min(820px,calc(100% - 32px));max-height:calc(100% - 96px);display:flex;flex-direction:column;background:#1E222D;border:1px solid rgba(128,128,128,.3);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+html:not([data-theme=dark]) .c2-dlg{background:#fff}
+.c2-dq{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(128,128,128,.22)}
+.c2-dq input{flex:1;border:0;background:none;color:inherit;font:15px var(--mono);outline:none;min-width:0}
+.c2-dhint{padding:8px 16px;font:12.5px var(--sans);min-height:18px;border-bottom:1px solid rgba(128,128,128,.14)}
+.c2-sig{margin-right:12px}.c2-sig b{font:600 12.5px var(--mono);color:#5B8DEF;margin-right:6px}.c2-ok{color:#3FB68B}.c2-bad{color:#E0607E}.c2-tip{opacity:.75}
+.c2-dtabs{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 16px}
+.c2-dres{overflow:auto;padding:0 8px 10px}
+.c2-dnote{padding:8px 10px;font:12.5px var(--sans);opacity:.75;margin:0}
+.c2-place{padding:10px;border-radius:10px;cursor:pointer}.c2-place:hover,.c2-place.sel{background:rgba(91,141,239,.12)}
+.c2-pn{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}.c2-pn b{font:600 14px var(--sans)}.c2-pn span{font:11px var(--mono);opacity:.6;text-transform:uppercase;letter-spacing:.05em}
+.c2-pm{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:3px 0}.c2-pseg{width:52px;font:11.5px var(--mono);opacity:.6}
+.c2-pm button{padding:3px 8px;border-radius:999px;border:1px solid rgba(128,128,128,.3);background:transparent;color:inherit;font:12px var(--sans);cursor:pointer}.c2-pm button:hover{border-color:#5B8DEF;background:rgba(91,141,239,.2)}
+.c2-fn{display:grid;grid-template-columns:150px 1fr;gap:2px 12px;width:100%;text-align:left;padding:10px;border:0;border-radius:10px;background:none;color:inherit;cursor:pointer}.c2-fn:hover{background:rgba(91,141,239,.12)}
+.c2-fn code{font:600 13px var(--mono);color:#5B8DEF;grid-row:span 2}.c2-fn span{font:13px var(--sans)}.c2-fn em{font:11.5px var(--mono);opacity:.6;font-style:normal}
+.c2-place .c2-pm{display:none}.c2-place.sel .c2-pm{display:flex}.c2-place.sel .c2-pq{display:none}
+.c2-pq{margin-left:auto;display:flex;gap:4px;font-style:normal}.c2-pq button{padding:2px 8px;border-radius:999px;border:1px solid rgba(128,128,128,.3);background:transparent;color:inherit;font:12px var(--sans);cursor:pointer}.c2-pq button:hover{border-color:#5B8DEF}
+.c2-place{padding:8px 10px}.c2-place .c2-pn{margin-bottom:0}.c2-place.sel .c2-pn{margin-bottom:6px}
 </style></head><body>
 <header class="top"><div class="top-in">
 <div class="sb-head"><button type="button" class="pt-logo top-logo" data-tab="market" aria-label="Plotted, home"><svg class="pl-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10.5 23.5 5.5 27 25 8 27.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 10.5 27 25" stroke="currentColor" stroke-width="1" stroke-dasharray="1.6 2.2" opacity=".55"/><circle cx="23.5" cy="5.5" r="4" class="pl-dot"/></svg><span class="pl-word">plotted</span></button><button type="button" class="sbBtn" id="sbBtn" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 2.5v11" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
@@ -2267,6 +2314,7 @@ html:not([data-theme=dark]) .c2-menu{background:#fff}
 
 
 </div>
+<div id="tabCharts2" role="tabpanel" hidden></div>
 <div id="tabAnalysis" role="tabpanel" hidden>
 <section class="tv" id="tv" aria-label="Charts">
  <div class="tv-top" id="tvTop">
@@ -4977,7 +5025,7 @@ else document.querySelector(".spbar").hidden=true;
 
 /* ---------- tabs ---------- */
 // Views, one at a time: Home (the logo), Snapshot, Map, Suburbs, Analysis, Portfolio, Your budget, Extension. Each has its own address (#map, #analysis, #suburbs, #budget) so back and links work.
-const VIEWS={market:"tabMarket",weekly:"tabWeekly",map:"tabMap",analysis:"tabAnalysis",suburbs:"tabSuburbs",extension:"tabExt",portfolio:"tabPort",budget:"tabBudget"};let view="market";
+const VIEWS={market:"tabMarket",weekly:"tabWeekly",map:"tabMap",analysis:"tabAnalysis",charts2:"tabCharts2",suburbs:"tabSuburbs",extension:"tabExt",portfolio:"tabPort",budget:"tabBudget"};let view="market";
 function showTab(t,how){t=String(t||"").split("?")[0];if(t==="check")t="extension";if(!VIEWS[t])t="market";/* the Check a listing page became the Extension page (28 Nov) */if(typeof tourS!=="undefined"&&tourS)tourEnd();const was=view;view=t;
  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));document.querySelectorAll(".sb-ext").forEach(b=>b.classList.toggle("on",t==="extension"));
  for(const[k,id]of Object.entries(VIEWS))$(id).hidden=k!==t;document.body.dataset.view=t;
@@ -6011,23 +6059,49 @@ let pfRT=0;addEventListener("resize",()=>{if(view!=="portfolio")return;clearTime
 {const st=showTab;showTab=function(t,how){if(t!=="portfolio"){PFV.open=null;PFV.add=null;const d=$("pfDr");if(d)d.classList.remove("on");const m=$("pfAdd");if(m)m.remove();document.body.classList.remove("pf-lock");}st(t,how);};}
 /* ---------- Charts v2 (30 Nov): canvas charts on monthly series, with chart maths ----------
    Reached at #charts2 while it is being built (the old workspace stays at #analysis until v2 matches it).
-   - Data: every series is a Float64Array over the months in MS.m (NaN = no figure), built once from anVal() and kept.
-     Suburb figures live in the 5-year history chunks (data/web/hist_N.js): the chunks in view load first, the rest in
-     the background, so after the first few seconds every chart is instant.
+   - Data: every series is a Float64Array over the months in MS.m (NaN = no figure), built once and kept. Suburb figures
+     live in the 5-year history chunks (data/web/hist_N.js): the chunks in view load first, the rest in the background.
+     Every sale (scatter) reads the suburbs' property files one by one, never blocking the page.
    - Chart maths: a series is an expression. Atoms are [Name houses|units measure], e.g. [Ryde houses] or
-     [Greater Sydney units rent]; combine with + - * / ^ and functions sma(x,n), yoy(x), chg(x,n), lag(x,n), log(x), idx(x).
-   - Canvas drawing, panes by unit, pan and zoom (also into the years before records begin), crosshair, legend with
-     hide/remove, drawings (trend, horizontal, vertical, rectangle), a right-click menu (grid strength, log scale, reset).
+     [Greater Sydney units rent]; combine with + - * / ^ and functions (C2_FNDOC). The search panel builds them.
+   - Panes by unit, pan and zoom (also before records begin), crosshair, legend (hide, remove, colour, drag to another
+     chart), drawings (hover, select, move, delete), right-click menu, A/L under the price scale, layouts.
+   - Watchlists: several lists with icons and sections, the tracked suburbs (hs_favs), and automatic lists
+     (S most sales, G biggest rises, L biggest falls).
    State is saved in localStorage hs_c2. */
 {
 const C2_COL=["#E4EBE6","#5B8DEF","#3FB68B","#C9A227","#E0607E","#9B7BE0","#E88A3A","#3EC1D3","#A3B18A","#D07FC8"];
-const C2_MET={price:"$",sales:"n",rent:"r",yield:"%",yoy:"%",vol:"v"};
-const C2_MWORD={price:"",sales:"sales",rent:"rent",yield:"yield",yoy:"change on a year",vol:"dollars traded"};
+// measures: unit, words in the atom, label, who has it
+const C2_M={
+ price:{u:"$",w:"",t:"Median price"},
+ price12:{u:"$",w:"12-month median",t:"12-month median",only:a=>a.k==="a"&&["syd","reg","all"].includes(a.id)},
+ low:{u:"$",w:"lower quarter",t:"Lower quarter price",only:a=>a.k==="s"},
+ high:{u:"$",w:"upper quarter",t:"Upper quarter price",only:a=>a.k==="s"},
+ sales:{u:"n",w:"sales",t:"Sales, past 12 months",col:1},
+ vol:{u:"v",w:"dollars traded",t:"Dollars traded, 12 months",col:1},
+ rent:{u:"r",w:"rent",t:"Median rent (new leases)"},
+ yield:{u:"%",w:"yield",t:"Rental yield"},
+ yoy:{u:"%",w:"change on a year",t:"Change on a year"},
+ dots:{u:"$",w:"every sale",t:"Every sale (scatter)",dots:1}};
+const C2_MORDER=["price","price12","dots","sales","vol","rent","yield","yoy","low","high"];
 const C2_UNIT={"$":"Price","n":"Sales","r":"Rent a week","%":"Per cent","v":"Dollars traded","x":"Value"};
+const C2_FNDOC=[
+ ["yoy","yoy(X)","Change on a year, as a %","yoy([Ryde houses])"],
+ ["chg","chg(X, n)","Change over n months, as a %","chg([Ryde houses], 3)"],
+ ["lag","lag(X, n)","The value n months earlier","[Ryde houses] / lag([Ryde houses], 12)"],
+ ["sma","sma(X, n)","Average of the last n months (smooths a line)","sma([Greater Sydney houses], 12)"],
+ ["idx","idx(X)","Rebased to 100 at its first month","idx([Ryde houses])"],
+ ["log","log(X)","Natural log","log([Ryde houses])"],
+ ["/","X / Y","Ratio: one place against another","[Ryde houses] / [Greater Sydney houses]"],
+ ["-","X − Y","Difference between two series","[Ryde houses] - [Ryde units]"],
+ ["*","X × n","Scale a series","[Ryde houses rent] * 52"]];
+const C2_ICONS=["⭐","🏠","🏢","📈","📉","🌊","🏫","🚆","💰","🔥","🧭","🌳"];
 const c2Load=()=>{try{const v=JSON.parse(localStorage.getItem("hs_c2"));if(v&&v.v===1&&Array.isArray(v.charts)&&v.charts.length)return v;}catch(e){}return null;};
-const c2Def=()=>({v:1,lay:"1",act:0,grid:.1,cross:1,r:10,charts:[{s:[{e:"[Greater Sydney houses]",c:C2_COL[0],on:1},{e:"[Greater Sydney houses sales]",c:C2_COL[0],on:1,sty:"col"}],dr:[],log:0}],
- wl:["[Greater Sydney houses]","[Regional NSW (outside Sydney) houses]","[Newcastle & Lake Macquarie houses]","[Central Coast houses]","[Wollongong & Illawarra houses]"]});
-let S2=c2Load()||c2Def();const c2Save=()=>{try{localStorage.setItem("hs_c2",JSON.stringify(S2));}catch(e){}};
+const c2Def=()=>({v:1,lay:"1",act:0,grid:.12,cross:1,r:10,charts:[{s:[{e:"[Greater Sydney houses]",c:C2_COL[0],on:1},{e:"[Greater Sydney houses sales]",c:C2_COL[0],on:1,sty:"col"}],dr:[],log:0}]});
+let S2=c2Load()||c2Def();
+// watchlists (migrated from the single list of the first preview)
+if(!S2.wls){S2.wls=[{name:"Regions",icon:"🧭",items:(S2.wl||["[Greater Sydney houses]","[Regional NSW (outside Sydney) houses]","[Newcastle & Lake Macquarie houses]","[Central Coast houses]","[Wollongong & Illawarra houses]"]).map(e=>({e}))}];S2.wlA="fav";delete S2.wl;}
+const c2Save=()=>{try{localStorage.setItem("hs_c2",JSON.stringify(S2));}catch(e){}};
 const N2=()=>(MS&&MS.m?MS.m.length:0);
 let V2=null;   // view: {a,b} in month indexes (floats), shared by every chart
 
@@ -6035,24 +6109,39 @@ let V2=null;   // view: {a,b} in month indexes (floats), shared by every chart
 const c2Areas=()=>Object.entries(anAreas).map(([id,n])=>({k:"a",id,n}));
 const c2SubN=id=>title(id.replace(/ \d{4}$/,""))+(/ \d{4}$/.test(id)?" "+id.slice(-4):"");
 const c2Names=(()=>{let L=null;return()=>L||(L=c2Areas().concat(anSubs.map(id=>({k:"s",id,n:c2SubN(id)}))));})();
+const C2_WRE=new RegExp("\\s("+Object.values(C2_M).map(m=>m.w).filter(Boolean).sort((a,b)=>b.length-a.length).join("|")+"|price|median|range low|range high)$","i");
 function c2Atom(txt){const t=txt.trim().replace(/\s+/g," ");let m="price",seg="house",rest=t;
- const mw=rest.match(/\s(sales|rent|yield|yoy|change on a year|vol|dollars traded|price|median)$/i);if(mw){const w=mw[1].toLowerCase();m=w==="change on a year"?"yoy":w==="dollars traded"?"vol":w==="median"?"price":w;rest=rest.slice(0,mw.index);}
+ const mw=rest.match(C2_WRE);if(mw){const w=mw[1].toLowerCase();m=Object.keys(C2_M).find(k=>C2_M[k].w===w)||(w==="range low"?"low":w==="range high"?"high":"price");rest=rest.slice(0,mw.index);}
  const sw=rest.match(/\s(houses|house|units|unit)$/i);if(sw){seg=/unit/i.test(sw[1])?"unit":"house";rest=rest.slice(0,sw.index);}
  const q=rest.toUpperCase(),hit=c2Names().find(x=>x.n.toUpperCase()===q)||c2Names().find(x=>x.k==="s"&&x.id===q);
  return hit?{k:hit.k,id:hit.id,seg,m,n:hit.n}:null;}
-const c2AtomTxt=a=>`[${a.n} ${a.seg==="unit"?"units":"houses"}${C2_MWORD[a.m]?" "+C2_MWORD[a.m]:""}]`;
+const c2AtomTxt=a=>`[${a.n} ${a.seg==="unit"?"units":"houses"}${C2_M[a.m]&&C2_M[a.m].w?" "+C2_M[a.m].w:""}]`;
+const c2Has=(a,m)=>!C2_M[m].only||C2_M[m].only(a);
 
 /* ---- data: one array per atom, kept once complete ---- */
 const c2Arr={};
 const c2Chunks=()=>{const n=Math.floor((N2()-1)/HCH)+1;return Number.isFinite(n)?n:1;};
 const c2AllLoaded=()=>{if(!(HCH<1e8))return true;for(let c=0;c<c2Chunks();c++)if(!(window.HIST&&window.HIST[c]))return false;return true;};
-let c2Pre=0;function c2Prefetch(){if(c2Pre||!(HCH<1e8))return;c2Pre=1;const v=V2||{a:0,b:N2()};const first=[];for(let c=Math.max(0,Math.floor(v.a/HCH));c<=Math.min(c2Chunks()-1,Math.floor(v.b/HCH));c++)first.push(c);
- first.forEach(c=>histLoad(c));setTimeout(()=>{for(let c=c2Chunks()-1;c>=0;c--)histLoad(c);},1200);}
+let c2Pre=0;function c2Prefetch(){if(c2Pre||!(HCH<1e8))return;c2Pre=1;const v=V2||{a:0,b:N2()};for(let c=Math.max(0,Math.floor(v.a/HCH));c<=Math.min(c2Chunks()-1,Math.floor(v.b/HCH));c++)histLoad(c);
+ setTimeout(()=>{for(let c=c2Chunks()-1;c>=0;c--)histLoad(c);},1200);}
 function c2Data(a){const key=a.k+"|"+a.id+"|"+a.seg+"|"+a.m;const hit=c2Arr[key];if(hit)return hit;
- const n=N2(),out=new Float64Array(n),s={k:a.k,id:a.id,seg:a.seg,m:a.m};let miss=false;
- for(let i=0;i<n;i++){let v=null;try{v=anVal(s,i);}catch(e){v=null;}out[i]=v==null||Array.isArray(v)||!isFinite(v)?NaN:v;}
- if(a.k==="s"&&!c2AllLoaded())miss=true;
- if(!miss)c2Arr[key]=out;return out;}
+ const n=N2(),out=new Float64Array(n).fill(NaN);let needHist=a.k==="s";
+ if(a.m==="price12"){const s=(MS.mkt[a.id]||{})[a.seg]||[];for(let i=0;i<n;i++)if(s[i]!=null)out[i]=s[i]*1000;}
+ else if(a.m==="low"||a.m==="high"){const k=a.id+"|"+a.seg,w=a.m==="low"?2:3;for(let i=0;i<n;i++){const v=sv(k,w,i);if(v!=null)out[i]=v;}}
+ else if(a.m==="sales"){const subs=a.k==="s"?[a.id]:anSubsOf(a);needHist=true;if(c2AllLoaded())for(const loc of subs){const k=loc+"|"+a.seg;for(let i=0;i<n;i++){const v=sv(k,4,i);if(v!=null)out[i]=(isNaN(out[i])?0:out[i])+v;}}}
+ else{const s={k:a.k,id:a.id,seg:a.seg,m:a.m};for(let i=0;i<n;i++){let v=null;try{v=anVal(s,i);}catch(e){v=null;}if(v!=null&&!Array.isArray(v)&&isFinite(v))out[i]=v;}}
+ if(!needHist||c2AllLoaded())c2Arr[key]=out;return out;}
+
+/* ---- every sale: suburb property files, loaded one at a time ---- */
+const C2_MAXDOTS=160,c2DotS={};
+function c2Dots(a){const key=a.k+"|"+a.id+"|"+a.seg;let D_=c2DotS[key];if(D_)return D_;
+ const subs=a.k==="s"?[a.id]:anSubsOf(a);D_=c2DotS[key]={i:new Float32Array(0),p:new Float32Array(0),n:0,got:0,total:subs.length,done:false,err:subs.length>C2_MAXDOTS?`${subs.length} suburbs is too many sales to draw: pick a region or a suburb`:null};
+ if(D_.err){D_.done=true;return D_;}
+ const I=[],P=[];(async()=>{for(const loc of subs){try{if(!(window.PR&&window.PR[loc]))await loadJS(`data/props/${pslug(loc)}.js`);const R=window.PR&&window.PR[loc];
+   if(R)for(const row of R.p){if(!!row[5]!==(a.seg==="unit"))continue;for(const t of row[7]){if(t[3]&&(t[3]>1||t[3]<0))continue;const p=t[2];if(!p)continue;const i=anMi(t[1]??t[0]);if(i<0)continue;I.push(i);P.push(p);}}}catch(e){}
+  D_.got++;if(D_.got%4===0||D_.got===subs.length){D_.i=Float32Array.from(I);D_.p=Float32Array.from(P);D_.n=I.length;c2Draw();await new Promise(r=>setTimeout(r,0));}}
+  D_.done=true;c2Cache.forEach((v,k)=>{if(k.includes("every sale"))c2Cache.delete(k);});c2Draw();})();
+ return D_;}
 
 /* ---- chart maths: tokenise, parse, evaluate on arrays ---- */
 function c2Tok(src){const t=[];let i=0;while(i<src.length){const ch=src[i];
@@ -6060,15 +6149,15 @@ function c2Tok(src){const t=[];let i=0;while(i<src.length){const ch=src[i];
   if(ch==="["){const j=src.indexOf("]",i);if(j<0)throw new Error("A [ has no closing ]");t.push({t:"atom",v:src.slice(i+1,j)});i=j+1;continue;}
   if(/[0-9.]/.test(ch)){let j=i;while(j<src.length&&/[0-9.]/.test(src[j]))j++;t.push({t:"num",v:parseFloat(src.slice(i,j))});i=j;continue;}
   if(/[a-z]/i.test(ch)){let j=i;while(j<src.length&&/[a-z0-9_]/i.test(src[j]))j++;t.push({t:"id",v:src.slice(i,j).toLowerCase()});i=j;continue;}
-  if("+-*/^(),×÷".includes(ch)){t.push({t:"op",v:ch==="×"?"*":ch==="÷"?"/":ch});i++;continue;}
+  if("+-*/^(),×÷−".includes(ch)){t.push({t:"op",v:ch==="×"?"*":ch==="÷"?"/":ch==="−"?"-":ch});i++;continue;}
   throw new Error(`Unexpected "${ch}"`);}return t;}
 function c2Parse(src){const T=c2Tok(src);let p=0;const peek=()=>T[p],eat=v=>{const x=T[p];if(!x||(v&&x.v!==v))throw new Error(v?`Expected ${v}`:"Unexpected end");p++;return x;};
- const prim=()=>{const x=peek();if(!x)throw new Error("Unexpected end");
+ const prim=()=>{const x=peek();if(!x)throw new Error("Unfinished: add a place or a number");
   if(x.t==="num"){p++;return{n:x.v};}
   if(x.t==="atom"){p++;const a=c2Atom(x.v);if(!a)throw new Error(`No suburb or area called "${x.v}"`);return{a};}
   if(x.t==="op"&&x.v==="("){p++;const e=add();eat(")");return e;}
   if(x.t==="op"&&x.v==="-"){p++;return{f:"neg",x:[pow()]};}
-  if(x.t==="id"){p++;eat("(");const args=[add()];while(peek()&&peek().v===","){p++;args.push(add());}eat(")");return{f:x.v,x:args};}
+  if(x.t==="id"){p++;if(!C2_FN[x.v])throw new Error(`"${x.v}" isn't a function. Put places in [ ], e.g. [Ryde houses]`);eat("(");const args=[add()];while(peek()&&peek().v===","){p++;args.push(add());}eat(")");return{f:x.v,x:args};}
   throw new Error(`Unexpected "${x.v}"`);};
  const pow=()=>{let l=prim();while(peek()&&peek().v==="^"){p++;l={o:"^",l,r:prim()};}return l;};
  const mul=()=>{let l=pow();while(peek()&&(peek().v==="*"||peek().v==="/")){const o=eat().v;l={o,l,r:pow()};}return l;};
@@ -6083,55 +6172,74 @@ const C2_FN={
  idx:x=>{const o=new Float64Array(x.length).fill(NaN);let b=NaN;for(let i=0;i<x.length;i++){if(isNaN(b)&&!isNaN(x[i]))b=x[i];o[i]=x[i]/b*100;}return o;}};
 function c2Eval(node,ctx){const n=N2();
  if(node.n!=null)return new Float64Array(n).fill(node.n);
- if(node.a){ctx.atoms.push(node.a);return c2Data(node.a);}
+ if(node.a){if(node.a.m==="dots")throw new Error("Every sale can't be used in maths: chart it on its own");ctx.atoms.push(node.a);return c2Data(node.a);}
  if(node.o){const l=c2Eval(node.l,ctx),r=c2Eval(node.r,ctx),o=new Float64Array(n);for(let i=0;i<n;i++){const a=l[i],b=r[i];o[i]=node.o==="+"?a+b:node.o==="-"?a-b:node.o==="*"?a*b:node.o==="/"?a/b:Math.pow(a,b);}return o;}
- if(node.f){const fn=C2_FN[node.f];if(!fn)throw new Error(`Unknown function ${node.f}()`);const x=c2Eval(node.x[0],ctx);const k=node.x[1]&&node.x[1].n!=null?node.x[1].n:undefined;return fn(x,k);}
+ if(node.f){const fn=C2_FN[node.f];const x=c2Eval(node.x[0],ctx);const k=node.x[1]&&node.x[1].n!=null?node.x[1].n:undefined;return fn(x,k);}
  return new Float64Array(n).fill(NaN);}
-// a series' values and unit: one atom keeps its unit; maths gives a plain value (ratios, differences)
 const c2Cache=new Map();
 function c2Series(s){const hit=c2Cache.get(s.e);if(hit&&hit.done)return hit;
- try{const tree=c2Parse(s.e),ctx={atoms:[]},v=c2Eval(tree,ctx);
-  const single=tree.a?tree.a:null,unit=single?C2_MET[single.m]:(tree.f==="yoy"||tree.f==="chg")?"%":"x";
-  const done=ctx.atoms.every(a=>a.k!=="s"||c2AllLoaded());const lab=single?c2AtomTxt(single).slice(1,-1)+(single.m==="price"&&single.k==="a"?" · 3-month median":single.m==="price"?" · 12-month median":""):s.e.replace(/[[\]]/g,"");
+ try{const tree=c2Parse(s.e);
+  if(tree.a&&tree.a.m==="dots"){const D_=c2Dots(tree.a);const r={dots:D_,v:new Float64Array(N2()).fill(NaN),unit:"$",lab:c2AtomTxt(tree.a).slice(1,-1)+(D_.done?` · ${D_.n.toLocaleString("en-AU")} sales`:` · loading ${D_.got} of ${D_.total} suburbs`),done:D_.done,err:D_.err};c2Cache.set(s.e,r);return r;}
+  const ctx={atoms:[]},v=c2Eval(tree,ctx);
+  const single=tree.a?tree.a:null,unit=single?C2_M[single.m].u:(tree.f==="yoy"||tree.f==="chg")?"%":"x";
+  const done=ctx.atoms.every(a=>(a.k!=="s"&&a.m!=="sales")||c2AllLoaded());
+  const lab=single?c2AtomTxt(single).slice(1,-1)+(single.m==="price"&&single.k==="a"?" · 3-month median":single.m==="price"?" · 12-month median":""):s.e.replace(/[[\]]/g,"");
   const r={v,unit,lab,done,err:null};c2Cache.set(s.e,r);return r;}
  catch(e){const r={v:new Float64Array(N2()).fill(NaN),unit:"x",lab:s.e,done:true,err:String(e.message||e)};c2Cache.set(s.e,r);return r;}}
 
 /* ---- formatting ---- */
 const c2Fmt=(u,v,ax)=>{if(v==null||!isFinite(v))return"–";if(u==="x"){const a=Math.abs(v);return a>=1e6?(v/1e6).toFixed(2)+"m":a>=1e3?Math.round(v).toLocaleString("en-AU"):a>=10?v.toFixed(1):a>=1?v.toFixed(ax?2:3):v.toFixed(ax?3:4);}return anFmt(u,v,"abs",ax);};
 const c2Lab=i=>{const k=anM0+Math.round(i),y=Math.floor(k/12),m=((k%12)+12)%12;return{y,m,s:`${MON[m].slice(0,3)} ${y}`};};
+const LAYI={"1":'<rect x="2" y="3" width="16" height="14" rx="1.5"/>',"2h":'<rect x="2" y="3" width="7.5" height="14" rx="1.5"/><rect x="10.5" y="3" width="7.5" height="14" rx="1.5"/>',"2v":'<rect x="2" y="3" width="16" height="6.5" rx="1.5"/><rect x="2" y="10.5" width="16" height="6.5" rx="1.5"/>',"4":'<rect x="2" y="3" width="7.5" height="6.5" rx="1.5"/><rect x="10.5" y="3" width="7.5" height="6.5" rx="1.5"/><rect x="2" y="10.5" width="7.5" height="6.5" rx="1.5"/><rect x="10.5" y="10.5" width="7.5" height="6.5" rx="1.5"/>'};
+const layIcon=k=>`<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">${LAYI[k]}</svg>`;
 
-/* ---- DOM ---- */
-const root=document.createElement("div");root.id="tabCharts2";root.setAttribute("role","tabpanel");root.hidden=true;
+/* ---- DOM (the panel itself is in page.html, so it shows at once on #charts2) ---- */
+const root=$("tabCharts2");
 root.innerHTML=`<section class="c2" aria-label="Charts">
  <div class="c2-top">
-  <div class="c2-q"><input id="c2q" autocomplete="off" spellcheck="false" placeholder="Type a suburb or area, or chart maths like [Ryde houses] / [Greater Sydney houses]" aria-label="Series or chart maths"><ul id="c2s" class="c2-sugg" role="listbox" hidden></ul></div>
-  <button class="c2-b c2-pri" id="c2show" type="button" title="Show only this on the chart">Show</button><button class="c2-b" id="c2add" type="button" title="Add to the chart">+ Add</button>
+  <button class="c2-qb" id="c2qb" type="button" title="Search a place, pick a measure, or build chart maths"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg><span id="c2qbt">Search</span></button>
+  <button class="c2-b" id="c2add" type="button" title="Add a series to the highlighted chart">+ Add</button>
   <span class="c2-sep"></span>
-  <span class="c2-seg" id="c2lay" role="group" aria-label="Layout"><button data-lay="1">1</button><button data-lay="2h">2</button><button data-lay="2v">2↕</button><button data-lay="4">4</button></span>
-  <button class="c2-b" id="c2fit" type="button">Fit</button>
+  <div class="c2-layw"><button class="c2-b c2-ico" id="c2layb" type="button" title="Layout" aria-haspopup="true"></button><div class="c2-layp" id="c2layp" hidden>${Object.keys(LAYI).map(k=>`<button data-lay="${k}" title="${{"1":"One chart","2h":"Two, side by side","2v":"Two, stacked","4":"Four"}[k]}">${layIcon(k)}</button>`).join("")}</div></div>
+  <button class="c2-b" id="c2fit" type="button" title="Fit every chart to its data">Fit</button>
   <span class="c2-err" id="c2err" role="alert"></span>
  </div>
  <div class="c2-main">
   <div class="c2-tools" role="toolbar" aria-label="Drawing tools"><button data-tool="" title="Cross: pan and zoom (Esc)" aria-pressed="true">✛</button><button data-tool="tl" title="Trend line">╱</button><button data-tool="hl" title="Horizontal line">─</button><button data-tool="vl" title="Vertical line">│</button><button data-tool="rc" title="Rectangle">▭</button><button data-tool="clr" title="Remove all drawings on this chart">🗑</button></div>
   <div class="c2-grid" id="c2g"></div>
-  <aside class="c2-side" aria-label="Watchlist"><h3>Watchlist <button class="c2-b c2-sm" id="c2wladd" type="button" title="Add what's in the box to the watchlist">+</button></h3><ul id="c2wl"></ul><p class="c2-help">Click to chart it. Chart maths: <code>+ − × ÷ ^</code>, <code>sma(x,12)</code>, <code>yoy(x)</code>, <code>chg(x,n)</code>, <code>lag(x,n)</code>, <code>idx(x)</code>, <code>log(x)</code>.</p></aside>
+  <aside class="c2-side" aria-label="Watchlists">
+   <div class="c2-wlh"><button class="c2-wlname" id="c2wlname" type="button"></button><span class="c2-wlact"><button class="c2-b c2-sm" id="c2wladd" type="button" title="Add the main series of the highlighted chart">+</button><button class="c2-b c2-sm" id="c2wlmore" type="button" title="List options">⋯</button></span></div>
+   <div class="c2-wltabs" id="c2wltabs"></div>
+   <div class="c2-wlcols"><span>Place</span><span>Last</span><span>Year</span></div>
+   <ul id="c2wl"></ul>
+  </aside>
  </div>
  <div class="c2-bot"><span class="c2-seg" id="c2rng" role="group" aria-label="Range"><button data-r="1">1Y</button><button data-r="3">3Y</button><button data-r="5">5Y</button><button data-r="10">10Y</button><button data-r="20">20Y</button><button data-r="0">All</button></span><span class="c2-note" id="c2note"></span></div>
  <div class="c2-menu" id="c2menu" hidden></div>
+ <div class="c2-dlgw" id="c2dlg" hidden><div class="c2-dlg" role="dialog" aria-label="Search and chart maths">
+  <div class="c2-dq"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>
+   <input id="c2q" autocomplete="off" spellcheck="false" placeholder="Search a suburb or region, or build maths, e.g. [Ryde houses] / [Greater Sydney houses]" aria-label="Search or chart maths">
+   <button class="c2-b c2-sm" id="c2clr" type="button">Clear</button><button class="c2-b c2-pri" id="c2go" type="button">Show</button></div>
+  <div class="c2-dhint" id="c2hint"></div>
+  <div class="c2-dtabs"><span class="c2-seg" id="c2tab"><button data-t="all" aria-pressed="true">All</button><button data-t="a">Regions</button><button data-t="s">Suburbs</button><button data-t="f">ƒx Maths</button></span>
+   <span class="c2-seg" id="c2mode" title="Replace what's on the highlighted chart, or add to it"><button data-mode="show">Replace chart</button><button data-mode="add">Add to chart</button></span></div>
+  <div class="c2-dres" id="c2res"></div>
+ </div></div>
 </section>`;
-const anchor=$("tabAnalysis");anchor.parentNode.insertBefore(root,anchor.nextSibling);
-VIEWS.charts2="tabCharts2";
 
 /* ---- view ---- */
-function c2DataExt(){let a=Infinity,b=-Infinity;for(const ch of S2.charts.slice(0,c2N()))for(const s of ch.s){if(!s.on)continue;const v=c2Series(s).v;for(let i=0;i<v.length;i++)if(!isNaN(v[i])){a=Math.min(a,i);break;}for(let i=v.length-1;i>=0;i--)if(!isNaN(v[i])){b=Math.max(b,i);break;}}return isFinite(a)?{a,b}:{a:0,b:N2()-1};}
+function c2DataExt(){let a=Infinity,b=-Infinity;for(const ch of S2.charts.slice(0,c2N()))for(const s of ch.s){if(!s.on)continue;const r=c2Series(s);
+  if(r.dots){const D_=r.dots;for(let j=0;j<D_.n;j++){const i=D_.i[j];if(i<a)a=i;if(i>b)b=i;}continue;}
+  const v=r.v;for(let i=0;i<v.length;i++)if(!isNaN(v[i])){a=Math.min(a,i);break;}for(let i=v.length-1;i>=0;i--)if(!isNaN(v[i])){b=Math.max(b,i);break;}}
+ return isFinite(a)?{a:Math.floor(a),b:Math.ceil(b)}:{a:0,b:N2()-1};}
 function c2View(){if(!V2){const e=c2DataExt(),b=e.b+1.5,n=S2.r?S2.r*12:b-e.a+3;V2={a:b-n,b};}return V2;}
 const c2N=()=>({"1":1,"2h":2,"2v":2,"4":4})[S2.lay]||1;
 
 /* ---- cells and drawing ---- */
-let cells=[],hover=null,tool="",drag=null,raf=0;
+let cells=[],hover=null,tool="",drag=null,raf=0,hovDr=null;
 const dpr=()=>Math.min(2,window.devicePixelRatio||1);
 function c2Build(){const g=$("c2g");g.dataset.lay=S2.lay;while(S2.charts.length<c2N())S2.charts.push({s:[],dr:[],log:0});
- g.innerHTML="";cells=[];for(let ci=0;ci<c2N();ci++){const el=document.createElement("div");el.className="c2-cell";el.innerHTML=`<canvas></canvas><div class="c2-leg"></div>`;g.appendChild(el);cells.push({el,cv:el.querySelector("canvas"),leg:el.querySelector(".c2-leg"),panes:[]});}
+ g.innerHTML="";cells=[];for(let ci=0;ci<c2N();ci++){const el=document.createElement("div");el.className="c2-cell";el.innerHTML=`<canvas></canvas><div class="c2-leg"></div><div class="c2-drop">Drop to move the series here</div>`;g.appendChild(el);cells.push({el,cv:el.querySelector("canvas"),leg:el.querySelector(".c2-leg"),panes:[]});}
  cells.forEach((c,ci)=>c2Wire(c,ci));}
 function c2Draw(){cancelAnimationFrame(raf);raf=requestAnimationFrame(c2Paint);}
 function c2Theme(){const dk=document.documentElement.dataset.theme==="dark";return{bg:dk?"#131722":"#FFFFFF",ink:dk?"#D1D4DC":"#131722",mute:dk?"#787B86":"#6A6D78",line:dk?"255,255,255":"0,0,0",dk};}
@@ -6141,7 +6249,6 @@ function c2Paint(){if(root.hidden||!MS)return;const V=c2View(),TH=c2Theme();let 
   const g=cv.getContext("2d");g.setTransform(d,0,0,d,0,0);g.fillStyle=TH.bg;g.fillRect(0,0,W,H);
   const R=72,B=24,T=4,span=V.b-V.a||1,X=i=>(i-V.a)/span*(W-R),IX=x=>V.a+x/(W-R)*span;
   const ser=ch.s.map(s=>({s,d:c2Series(s)}));if(ser.some(x=>!x.d.done))pending=true;
-  // panes: one per unit, in order of first appearance; the first is the tallest
   const units=[];ser.forEach(x=>{if(x.s.on&&!units.includes(x.d.unit))units.push(x.d.unit);});if(!units.length)units.push("$");
   const GAP=10,phv=ch.ph?Object.values(ch.ph):[],phm=phv.length?phv.reduce((x,y)=>x+y,0)/phv.length:1,wts=units.map((u,k)=>ch.ph?(ch.ph[u]||phm*.4):(k?1.2:3)),ws=wts.reduce((a,b)=>a+b,0),avail=H-B-T-(units.length-1)*GAP;let y0=T;
   cell.panes=units.map((u,k)=>{const h=avail*wts[k]/ws,p={u,y0,h};y0+=h+GAP;return p;});
@@ -6156,9 +6263,10 @@ function c2Paint(){if(root.hidden||!MS)return;const V=c2View(),TH=c2Theme();let 
   // time grid and labels
   const pxm=(W-R)/span,stY=[1,2,5,10,20,50].find(k=>k*12*pxm>=70)||50;g.font="11px Geist Mono, ui-monospace, monospace";g.textAlign="center";g.textBaseline="alphabetic";
   for(let i=Math.ceil(V.a);i<=Math.floor(V.b);i++){const L=c2Lab(i);if(L.m!==0||L.y%stY)continue;const x=X(i);g.strokeStyle=`rgba(${TH.line},${S2.grid})`;g.lineWidth=1;g.beginPath();g.moveTo(x+.5,T);g.lineTo(x+.5,H-B);g.stroke();if(x>16&&x<W-R-16){g.fillStyle=TH.mute;g.fillText(String(L.y),x,H-7);}}
-  // each pane: scale, grid, series
+  const tags=[];   // last-value tags, drawn last so they sit on top
   cell.panes.forEach(p=>{const ss=ser.filter(x=>x.s.on&&x.d.unit===p.u);let mn=Infinity,mx=-Infinity;
-   ss.forEach(x=>{const v=x.d.v;for(let i=lo;i<=hi;i++){const q=v[i];if(isNaN(q)||!isFinite(q))continue;if(q<mn)mn=q;if(q>mx)mx=q;}if(x.s.sty==="col")mn=Math.min(mn,0);});
+   ss.forEach(x=>{if(x.d.dots){const D_=x.d.dots,ps=[];for(let j=0;j<D_.n;j+=Math.max(1,Math.floor(D_.n/20000))){const i=D_.i[j];if(i>=V.a&&i<=V.b)ps.push(D_.p[j]);}ps.sort((u,v)=>u-v);if(ps.length){mn=Math.min(mn,ps[Math.floor(ps.length*.02)]);mx=Math.max(mx,ps[Math.floor(ps.length*.98)]);}return;}
+    const v=x.d.v;for(let i=lo;i<=hi;i++){const q=v[i];if(isNaN(q)||!isFinite(q))continue;if(q<mn)mn=q;if(q>mx)mx=q;}if(x.s.sty==="col")mn=Math.min(mn,0);});
    if(!isFinite(mn)){mn=0;mx=1;}const lg=ch.log&&mn>0&&p.u!=="%";const pad=(mx-mn)*.08||Math.abs(mx)*.1||1;if(lg){mn/=1.06;mx*=1.06;}else{if(mn!==0)mn-=pad;mx+=pad;}
    const man=ch.ys&&ch.ys[p.u];if(man&&(!lg||man[0]>0)){mn=man[0];mx=man[1];}
    const f=lg?Math.log:(v=>v),fa=f(mn),fb=f(mx),Y=v=>p.y0+p.h-(f(v)-fa)/(fb-fa||1)*p.h;p.Y=Y;p.inv=y=>{const q=fa+(p.y0+p.h-y)/p.h*(fb-fa);return lg?Math.exp(q):q;};p.mn=mn;p.mx=mx;
@@ -6167,69 +6275,94 @@ function c2Paint(){if(root.hidden||!MS)return;const V=c2View(),TH=c2Theme();let 
    g.strokeStyle=`rgba(${TH.line},.12)`;g.beginPath();g.moveTo(W-R+.5,p.y0);g.lineTo(W-R+.5,p.y0+p.h);g.stroke();
    if(p!==cell.panes[0]){const gy=p.y0-10,hot=hover&&hover.ci===ci&&hover.div===cell.panes.indexOf(p)||drag&&drag.mode==="pane"&&drag.ci===ci&&drag.k===cell.panes.indexOf(p);g.fillStyle=hot?"rgba(91,141,239,.28)":`rgba(${TH.line},.07)`;g.fillRect(0,gy,W,10);g.strokeStyle=hot?"#5B8DEF":`rgba(${TH.line},.22)`;g.beginPath();g.moveTo(0,gy+.5);g.lineTo(W,gy+.5);g.moveTo(0,gy+9.5);g.lineTo(W,gy+9.5);g.stroke();g.fillStyle=hot?"#5B8DEF":TH.mute;for(let q=-2;q<=2;q++){g.beginPath();g.arc((W-R)/2+q*7,gy+5,1.4,0,7);g.fill();}g.fillStyle=TH.mute;g.textAlign="left";g.textBaseline="top";g.fillText(C2_UNIT[p.u]||"",6,p.y0+3);}
    g.save();g.beginPath();g.rect(0,p.y0,W-R,p.h);g.clip();
-   ss.forEach(x=>{const v=x.d.v,col=x.s.c;if(x.s.sty==="col"){const bw=Math.max(1,pxm*.7),y0b=Y(Math.max(mn,0));g.fillStyle=col;g.globalAlpha=.55;for(let i=lo;i<=hi;i++){const q=v[i];if(isNaN(q))continue;const xx=X(i),yy=Y(q);g.fillRect(xx-bw/2,Math.min(yy,y0b),bw,Math.abs(y0b-yy)||1);}g.globalAlpha=1;return;}
-    g.strokeStyle=col;g.lineWidth=1.8;g.lineJoin="round";g.beginPath();let pen=false;for(let i=lo;i<=hi;i++){const q=v[i];if(isNaN(q)||!isFinite(q)){pen=false;continue;}const xx=X(i),yy=Y(q);pen?g.lineTo(xx,yy):g.moveTo(xx,yy);pen=true;}g.stroke();
-    // last value tag on the scale
-    for(let i=Math.min(hi,N2()-1);i>=lo;i--){const q=v[i];if(!isNaN(q)&&isFinite(q)){const yy=Math.max(p.y0+8,Math.min(p.y0+p.h-8,Y(q)));g.restore();g.fillStyle=col;g.fillRect(W-R+1,yy-8,R-2,16);g.fillStyle=anOn(col)==="#FFFFFF"?"#FFFFFF":"#131722";g.textAlign="left";g.textBaseline="middle";g.fillText(c2Fmt(p.u,q,1),W-R+5,yy);g.save();g.beginPath();g.rect(0,p.y0,W-R,p.h);g.clip();break;}}});
+   ss.forEach(x=>{const col=x.s.c;
+    if(x.d.dots){const D_=x.d.dots,r=D_.n>20000?1.1:D_.n>5000?1.5:2;g.fillStyle=col;g.globalAlpha=D_.n>20000?.35:.55;for(let j=0;j<D_.n;j++){const i=D_.i[j];if(i<V.a-1||i>V.b+1)continue;g.fillRect(X(i)-r/2,Y(D_.p[j])-r/2,r,r);}g.globalAlpha=1;return;}
+    const v=x.d.v;
+    if(x.s.sty==="col"){const bw=Math.max(1,pxm*.7),y0b=Y(Math.max(mn,0));g.fillStyle=col;g.globalAlpha=.55;for(let i=lo;i<=hi;i++){const q=v[i];if(isNaN(q))continue;const xx=X(i),yy=Y(q);g.fillRect(xx-bw/2,Math.min(yy,y0b),bw,Math.abs(y0b-yy)||1);}g.globalAlpha=1;}
+    else{g.strokeStyle=col;g.lineWidth=1.8;g.lineJoin="round";g.beginPath();let pen=false;for(let i=lo;i<=hi;i++){const q=v[i];if(isNaN(q)||!isFinite(q)){pen=false;continue;}const xx=X(i),yy=Y(q);pen?g.lineTo(xx,yy):g.moveTo(xx,yy);pen=true;}g.stroke();}
+    // the latest value: a dotted line across to the scale, and a tag on it
+    for(let i=N2()-1;i>=0;i--){const q=v[i];if(!isNaN(q)&&isFinite(q)){const yy=Y(q);if(yy>=p.y0&&yy<=p.y0+p.h){g.strokeStyle=col;g.globalAlpha=.55;g.setLineDash([2,3]);g.lineWidth=1;g.beginPath();g.moveTo(Math.max(0,X(i)),Math.round(yy)+.5);g.lineTo(W-R,Math.round(yy)+.5);g.stroke();g.setLineDash([]);g.globalAlpha=1;}
+      tags.push({y:Math.max(p.y0+8,Math.min(p.y0+p.h-8,yy)),col,t:c2Fmt(p.u,q,1)});break;}}});
    g.restore();});
-  // drawings (in data coordinates: month index + value, on the pane of their unit)
-  (ch.dr||[]).forEach((dw,k)=>{const p=cell.panes.find(q=>q.u===dw.u)||cell.panes[0];if(!p.Y)return;g.save();g.beginPath();g.rect(0,T,W-R,H-B-T);g.clip();g.strokeStyle=dw.sel?"#F5C542":"#5B8DEF";g.lineWidth=dw.sel?2:1.5;g.fillStyle="rgba(91,141,239,.12)";
-   const xa=X(dw.a[0]),ya=p.Y(dw.a[1]),xb=dw.b?X(dw.b[0]):xa,yb=dw.b?p.Y(dw.b[1]):ya;g.beginPath();
-   if(dw.t==="hl"){g.moveTo(0,ya);g.lineTo(W-R,ya);}else if(dw.t==="vl"){g.moveTo(xa,T);g.lineTo(xa,H-B);}else if(dw.t==="rc"){g.rect(Math.min(xa,xb),Math.min(ya,yb),Math.abs(xb-xa),Math.abs(yb-ya));g.fill();}else{g.moveTo(xa,ya);g.lineTo(xb,yb);}
-   g.stroke();if(dw.t==="tl"&&dw.b){const ch2=dw.b[1]/dw.a[1]-1,yrs=(dw.b[0]-dw.a[0])/12;g.fillStyle=TH.ink;g.font="11px Geist Mono, ui-monospace, monospace";g.textAlign="left";g.fillText(`${ch2>=0?"+":""}${(ch2*100).toFixed(1)}%${yrs>=1&&dw.a[1]>0&&dw.b[1]>0?` · ${((Math.pow(dw.b[1]/dw.a[1],1/yrs)-1)*100).toFixed(1)}% a yr`:""}`,xb+6,yb-6);}
+  g.font="11px Geist Mono, ui-monospace, monospace";g.textAlign="left";g.textBaseline="middle";
+  tags.forEach(t=>{g.fillStyle=t.col;g.fillRect(W-R+1,t.y-8,R-2,16);g.fillStyle=anOn(t.col)==="#FFFFFF"?"#FFFFFF":"#131722";g.fillText(t.t,W-R+5,t.y);});
+  // drawings (in data coordinates: month index + value, on the pane of their unit); hovered ones glow and show handles
+  (ch.dr||[]).forEach(dw=>{const p=cell.panes.find(q=>q.u===dw.u)||cell.panes[0];if(!p.Y)return;const hot=dw===hovDr;g.save();g.beginPath();g.rect(0,T,W-R,H-B-T);g.clip();
+   const xa=X(dw.a[0]),ya=p.Y(dw.a[1]),xb=dw.b?X(dw.b[0]):xa,yb=dw.b?p.Y(dw.b[1]):ya;
+   const path=()=>{g.beginPath();if(dw.t==="hl"){g.moveTo(0,ya);g.lineTo(W-R,ya);}else if(dw.t==="vl"){g.moveTo(xa,T);g.lineTo(xa,H-B);}else if(dw.t==="rc"){g.rect(Math.min(xa,xb),Math.min(ya,yb),Math.abs(xb-xa),Math.abs(yb-ya));}else{g.moveTo(xa,ya);g.lineTo(xb,yb);}};
+   if(hot||dw.sel){path();g.strokeStyle="rgba(91,141,239,.35)";g.lineWidth=7;g.stroke();}
+   path();if(dw.t==="rc"){g.fillStyle="rgba(91,141,239,.12)";g.fill();}g.strokeStyle=dw.sel?"#F5C542":"#5B8DEF";g.lineWidth=dw.sel||hot?2:1.5;g.stroke();
+   if(hot||dw.sel){const hs=dw.t==="hl"?[[(W-R)/2,ya]]:dw.t==="vl"?[[xa,(T+H-B)/2]]:[[xa,ya],[xb,yb]];hs.forEach(([hx,hy])=>{g.fillStyle=TH.bg;g.strokeStyle=dw.sel?"#F5C542":"#5B8DEF";g.lineWidth=2;g.beginPath();g.arc(hx,hy,4.5,0,7);g.fill();g.stroke();});}
+   if(dw.t==="tl"&&dw.b){const ch2=dw.b[1]/dw.a[1]-1,yrs=(dw.b[0]-dw.a[0])/12;g.fillStyle=TH.ink;g.font="11px Geist Mono, ui-monospace, monospace";g.textAlign="left";g.textBaseline="alphabetic";const dd=dw.b[1]-dw.a[1];g.fillText(dw.u==="%"?`${dd>=0?"+":""}${(dd*100).toFixed(1)} pts`:dw.u==="x"||dw.a[1]<=0?`${dd>=0?"+":""}${c2Fmt(dw.u,dd)}`:`${ch2>=0?"+":""}${(ch2*100).toFixed(1)}%${yrs>=1&&dw.b[1]>0?` · ${((Math.pow(dw.b[1]/dw.a[1],1/yrs)-1)*100).toFixed(1)}% a yr`:""}`,xb+8,yb-8);}
+   if(dw.t==="hl"&&p.u){g.fillStyle="#5B8DEF";g.fillRect(W-R+1,ya-8,R-2,16);g.restore();g.save();g.fillStyle="#5B8DEF";g.fillRect(W-R+1,ya-8,R-2,16);g.fillStyle="#fff";g.font="11px Geist Mono, ui-monospace, monospace";g.textAlign="left";g.textBaseline="middle";g.fillText(c2Fmt(p.u,dw.a[1],1),W-R+5,ya);}
    g.restore();});
   // crosshair (on every chart at the same month)
-  if(hover&&S2.cross!==0||hover&&hover.ci===ci){const i=Math.round(IX(hover.x)),x=X(i);g.strokeStyle=`rgba(${TH.line},.35)`;g.setLineDash([4,4]);g.beginPath();g.moveTo(x+.5,T);g.lineTo(x+.5,H-B);g.stroke();
+  if(hover&&!hovDr&&(S2.cross!==0||hover.ci===ci)){const i=Math.round(IX(hover.x)),x=X(i);g.strokeStyle=`rgba(${TH.line},.35)`;g.setLineDash([4,4]);g.beginPath();g.moveTo(x+.5,T);g.lineTo(x+.5,H-B);g.stroke();
    if(hover.ci===ci){g.beginPath();g.moveTo(0,hover.y+.5);g.lineTo(W-R,hover.y+.5);g.stroke();const p=cell.panes.find(q=>hover.y>=q.y0&&hover.y<=q.y0+q.h);if(p&&p.inv){g.setLineDash([]);g.fillStyle=TH.dk?"#363A45":"#E0E3EB";g.fillRect(W-R+1,hover.y-8,R-2,16);g.fillStyle=TH.ink;g.textAlign="left";g.textBaseline="middle";g.fillText(c2Fmt(p.u,p.inv(hover.y),1),W-R+5,hover.y);}}
    g.setLineDash([]);const L=c2Lab(i).s;g.font="11px Geist Mono, ui-monospace, monospace";const tw=g.measureText(L).width+12;g.fillStyle=TH.dk?"#363A45":"#E0E3EB";g.fillRect(x-tw/2,H-B+2,tw,18);g.fillStyle=TH.ink;g.textAlign="center";g.textBaseline="middle";g.fillText(L,x,H-B+11);}
   // A (auto scale) and L (log scale) in the corner under the price scale, as on TradingView
   {const auto=!ch.ys||!Object.keys(ch.ys).length,bx=[["A",auto,"auto"],["L",!!ch.log,"log"]];cell.btn=[];g.font="600 11px Geist Mono, ui-monospace, monospace";g.textAlign="center";g.textBaseline="middle";
    g.fillStyle=TH.bg;g.fillRect(W-R+1,H-B+1,R-1,B-1);
    bx.forEach(([t,on,k],j)=>{const x=W-R+8+j*28,y=H-B+3,w=24,h=18;cell.btn.push({k,x,y,w,h});g.fillStyle=on?"#5B8DEF":`rgba(${TH.line},.08)`;g.beginPath();g.roundRect?g.roundRect(x,y,w,h,4):g.rect(x,y,w,h);g.fill();g.fillStyle=on?"#FFFFFF":TH.mute;g.fillText(t,x+w/2,y+h/2+.5);});}
-  // legend: name, value at the crosshair (else the latest), hide and remove
+  // legend: name, value at the crosshair (else the latest), hide, remove; drag a row to another chart
   const at=hover?Math.round(IX(hover.x)):null;
-  cell.leg.innerHTML=ser.map((x,k)=>{const v=x.d.v;let i=at!=null?Math.max(0,Math.min(N2()-1,at)):N2()-1;if(at==null)while(i>0&&isNaN(v[i]))i--;else for(let k=0;k<2&&i>0&&isNaN(v[i]);k++)i--;const q=v[i],q12=v[i-12];const ch12=!isNaN(q)&&!isNaN(q12)&&x.d.unit!=="%"&&x.d.unit!=="x"?q/q12-1:null;
-   return`<div class="c2-li${x.s.on?"":" off"}${x.d.err?" err":""}" data-k="${k}"><i style="background:${x.s.c}" data-act="col" title="Change colour"></i><span class="n" data-act="edit" title="Edit">${esc(x.d.lab)}</span>${x.d.err?`<span class="e">${esc(x.d.err)}</span>`:`<b>${c2Fmt(x.d.unit,q)}</b>${ch12!=null?`<span class="${ch12>=0?"pos":"neg"}">${ch12>=0?"+":""}${(ch12*100).toFixed(1)}% on a year</span>`:""}`}<button data-act="eye" title="${x.s.on?"Hide":"Show"}">${x.s.on?"◉":"○"}</button><button data-act="del" title="Remove">×</button></div>`;}).join("")||`<div class="c2-li off"><span class="n">Empty chart: type a suburb or area above and press Show</span></div>`;
+  cell.leg.innerHTML=ser.map((x,k)=>{const v=x.d.v;let i=at!=null?Math.max(0,Math.min(N2()-1,at)):N2()-1;if(at==null)while(i>0&&isNaN(v[i]))i--;else for(let q=0;q<2&&i>0&&isNaN(v[i]);q++)i--;const q=v[i],q12=v[i-12];const ch12=!isNaN(q)&&!isNaN(q12)&&x.d.unit!=="%"&&x.d.unit!=="x"?q/q12-1:null;
+   return`<div class="c2-li${x.s.on?"":" off"}${x.d.err?" err":""}" data-k="${k}" draggable="true" title="Drag to another chart to move it there"><span class="h">⋮⋮</span><i style="background:${x.s.c}" data-act="col" title="Change colour"></i><span class="n" data-act="edit" title="Edit">${esc(x.d.lab)}</span>${x.d.err?`<span class="e">${esc(x.d.err)}</span>`:x.d.dots?"":`<b>${c2Fmt(x.d.unit,q)}</b>${ch12!=null?`<span class="${ch12>=0?"pos":"neg"}">${ch12>=0?"+":""}${(ch12*100).toFixed(1)}% on a year</span>`:""}`}<button data-act="eye" title="${x.s.on?"Hide":"Show"}">${x.s.on?"◉":"○"}</button><button data-act="del" title="Remove">×</button></div>`;}).join("")||`<div class="c2-li off"><span class="n">Empty chart: click Search above, or drag a series here</span></div>`;
   cell.el.classList.toggle("act",ci===S2.act&&c2N()>1);});
- $("c2note").textContent=pending?"Loading suburb history…":"";
- if(pending){clearTimeout(c2Paint.t);c2Paint.t=setTimeout(()=>{c2Cache.forEach((v,k)=>{if(!v.done)c2Cache.delete(k);});c2Draw();},400);}}
+ $("c2note").textContent=pending?"Loading…":"";
+ if(pending){clearTimeout(c2Paint.t);c2Paint.t=setTimeout(()=>{c2Cache.forEach((v,k)=>{if(!v.done)c2Cache.delete(k);});c2Draw();},400);}
+ c2QB();}
 
 /* ---- interaction ---- */
 function c2Wire(cell,ci){const cv=cell.cv,pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top,W:r.width,H:r.height};};
- const toData=(p,pt)=>{const V=c2View(),span=V.b-V.a,R=72;const pane=cell.panes.find(q=>pt.y>=q.y0&&pt.y<=q.y0+q.h)||cell.panes[0];return{i:V.a+pt.x/(p.W-R)*span,v:pane.inv?pane.inv(pt.y):0,u:pane.u};};
+ const toData=(pt)=>{const V=c2View(),span=V.b-V.a,R=72;const pane=cell.panes.find(q=>pt.y>=q.y0&&pt.y<=q.y0+q.h)||cell.panes[0];return{i:V.a+pt.x/(pt.W-R)*span,v:pane.inv?pane.inv(pt.y):0,u:pane.u,pane};};
  const divAt=y=>{for(let k=1;k<cell.panes.length;k++){const gy=cell.panes[k].y0-10;if(y>=gy-3&&y<=gy+13)return k;}return -1;};
- cv.addEventListener("pointerdown",e=>{if(e.button!==0)return;S2.act=ci;const pt=pos(e);const ch=S2.charts[ci];c2HideMenu();
+ cv.addEventListener("pointerdown",e=>{if(e.button!==0)return;const was=S2.act;S2.act=ci;const pt=pos(e);const ch=S2.charts[ci];c2HideMenu();if(was!==ci)c2Draw();
   const R=72,btn=(cell.btn||[]).find(b=>pt.x>=b.x&&pt.x<=b.x+b.w&&pt.y>=b.y&&pt.y<=b.y+b.h);
   if(btn){if(btn.k==="auto")ch.ys={};else{ch.log=ch.log?0:1;ch.ys={};}c2Save();c2Draw();return;}
   if(pt.x>pt.W-R&&pt.y<pt.H-24){const pane=cell.panes.find(q=>pt.y>=q.y0&&pt.y<=q.y0+q.h);if(pane&&pane.inv){ch.ys=ch.ys||{};drag={mode:"ys",ci,u:pane.u,y:pt.y,mn:pane.mn,mx:pane.mx,lg:!!ch.log&&pane.mn>0};cv.setPointerCapture(e.pointerId);return;}}
   const dk=divAt(pt.y);if(dk>0){ch.ph=Object.fromEntries(cell.panes.map(q=>[q.u,q.h]));drag={mode:"pane",ci,k:dk,y:pt.y,a:cell.panes[dk-1].h,b:cell.panes[dk].h,ua:cell.panes[dk-1].u,ub:cell.panes[dk].u};cv.setPointerCapture(e.pointerId);return;}
-  if(tool){const d=toData(pt,pt);const dw={t:tool,u:d.u,a:[d.i,d.v]};if(tool==="hl"||tool==="vl"){ch.dr.push(dw);c2SetTool("");c2Save();c2Draw();return;}dw.b=[d.i,d.v];ch.dr.push(dw);drag={mode:"draw",dw,cell,ci};cv.setPointerCapture(e.pointerId);return;}
-  // select a drawing near the pointer
-  const hit=c2HitDraw(cell,ch,pt);ch.dr.forEach(d=>d.sel=false);if(hit){hit.sel=true;c2Draw();}
-  const pp=cell.panes.find(q=>pt.y>=q.y0&&pt.y<=q.y0+q.h);const man=pp&&ch.ys&&ch.ys[pp.u];drag={mode:"pan",x:pt.x,y0:pt.y,V:{...c2View()},W:pt.W,ys:man?{u:pp.u,mn:man[0],mx:man[1],h:pp.h,lg:!!ch.log&&man[0]>0}:null};cv.setPointerCapture(e.pointerId);cv.style.cursor="grabbing";});
- cv.addEventListener("pointermove",e=>{const pt=pos(e);hover={ci,x:pt.x,y:pt.y,div:drag?-1:divAt(pt.y)};if(!drag)cv.style.cursor=hover.div>0?"row-resize":pt.x>pt.W-72&&pt.y<pt.H-24?"ns-resize":"";
+  if(tool){const d=toData(pt);const dw={t:tool,u:d.u,a:[d.i,d.v]};if(tool==="hl"||tool==="vl"){ch.dr.push(dw);c2SetTool("");c2Save();c2Draw();return;}dw.b=[d.i,d.v];ch.dr.push(dw);drag={mode:"draw",dw,ci};cv.setPointerCapture(e.pointerId);return;}
+  // a drawing under the pointer: select it, and drag its handle or the whole thing
+  const hit=c2HitDraw(cell,ch,pt);ch.dr.forEach(d=>d.sel=false);
+  if(hit){hit.d.sel=true;const d=toData(pt);drag={mode:"move",ci,dw:hit.d,h:hit.h,i0:d.i,v0:d.v,a:[...hit.d.a],b:hit.d.b?[...hit.d.b]:null,pane:d.pane};cv.setPointerCapture(e.pointerId);c2Draw();return;}
+  const pp=cell.panes.find(q=>pt.y>=q.y0&&pt.y<=q.y0+q.h);const man=pp&&ch.ys&&ch.ys[pp.u];drag={mode:"pan",x:pt.x,y0:pt.y,V:{...c2View()},W:pt.W,ys:man?{u:pp.u,mn:man[0],mx:man[1],h:pp.h,lg:!!ch.log&&man[0]>0}:null};cv.setPointerCapture(e.pointerId);cv.style.cursor="grabbing";c2Draw();});
+ cv.addEventListener("pointermove",e=>{const pt=pos(e);hover={ci,x:pt.x,y:pt.y,div:drag?-1:divAt(pt.y)};
+  if(!drag){const h=!tool&&pt.x<pt.W-72?c2HitDraw(cell,S2.charts[ci],pt):null,nh=h?h.d:null;if(nh!==hovDr){hovDr=nh;}cv.style.cursor=hovDr?(h.h!=null?"grab":"move"):hover.div>0?"row-resize":pt.x>pt.W-72&&pt.y<pt.H-24?"ns-resize":"";}
   if(drag&&drag.mode==="ys"){const ch=S2.charts[ci],k=Math.exp((pt.y-drag.y)*.006),f=drag.lg?Math.log:(v=>v),fi=drag.lg?Math.exp:(v=>v),a=f(drag.mn),b=f(drag.mx),c=(a+b)/2,h=(b-a)/2*k;ch.ys[drag.u]=[fi(c-h),fi(c+h)];c2Draw();return;}
-  if(drag&&drag.mode==="pan"&&drag.ys){const ch=S2.charts[ci],p=drag.ys;const lg=p.lg,f=lg?Math.log:(v=>v),fi=lg?Math.exp:(v=>v),dv=(pt.y-drag.y0)/p.h*(f(p.mx)-f(p.mn));ch.ys[p.u]=[fi(f(p.mn)+dv),fi(f(p.mx)+dv)];}
   if(drag&&drag.mode==="pane"){const ch=S2.charts[ci],dy=pt.y-drag.y,a=Math.max(40,Math.min(drag.a+drag.b-40,drag.a+dy));ch.ph[drag.ua]=a;ch.ph[drag.ub]=drag.a+drag.b-a;c2Draw();return;}
+  if(drag&&drag.mode==="move"){const p=drag.pane,V=c2View(),span=V.b-V.a,di=pt.x/(pt.W-72)*span+V.a-drag.i0,v=p.inv?p.inv(pt.y):drag.v0,dw=drag.dw;
+   if(drag.h===0)dw.a=[drag.a[0]+di,v];else if(drag.h===1)dw.b=[drag.b[0]+di,v];
+   else{const dv=v-drag.v0;dw.a=[drag.a[0]+di,drag.a[1]+dv];if(drag.b)dw.b=[drag.b[0]+di,drag.b[1]+dv];}c2Draw();return;}
+  if(drag&&drag.mode==="pan"&&drag.ys){const ch=S2.charts[ci],p=drag.ys;const lg=p.lg,f=lg?Math.log:(v=>v),fi=lg?Math.exp:(v=>v),dv=(pt.y-drag.y0)/p.h*(f(p.mx)-f(p.mn));ch.ys[p.u]=[fi(f(p.mn)+dv),fi(f(p.mx)+dv)];}
   if(drag&&drag.mode==="pan"){const span=drag.V.b-drag.V.a,dx=(pt.x-drag.x)/(drag.W-72)*span;V2={a:drag.V.a-dx,b:drag.V.b-dx};c2Clamp();}
-  else if(drag&&drag.mode==="draw"){const d=toData(pt,pt);drag.dw.b=[d.i,d.v];}
+  else if(drag&&drag.mode==="draw"){const d=toData(pt);drag.dw.b=[d.i,d.v];}
   c2Draw();});
- cv.addEventListener("pointerup",()=>{if(drag&&(drag.mode==="pane"||drag.mode==="ys"||drag.ys))c2Save();if(drag&&drag.mode==="draw"){c2Save();c2SetTool("");}drag=null;cv.style.cursor="";c2Draw();});
- cv.addEventListener("pointerleave",()=>{if(!drag){hover=null;c2Draw();}});
+ cv.addEventListener("pointerup",()=>{if(drag&&(drag.mode==="pane"||drag.mode==="ys"||drag.mode==="move"||drag.ys))c2Save();if(drag&&drag.mode==="draw"){c2Save();c2SetTool("");}drag=null;cv.style.cursor="";c2Draw();});
+ cv.addEventListener("pointerleave",()=>{if(!drag){hover=null;hovDr=null;c2Draw();}});
  cv.addEventListener("wheel",e=>{e.preventDefault();const pt=pos(e),V=c2View(),span=V.b-V.a,R=72,at=V.a+pt.x/(pt.W-R)*span;
   if(Math.abs(e.deltaX)>Math.abs(e.deltaY)&&!e.ctrlKey){const dx=e.deltaX/(pt.W-R)*span;V2={a:V.a+dx,b:V.b+dx};}
   else{const k=Math.exp((e.ctrlKey?e.deltaY*3:e.deltaY)*.0015),ns=Math.max(6,Math.min(1200,span*k));V2={a:at-(at-V.a)*ns/span,b:at+(V.b-at)*ns/span};}c2Clamp();c2Draw();},{passive:false});
- cv.addEventListener("dblclick",e=>{const q=pos(e);if(q.x>q.W-72&&q.y<q.H-24){S2.charts[ci].ys={};c2Save();c2Draw();return;}if(divAt(pos(e).y)>0){S2.charts[ci].ph=null;c2Save();c2Draw();return;}V2=null;c2Draw();});
+ cv.addEventListener("dblclick",e=>{const q=pos(e);if(q.x>q.W-72&&q.y<q.H-24){S2.charts[ci].ys={};c2Save();c2Draw();return;}if(divAt(q.y)>0){S2.charts[ci].ph=null;c2Save();c2Draw();return;}V2=null;c2Draw();});
  cv.addEventListener("contextmenu",e=>{e.preventDefault();S2.act=ci;c2Menu(e.clientX,e.clientY,ci,pos(e));});
  cell.leg.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const k=+b.closest("[data-k]").dataset.k,ch=S2.charts[ci],s=ch.s[k];if(!s)return;S2.act=ci;
-  if(b.dataset.act==="eye")s.on=s.on?0:1;else if(b.dataset.act==="del")ch.s.splice(k,1);else if(b.dataset.act==="col"){const j=C2_COL.indexOf(s.c);s.c=C2_COL[(j+1)%C2_COL.length];}else if(b.dataset.act==="edit"){$("c2q").value=s.e;$("c2q").focus();}
-  V2=V2;c2Save();c2Draw();});}
+  if(b.dataset.act==="eye")s.on=s.on?0:1;else if(b.dataset.act==="del")ch.s.splice(k,1);else if(b.dataset.act==="col"){const j=C2_COL.indexOf(s.c);s.c=C2_COL[(j+1)%C2_COL.length];}else if(b.dataset.act==="edit"){c2Open2("edit",{ci,k});return;}
+  c2Save();c2Draw();});
+ // drag a legend row to another chart
+ cell.leg.addEventListener("dragstart",e=>{const li=e.target.closest("[data-k]");if(!li)return;e.dataTransfer.setData("text/c2",JSON.stringify({ci,k:+li.dataset.k}));e.dataTransfer.effectAllowed="move";root.classList.add("dragging");});
+ cell.leg.addEventListener("dragend",()=>root.classList.remove("dragging"));
+ cell.el.addEventListener("dragover",e=>{if([...e.dataTransfer.types].includes("text/c2")){e.preventDefault();cell.el.classList.add("over");}});
+ cell.el.addEventListener("dragleave",e=>{if(!cell.el.contains(e.relatedTarget))cell.el.classList.remove("over");});
+ cell.el.addEventListener("drop",e=>{cell.el.classList.remove("over");root.classList.remove("dragging");let x;try{x=JSON.parse(e.dataTransfer.getData("text/c2"));}catch(er){return;}if(!x||x.ci===ci)return;e.preventDefault();
+  const from=S2.charts[x.ci],s=from&&from.s.splice(x.k,1)[0];if(!s)return;const to=S2.charts[ci];if(to.s.some(q=>q.c===s.c))s.c=C2_COL.find(c=>!to.s.some(q=>q.c===c))||s.c;to.s.push(s);S2.act=ci;c2Save();c2Draw();});}
 function c2Clamp(){const n=N2(),V=V2;if(!V)return;const span=V.b-V.a;if(V.a<-1200)V2={a:-1200,b:-1200+span};if(V.b>n+240)V2={a:n+240-span,b:n+240};}
+// a drawing near the pointer, and which handle (0 start, 1 end, null the body)
 function c2HitDraw(cell,ch,pt){const V=c2View(),W=cell.el.clientWidth,span=V.b-V.a,X=i=>(i-V.a)/span*(W-72);
  for(const d of (ch.dr||[]).slice().reverse()){const p=cell.panes.find(q=>q.u===d.u)||cell.panes[0];if(!p.Y)continue;const xa=X(d.a[0]),ya=p.Y(d.a[1]);
-  if(d.t==="hl"&&Math.abs(pt.y-ya)<5)return d;if(d.t==="vl"&&Math.abs(pt.x-xa)<5)return d;if(!d.b)continue;const xb=X(d.b[0]),yb=p.Y(d.b[1]);
-  if(d.t==="rc"&&pt.x>=Math.min(xa,xb)-4&&pt.x<=Math.max(xa,xb)+4&&pt.y>=Math.min(ya,yb)-4&&pt.y<=Math.max(ya,yb)+4)return d;
-  if(d.t==="tl"){const L=Math.hypot(xb-xa,yb-ya)||1,t=Math.max(0,Math.min(1,((pt.x-xa)*(xb-xa)+(pt.y-ya)*(yb-ya))/(L*L)));if(Math.hypot(pt.x-(xa+t*(xb-xa)),pt.y-(ya+t*(yb-ya)))<5)return d;}}return null;}
+  if(d.t==="hl"&&Math.abs(pt.y-ya)<6)return{d,h:null};if(d.t==="vl"&&Math.abs(pt.x-xa)<6)return{d,h:null};if(!d.b)continue;const xb=X(d.b[0]),yb=p.Y(d.b[1]);
+  if(Math.hypot(pt.x-xa,pt.y-ya)<8)return{d,h:0};if(Math.hypot(pt.x-xb,pt.y-yb)<8)return{d,h:1};
+  if(d.t==="rc"&&pt.x>=Math.min(xa,xb)-4&&pt.x<=Math.max(xa,xb)+4&&pt.y>=Math.min(ya,yb)-4&&pt.y<=Math.max(ya,yb)+4)return{d,h:null};
+  if(d.t==="tl"){const L=Math.hypot(xb-xa,yb-ya)||1,t=Math.max(0,Math.min(1,((pt.x-xa)*(xb-xa)+(pt.y-ya)*(yb-ya))/(L*L)));if(Math.hypot(pt.x-(xa+t*(xb-xa)),pt.y-(ya+t*(yb-ya)))<6)return{d,h:null};}}return null;}
 function c2SetTool(t){if(t==="clr"){const ch=S2.charts[S2.act];if(ch&&ch.dr.length&&confirm("Remove every drawing on this chart?")){ch.dr=[];c2Save();c2Draw();}t="";}
  tool=t;root.querySelectorAll("[data-tool]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tool===t));root.querySelector(".c2-grid").classList.toggle("drawing",!!t);}
 root.querySelector(".c2-tools").addEventListener("click",e=>{const b=e.target.closest("[data-tool]");if(b)c2SetTool(b.dataset.tool);});
@@ -6240,55 +6373,126 @@ function c2Menu(x,y,ci,pt){const m=$("c2menu"),ch=S2.charts[ci],cell=cells[ci],h
   `<div class="c2-mrow"><span>Grid lines</span><input type="range" min="0" max="0.4" step="0.02" value="${S2.grid}" data-m="grid" aria-label="Grid line strength"></div>`+
   `<button data-m="log">${ch.log?"✓ ":""}Log scale</button><button data-m="cross">${S2.cross!==0?"✓ ":""}Crosshair on every chart</button><button data-m="fit">Reset the view</button><hr>`+
   ch.s.map((s,k)=>`<button data-m="rm" data-k="${k}">Remove ${esc(c2Series(s).lab.slice(0,40))}</button>`).join("")+`<button data-m="clear">Clear this chart</button>`;
- m.hidden=false;const r=root.getBoundingClientRect();m.style.left=Math.min(x-r.left,r.width-240)+"px";m.style.top=Math.min(y-r.top,r.height-m.offsetHeight-8)+"px";m._ci=ci;m._hit=hit;}
+ m.hidden=false;const r=root.getBoundingClientRect();m.style.left=Math.min(x-r.left,r.width-240)+"px";m.style.top=Math.min(y-r.top,r.height-m.offsetHeight-8)+"px";m._ci=ci;m._hit=hit&&hit.d;}
 function c2HideMenu(){$("c2menu").hidden=true;}
 $("c2menu").addEventListener("input",e=>{if(e.target.dataset.m==="grid"){S2.grid=+e.target.value;c2Save();c2Draw();}});
 $("c2menu").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;const m=$("c2menu"),ch=S2.charts[m._ci];
  const a=b.dataset.m;if(a==="log"){ch.log=ch.log?0:1;ch.ys={};}else if(a==="cross"){S2.cross=S2.cross===0?1:0;}else if(a==="fit"){V2=null;ch.ys={};}else if(a==="rm"){ch.s.splice(+b.dataset.k,1);}else if(a==="clear"){ch.s=[];ch.dr=[];}else if(a==="deldraw"&&m._hit){ch.dr=ch.dr.filter(d=>d!==m._hit);}
- c2HideMenu();c2Save();c2Top();c2Draw();});
-document.addEventListener("pointerdown",e=>{if(!e.target.closest("#c2menu"))c2HideMenu();if(!e.target.closest(".c2-q"))$("c2s").hidden=true;});
-document.addEventListener("keydown",e=>{if(root.hidden)return;if(e.key==="Escape"){c2SetTool("");c2HideMenu();$("c2s").hidden=true;}
- if((e.key==="Delete"||e.key==="Backspace")&&!/input|textarea/i.test(e.target.tagName)){const ch=S2.charts[S2.act];if(ch&&ch.dr.some(d=>d.sel)){ch.dr=ch.dr.filter(d=>!d.sel);c2Save();c2Draw();e.preventDefault();}}});
+ c2HideMenu();c2Save();c2Draw();});
+document.addEventListener("pointerdown",e=>{if(!e.target.closest("#c2menu"))c2HideMenu();if(!e.target.closest(".c2-layw"))$("c2layp").hidden=true;if(!e.target.closest(".c2-wlmenu,#c2wlmore,#c2wlname"))c2WLMenuClose();});
+document.addEventListener("keydown",e=>{if(root.hidden)return;
+ if(e.key==="Escape"){if(!$("c2dlg").hidden){c2Close2();return;}c2SetTool("");c2HideMenu();}
+ if((e.key==="Delete"||e.key==="Backspace")&&!/input|textarea/i.test(e.target.tagName)){const ch=S2.charts[S2.act];if(ch&&ch.dr.some(d=>d.sel)){ch.dr=ch.dr.filter(d=>!d.sel);hovDr=null;c2Save();c2Draw();e.preventDefault();}}
+ if($("c2dlg").hidden&&!/input|textarea|select/i.test(e.target.tagName)&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&/^[a-z]$/i.test(e.key)){c2Open2("show");$("c2q").value=e.key;c2Res();e.preventDefault();}});
 
-/* ---- top bar: search, show/add, layout, range ---- */
-let sug=[],sel=0;
-function c2Word(inp){const v=inp.value,c=inp.selectionStart||v.length,before=v.slice(0,c);const open=before.lastIndexOf("["),close=before.lastIndexOf("]");
- if(open>close)return{s:open,e:c,q:before.slice(open+1)};const m=before.match(/([A-Za-z][A-Za-z '&()-]*)$/);if(m&&!/^(sma|yoy|chg|lag|log|idx|abs)$/i.test(m[1].trim()))return{s:c-m[1].length,e:c,q:m[1]};return null;}
-function c2Sugg(){const inp=$("c2q"),w=c2Word(inp),ul=$("c2s");if(!w||w.q.trim().length<2){ul.hidden=true;return;}const q=w.q.trim().toUpperCase();
- const L=c2Names().filter(x=>x.n.toUpperCase().includes(q)).sort((a,b)=>(a.n.toUpperCase().startsWith(q)?0:1)-(b.n.toUpperCase().startsWith(q)?0:1)||(a.k==="a"?0:1)-(b.k==="a"?0:1)||a.n.localeCompare(b.n)).slice(0,8);
- sug=[];L.forEach(x=>{sug.push({...x,seg:"house"});sug.push({...x,seg:"unit"});});sug=sug.slice(0,10);sel=0;
- ul.innerHTML=sug.map((x,k)=>`<li role="option" data-k="${k}" aria-selected="${k===0}">${esc(x.n)} <span>${x.seg==="unit"?"units":"houses"} · ${x.k==="a"?"area":"suburb"}</span></li>`).join("");ul.hidden=!sug.length;ul._w=w;}
-function c2Pick(k){const x=sug[k],inp=$("c2q"),w=$("c2s")._w;if(!x||!w)return;const tok=c2AtomTxt({n:x.n,seg:x.seg,m:"price"});const v=inp.value;let end=w.e;if(v[end]==="]")end++;
- inp.value=v.slice(0,w.s)+tok+v.slice(end);const c=w.s+tok.length;inp.setSelectionRange(c,c);$("c2s").hidden=true;inp.focus();}
-$("c2q").addEventListener("input",c2Sugg);
-$("c2q").addEventListener("keydown",e=>{const ul=$("c2s"),open=!ul.hidden;
- if(open&&(e.key==="ArrowDown"||e.key==="ArrowUp")){e.preventDefault();sel=(sel+(e.key==="ArrowDown"?1:-1)+sug.length)%sug.length;ul.querySelectorAll("li").forEach((li,k)=>li.setAttribute("aria-selected",k===sel));return;}
- if(open&&(e.key==="Enter"||e.key==="Tab")){e.preventDefault();c2Pick(sel);return;}
- if(e.key==="Enter"){e.preventDefault();c2Apply(e.shiftKey?"add":"show");}});
-$("c2s").addEventListener("pointerdown",e=>{const li=e.target.closest("li");if(li){e.preventDefault();c2Pick(+li.dataset.k);}});
+/* ---- the search panel: places with every measure, chart maths, live hints ---- */
+let dlgMode="show",dlgTab="all",dlgEdit=null,sug=[],sel=0;
+function c2Open2(mode,edit){dlgMode=mode==="edit"?"edit":mode;dlgEdit=edit||null;const inp=$("c2q");
+ inp.value=edit?S2.charts[edit.ci].s[edit.k].e:"";$("c2dlg").hidden=false;$("c2mode").hidden=!!edit;$("c2go").textContent=edit?"Update":"Show";c2ModeUI();c2Res();setTimeout(()=>inp.focus(),0);}
+function c2Close2(){$("c2dlg").hidden=true;}
+function c2ModeUI(){root.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===dlgMode));root.querySelectorAll("#c2tab [data-t]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===dlgTab));}
+// the place word being typed: inside an open [ ... or a bare name at the end
+function c2Word(inp){const v=inp.value,c=inp.selectionStart??v.length,before=v.slice(0,c);const open=before.lastIndexOf("["),close=before.lastIndexOf("]");
+ if(open>close)return{s:open,e:c,q:before.slice(open+1)};const m=before.match(/([A-Za-z][A-Za-z '&.-]*)$/);if(m&&!C2_FN[m[1].trim().toLowerCase()]&&!/\($/.test(before))return{s:c-m[1].length,e:c,q:m[1]};return null;}
+// the function the cursor is inside, for the hint line
+function c2InFn(v,c){let depth=0;for(let i=c-1;i>=0;i--){const ch=v[i];if(ch===")")depth++;else if(ch==="("){if(depth===0){const m=v.slice(0,i).match(/([a-z]+)\s*$/i);return m?m[1].toLowerCase():null;}depth--;}}return null;}
+function c2Hint(){const inp=$("c2q"),v=inp.value.trim(),h=$("c2hint"),fn=c2InFn(inp.value,inp.selectionStart??inp.value.length),doc=fn&&C2_FN_DOC[fn];
+ let html=doc?`<span class="c2-sig"><b>${esc(doc[1])}</b> ${esc(doc[2])}</span>`:"";
+ if(v){const e=c2Norm(v);try{const t=c2Parse(e);html+=`<span class="c2-ok">✓ ${esc(e.replace(/[[\]]/g,""))}${t.a?"":" — press Enter to chart it"}</span>`;}catch(er){html+=`<span class="c2-bad">${esc(String(er.message||er))}</span>`;}}
+ else html+=`<span class="c2-tip">Type a place and pick a measure below, or open <b>ƒx Maths</b> to compare places: ratios, change on a year, averages.</span>`;
+ h.innerHTML=html;}
+const C2_FN_DOC=Object.fromEntries(C2_FNDOC.filter(d=>/^[a-z]/.test(d[0])).map(d=>[d[0],d]));
+function c2Res(){c2Hint();const el=$("c2res"),inp=$("c2q");
+ if(dlgTab==="f"){el.innerHTML=`<p class="c2-dnote">Click one to start it. Places go in [ ] — type a name and pick it from the list. Press Enter to chart it.</p>`+C2_FNDOC.map((d,k)=>`<button class="c2-fn" data-fn="${k}"><code>${esc(d[1])}</code><span>${esc(d[2])}</span><em>${esc(d[3])}</em></button>`).join("");return;}
+ const w=c2Word(inp),q=(w?w.q:inp.value).trim().toUpperCase();
+ let L=c2Names().filter(x=>(dlgTab==="all"||x.k===dlgTab)&&(!q||x.n.toUpperCase().includes(q)));
+ L.sort((a,b)=>(q&&a.n.toUpperCase().startsWith(q)?0:1)-(q&&b.n.toUpperCase().startsWith(q)?0:1)||(q&&a.n.toUpperCase()===q?0:1)-(q&&b.n.toUpperCase()===q?0:1)||(a.k==="a"?0:1)-(b.k==="a"?0:1)||a.n.length-b.n.length||a.n.localeCompare(b.n));L=L.slice(0,q?30:20);sug=L;sel=0;
+ const inMaths=/[[\]()+*/^]/.test(inp.value)&&!(w&&w.s===0&&!/[()+*/^]/.test(inp.value.slice(0,w.s)));
+ el.innerHTML=L.map((x,k)=>{const ms=C2_MORDER.filter(m=>c2Has(x,m));
+  return`<div class="c2-place${k===0?" sel":""}" data-k="${k}"><div class="c2-pn"><b>${esc(x.n)}</b><span>${x.k==="a"?"Region":"Suburb"}</span><em class="c2-pq"><button data-pick="${k}|house|price">Houses</button><button data-pick="${k}|unit|price">Units</button></em></div>
+   ${["house","unit"].map(seg=>`<div class="c2-pm"><span class="c2-pseg">${seg==="unit"?"Units":"Houses"}</span>${ms.map(m=>`<button data-pick="${k}|${seg}|${m}" title="${esc(C2_M[m].t)}">${esc(C2_SHORT(x,m))}</button>`).join("")}</div>`).join("")}</div>`;}).join("")||`<p class="c2-dnote">No suburb or region matches “${esc(q)}”.</p>`;
+ el.dataset.maths=inMaths?"1":"";}
+const C2_SHORT=(x,m)=>({price:x.k==="a"?"Median (3-month)":"Median (12-month)",price12:"Median (12-month)",dots:"Every sale",sales:"Sales",vol:"$ traded",rent:"Rent",yield:"Yield",yoy:"Change on a year",low:"Low quartile",high:"High quartile"})[m];
+function c2PickAtom(k,seg,m){const x=sug[k];if(!x)return;const tok=c2AtomTxt({n:x.n,seg,m}),inp=$("c2q"),w=c2Word(inp);
+ if(w&&(/[[(+*/^-]/.test(inp.value.slice(0,w.s))||inp.value.slice(w.e).trim())){let end=w.e;if(inp.value[end]==="]")end++;let after=inp.value.slice(end);const pre=inp.value.slice(0,w.s)+tok,opens=(pre.match(/\(/g)||[]).length-(pre.match(/\)/g)||[]).length-((after.match(/\)/g)||[]).length-(after.match(/\(/g)||[]).length);if(opens>0)after=")".repeat(opens)+after;inp.value=pre+after;const c=pre.length;inp.setSelectionRange(c,c);inp.focus();c2Res();return;}
+ inp.value=tok;c2Apply();}
+$("c2res").addEventListener("click",e=>{const b=e.target.closest("[data-pick]");if(b){const[k,seg,m]=b.dataset.pick.split("|");c2PickAtom(+k,seg,m);return;}
+ const f=e.target.closest("[data-fn]");if(f){const d=C2_FNDOC[+f.dataset.fn],inp=$("c2q");let ins=d[0]==="/"?" / ":d[0]==="-"?" - ":d[0]==="*"?" * 52":d[0]+"()";
+  const c=inp.selectionStart??inp.value.length;if(/^[a-z]/.test(d[0])&&inp.value.trim()&&!/[[(+*/^-]\s*$/.test(inp.value.slice(0,c))){inp.value=`${d[0]}(${inp.value.trim()}${d[0]==="chg"||d[0]==="lag"||d[0]==="sma"?", 12":""})`;inp.setSelectionRange(inp.value.length,inp.value.length);}
+  else{inp.value=inp.value.slice(0,c)+ins+inp.value.slice(c);const nc=c+(ins.endsWith("()")?ins.length-1:ins.length);inp.setSelectionRange(nc,nc);}
+  dlgTab="all";c2ModeUI();inp.focus();c2Res();return;}
+ const pl=e.target.closest(".c2-place");if(pl&&!e.target.closest("button"))c2PickAtom(+pl.dataset.k,"house","price");});
+$("c2res").addEventListener("mouseover",e=>{const pl=e.target.closest(".c2-place");if(!pl||pl.classList.contains("sel"))return;root.querySelectorAll(".c2-place.sel").forEach(x=>x.classList.remove("sel"));pl.classList.add("sel");sel=+pl.dataset.k;});
+$("c2q").addEventListener("input",c2Res);$("c2q").addEventListener("click",c2Hint);$("c2q").addEventListener("keyup",e=>{if(e.key.startsWith("Arrow"))c2Hint();});
+$("c2q").addEventListener("keydown",e=>{const pls=[...root.querySelectorAll(".c2-place")];
+ if(pls.length&&(e.key==="ArrowDown"||e.key==="ArrowUp")){e.preventDefault();sel=(sel+(e.key==="ArrowDown"?1:-1)+pls.length)%pls.length;pls.forEach((p,k)=>p.classList.toggle("sel",k===sel));pls[sel].scrollIntoView({block:"nearest"});return;}
+ if(e.key==="Tab"&&pls.length&&c2Word($("c2q"))){e.preventDefault();c2PickAtom(sel,"house","price");return;}
+ if(e.key==="Enter"){e.preventDefault();const v=$("c2q").value.trim();const w=c2Word($("c2q"));if(pls.length&&w&&!c2Atom(w.q)&&!/\]$/.test(v)&&(w.s>0||!c2Norm(v).startsWith("["))){c2PickAtom(sel,"house","price");return;}c2Apply();}});
+$("c2tab").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;dlgTab=b.dataset.t;c2ModeUI();c2Res();$("c2q").focus();});
+$("c2mode").addEventListener("click",e=>{const b=e.target.closest("[data-mode]");if(!b)return;dlgMode=b.dataset.mode;c2ModeUI();});
+$("c2clr").addEventListener("click",()=>{$("c2q").value="";c2Res();$("c2q").focus();});
+$("c2go").addEventListener("click",()=>c2Apply());
+$("c2dlg").addEventListener("pointerdown",e=>{if(e.target.id==="c2dlg")c2Close2();});
+$("c2qb").addEventListener("click",()=>c2Open2("show"));$("c2add").addEventListener("click",()=>c2Open2("add"));
 function c2Norm(src){const t=src.trim();if(!t)return"";if(!/[[\]+*/^()×÷]/.test(t)&&!/\s-\s/.test(t)){const a=c2Atom(t)||c2Atom(t+" houses");if(a)return c2AtomTxt(a);const hit=c2Names().find(x=>x.n.toUpperCase().startsWith(t.toUpperCase()));if(hit)return c2AtomTxt({n:hit.n,seg:"house",m:"price"});}return t;}
-function c2Apply(mode){const e=c2Norm($("c2q").value),err=$("c2err");if(!e)return;c2Cache.delete(e);const r=c2Series({e});if(r.err){err.textContent=r.err;return;}err.textContent="";
- const ch=S2.charts[S2.act]||S2.charts[0],used=ch.s.map(s=>s.c),col=C2_COL.find(c=>!used.includes(c))||C2_COL[ch.s.length%C2_COL.length];
- if(mode==="show"){const tree=c2Parse(e);ch.s=[{e,c:C2_COL[0],on:1}];ch.ph=null;ch.ys={};if(tree.a&&tree.a.m==="price"){const se=c2AtomTxt({...tree.a,m:"sales"}),sv_=c2Series({e:se}).v;if(sv_.some(x=>!isNaN(x))||(tree.a.k==="s"&&!c2AllLoaded()))ch.s.push({e:se,c:C2_COL[0],on:1,sty:"col"});}V2=null;}
- else ch.s.push({e,c:col,on:1});c2Save();c2Draw();}
-$("c2show").addEventListener("click",()=>c2Apply("show"));$("c2add").addEventListener("click",()=>c2Apply("add"));
-$("c2lay").addEventListener("click",e=>{const b=e.target.closest("[data-lay]");if(!b)return;S2.lay=b.dataset.lay;S2.act=Math.min(S2.act,c2N()-1);c2Save();c2Build();c2Top();c2Draw();});
+function c2Apply(){const e=c2Norm($("c2q").value);if(!e)return;c2Cache.delete(e);const r=c2Series({e});if(r.err&&!r.dots){$("c2hint").innerHTML=`<span class="c2-bad">${esc(r.err)}</span>`;return;}
+ const ch=S2.charts[dlgEdit?dlgEdit.ci:S2.act]||S2.charts[0],used=ch.s.map(s=>s.c),col=C2_COL.find(c=>!used.includes(c))||C2_COL[ch.s.length%C2_COL.length];
+ const tree=c2Parse(e),M=tree.a&&C2_M[tree.a.m];
+ if(dlgMode==="edit"&&dlgEdit){const s=ch.s[dlgEdit.k];if(s){s.e=e;s.sty=M&&M.col?"col":undefined;}}
+ else if(dlgMode==="show"){ch.s=[{e,c:C2_COL[0],on:1,sty:M&&M.col?"col":undefined}];ch.ph=null;ch.ys={};
+  if(tree.a&&(tree.a.m==="price"||tree.a.m==="dots")){if(tree.a.m==="dots")ch.s.push({e:c2AtomTxt({...tree.a,m:"price"}),c:C2_COL[1],on:1});ch.s.push({e:c2AtomTxt({...tree.a,m:"sales"}),c:C2_COL[0],on:1,sty:"col"});}V2=null;}
+ else ch.s.push({e,c:col,on:1,sty:M&&M.col?"col":undefined});
+ c2Save();c2Close2();c2Draw();c2WL();}
+function c2QB(){const ch=S2.charts[S2.act]||{s:[]},s=ch.s[0];$("c2qbt").textContent=s?c2Series(s).lab.replace(/ · .*$/,""):"Search";}
+
+/* ---- layout ---- */
+$("c2layb").addEventListener("click",()=>{$("c2layp").hidden=!$("c2layp").hidden;});
+$("c2layp").addEventListener("click",e=>{const b=e.target.closest("[data-lay]");if(!b)return;S2.lay=b.dataset.lay;S2.act=Math.min(S2.act,c2N()-1);$("c2layp").hidden=true;c2Save();c2Build();c2Top();c2Draw();});
 $("c2rng").addEventListener("click",e=>{const b=e.target.closest("[data-r]");if(!b)return;S2.r=+b.dataset.r;V2=null;c2Save();c2Top();c2Draw();});
 $("c2fit").addEventListener("click",()=>{V2=null;S2.charts.forEach(c=>c.ys={});c2Save();c2Draw();});
-function c2Top(){root.querySelectorAll("[data-lay]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lay===S2.lay));root.querySelectorAll("[data-r]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.r===S2.r));
- c2WL();}
+function c2Top(){$("c2layb").innerHTML=layIcon(S2.lay)+"<span>Layout</span>";root.querySelectorAll("#c2layp [data-lay]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lay===S2.lay));root.querySelectorAll("[data-r]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.r===S2.r));c2WL();}
 
-/* ---- watchlist: click = that place alone, with its sales ---- */
-function c2WL(){const ul=$("c2wl");ul.innerHTML=S2.wl.map((e,k)=>{const r=c2Series({e}),v=r.v;let i=N2()-1;while(i>0&&isNaN(v[i]))i--;const q=v[i],q12=v[i-12],ch=!isNaN(q)&&!isNaN(q12)?q/q12-1:null;
-  return`<li data-k="${k}"><span class="n">${esc(r.lab.replace(/ · .*$/,""))}</span><b>${c2Fmt(r.unit,q)}</b>${ch!=null?`<span class="${ch>=0?"pos":"neg"}">${ch>=0?"+":""}${(ch*100).toFixed(1)}%</span>`:"<span></span>"}<button data-rm="${k}" title="Remove from the watchlist">×</button></li>`;}).join("");}
-$("c2wl").addEventListener("click",e=>{const rm=e.target.closest("[data-rm]");if(rm){S2.wl.splice(+rm.dataset.rm,1);c2Save();c2WL();return;}const li=e.target.closest("li[data-k]");if(!li)return;
- $("c2q").value=S2.wl[+li.dataset.k];c2Apply("show");});
-$("c2wladd").addEventListener("click",()=>{const e=c2Norm($("c2q").value);if(!e)return;const r=c2Series({e});if(r.err){$("c2err").textContent=r.err;return;}if(!S2.wl.includes(e))S2.wl.push(e);c2Save();c2WL();});
+/* ---- watchlists: your lists (icons, sections), tracked suburbs, and automatic lists ---- */
+const favE=k=>favIsArea(k)?c2AtomTxt({n:anAreas[k.slice(2)]||k.slice(2),seg:"house",m:"price"}):c2AtomTxt({n:c2SubN(k),seg:"house",m:"price"});
+function c2Auto(kind){const rs=D.rows.filter(r=>r[C.segment]==="house"&&r[C.n_now]>=30&&r[C.growth_1y]!=null);
+ const L=kind==="S"?rs.sort((a,b)=>b[C.n_now]-a[C.n_now]):kind==="G"?rs.sort((a,b)=>b[C.growth_1y]-a[C.growth_1y]):rs.sort((a,b)=>a[C.growth_1y]-b[C.growth_1y]);
+ return L.slice(0,25).map(r=>({e:c2AtomTxt({n:c2SubN(r[C.locality]),seg:"house",m:"price"}),x:kind==="S"?`${r[C.n_now]} sales`:null}));}
+const C2_AUTO={fav:["★","Suburbs and regions you track"],S:["S","Most sales, past 12 months (houses, 30+ sales)"],G:["G","Biggest rises on a year (houses, 30+ sales)"],L:["L","Biggest falls on a year (houses, 30+ sales)"]};
+function c2WLItems(){const a=S2.wlA;if(a==="fav")return favs().map(k=>({e:favE(k)}));if(C2_AUTO[a])return c2Auto(a);const L=S2.wls[+a];return L?L.items:[];}
+function c2WL(){const a=S2.wlA,own=!C2_AUTO[a],L=own?S2.wls[+a]:null;
+ $("c2wltabs").innerHTML=`<button data-wl="fav" class="${a==="fav"?"on":""}" title="${C2_AUTO.fav[1]}">★</button>`+S2.wls.map((w,i)=>`<button data-wl="${i}" class="${String(i)===String(a)?"on":""}" title="${esc(w.name)}">${w.icon||"📈"}</button>`).join("")+`<button data-wlnew title="New watchlist">+</button><span class="c2-wlsep"></span>`+["S","G","L"].map(k=>`<button data-wl="${k}" class="auto${a===k?" on":""}" title="${C2_AUTO[k][1]}">${k}</button>`).join("");
+ $("c2wlname").innerHTML=`${own&&L?`${L.icon||"📈"} ${esc(L.name)}`:esc(C2_AUTO[a]?C2_AUTO[a][1]:"")} ${own?"<span>⌄</span>":""}`;$("c2wladd").hidden=!own&&a!=="fav";$("c2wlmore").hidden=!own;
+ const items=c2WLItems();let sec=null;
+ $("c2wl").innerHTML=items.map((it,k)=>{if(it.sec!=null){sec=it;return`<li class="c2-sec${it.shut?" shut":""}" data-k="${k}"><span>${it.shut?"▸":"▾"} ${esc(it.sec)}</span>${own?`<button data-rm="${k}" title="Remove section">×</button>`:""}</li>`;}
+  if(sec&&sec.shut)return"";const r=c2Series({e:it.e}),v=r.v;let i=N2()-1;while(i>0&&isNaN(v[i]))i--;const q=v[i],q12=v[i-12],chg=!isNaN(q)&&!isNaN(q12)?q/q12-1:null;const at=c2Atom(it.e.slice(1,-1)||"")||{};
+  return`<li data-k="${k}" ${own?'draggable="true"':""}><div class="c2-wn"><b>${esc(r.lab.replace(/ (houses|units).*$/,""))}</b><span>${at.seg==="unit"?"units":"houses"} · ${at.k==="a"?"region":"suburb"}${it.x?" · "+esc(it.x):""}</span></div><div class="c2-wv"><b>${c2Fmt(r.unit,q)}</b>${chg!=null?`<span class="${chg>=0?"pos":"neg"}">${chg>=0?"+":""}${(chg*100).toFixed(1)}%</span>`:"<span>–</span>"}</div>${own||a==="fav"?`<button data-rm="${k}" title="Remove">×</button>`:""}</li>`;}).join("")||`<li class="c2-empty">${a==="fav"?"Star a suburb or region anywhere on the site, or press + here, and it shows up in this list.":"Empty list: press + to add the highlighted chart's main series, or ⋯ to add a section."}</li>`;}
+$("c2wltabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.hasAttribute("data-wlnew")){const name=prompt("Name the new watchlist","My list");if(!name)return;S2.wls.push({name:name.slice(0,40),icon:C2_ICONS[S2.wls.length%C2_ICONS.length],items:[]});S2.wlA=String(S2.wls.length-1);c2Save();c2WL();return;}S2.wlA=b.dataset.wl;c2Save();c2WL();});
+$("c2wl").addEventListener("click",e=>{const a=S2.wlA,items=c2WLItems(),rm=e.target.closest("[data-rm]");
+ if(rm){const it=items[+rm.dataset.rm];if(a==="fav"){const k=favs().find(f=>favE(f)===it.e);if(k)toggleFav(k);}else{S2.wls[+a].items.splice(+rm.dataset.rm,1);c2Save();}c2WL();return;}
+ const li=e.target.closest("li[data-k]");if(!li)return;const it=items[+li.dataset.k];if(it.sec!=null){it.shut=!it.shut;c2Save();c2WL();return;}
+ dlgMode="show";dlgEdit=null;$("c2q").value=it.e;c2Apply();});
+// reorder your own lists by dragging rows
+$("c2wl").addEventListener("dragstart",e=>{const li=e.target.closest("li[data-k]");if(li)e.dataTransfer.setData("text/c2wl",li.dataset.k);});
+$("c2wl").addEventListener("dragover",e=>{if([...e.dataTransfer.types].includes("text/c2wl"))e.preventDefault();});
+$("c2wl").addEventListener("drop",e=>{const from=+e.dataTransfer.getData("text/c2wl"),li=e.target.closest("li[data-k]");const L=S2.wls[+S2.wlA];if(!L||!li||isNaN(from))return;e.preventDefault();const to=+li.dataset.k,[it]=L.items.splice(from,1);L.items.splice(to,0,it);c2Save();c2WL();});
+$("c2wladd").addEventListener("click",()=>{const ch=S2.charts[S2.act],s=ch&&ch.s[0];if(!s)return;const a=S2.wlA;
+ if(a==="fav"){const at=c2Atom(s.e.slice(1,-1)||"");if(at){const k=at.k==="a"?"a:"+at.id:at.id;if(!isFav(k))toggleFav(k);}c2WL();return;}
+ const L=S2.wls[+a];if(L&&!L.items.some(x=>x.e===s.e)){L.items.push({e:s.e});c2Save();c2WL();}});
+let wlMenu=null;function c2WLMenuClose(){if(wlMenu){wlMenu.remove();wlMenu=null;}}
+function c2WLMenu(){c2WLMenuClose();const L=S2.wls[+S2.wlA];if(!L)return;wlMenu=document.createElement("div");wlMenu.className="c2-menu c2-wlmenu";
+ wlMenu.innerHTML=`<button data-w="sec">Add a section</button><button data-w="ren">Rename this list</button><div class="c2-icons">${C2_ICONS.map(i=>`<button data-w="ico" data-i="${i}" class="${L.icon===i?"on":""}">${i}</button>`).join("")}</div><hr><button data-w="del">Delete this list</button>`;
+ root.appendChild(wlMenu);const r=$("c2wlmore").getBoundingClientRect(),rr=root.getBoundingClientRect();wlMenu.style.left=Math.max(8,r.right-rr.left-230)+"px";wlMenu.style.top=(r.bottom-rr.top+4)+"px";
+ wlMenu.addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(!b)return;const w=b.dataset.w;
+  if(w==="sec"){const n=prompt("Section name","New section");if(n)L.items.push({sec:n.slice(0,40)});}else if(w==="ren"){const n=prompt("List name",L.name);if(n)L.name=n.slice(0,40);}
+  else if(w==="ico")L.icon=b.dataset.i;else if(w==="del"&&confirm(`Delete the list “${L.name}”?`)){S2.wls.splice(+S2.wlA,1);S2.wlA="fav";}
+  c2Save();c2WLMenuClose();c2WL();});}
+$("c2wlmore").addEventListener("click",c2WLMenu);$("c2wlname").addEventListener("click",()=>{if(!C2_AUTO[S2.wlA])c2WLMenu();});
+document.addEventListener("favs",()=>{if(!root.hidden)c2WL();});
 
 /* ---- open ---- */
 let built=false;
-window.c2Open=function(){if(!MS)return;if(!built){c2Build();built=true;new ResizeObserver(()=>c2Draw()).observe($("c2g"));}c2Prefetch();c2Top();c2Draw();};
-const _show=showTab;showTab=function(t,how){_show(t,how);if(String(t||"").split("?")[0]==="charts2")setTimeout(window.c2Open,0);};
-if(/^#charts2/.test(location.hash))setTimeout(()=>showTab("charts2","init"),0);
+window.c2Open=function(){if(!MS)return;if(!built){c2Build();built=true;new ResizeObserver(()=>c2Draw()).observe($("c2g"));}c2Prefetch();c2Top();c2Paint();};
+const _show=showTab;showTab=function(t,how){_show(t,how);if(String(t||"").split("?")[0]==="charts2")window.c2Open();};
+if(!root.hidden)window.c2Open();
 }
 </script></body></html>
