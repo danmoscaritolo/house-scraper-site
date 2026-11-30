@@ -6786,7 +6786,7 @@ document.addEventListener("fullscreenchange",()=>setTimeout(c2Draw,50));
 
 /* ---- open ---- */
 let built=false;
-window.c2Open=function(){if(!MS)return;if(!built){c2Build();built=true;new ResizeObserver(()=>c2Draw()).observe($("c2g"));c2FUI();}c2Prefetch();c2Top();c2Paint();};
+window.c2Open=function(){if(!MS)return;if(!built){c2Build();built=true;new ResizeObserver(()=>c2Draw()).observe($("c2g"));new MutationObserver(()=>c2Draw()).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});c2FUI();}c2Prefetch();c2Top();c2Paint();};
 const _show=showTab;showTab=function(t,how){_show(t,how);const k=String(t||"").split("?")[0];if(k==="charts2"||k==="analysis")window.c2Open();};
 // chart one series on the highlighted chart (used by Home suggestions)
 window.c2Show=e=>{dlgMode="show";dlgEdit=null;$("c2q").value=e;c2Apply();};
