@@ -5047,8 +5047,8 @@ else document.querySelector(".spbar").hidden=true;
 
 /* ---------- tabs ---------- */
 // Views, one at a time: Home (the logo), Snapshot, Map, Suburbs, Analysis, Portfolio, Your budget, Extension. Each has its own address (#map, #analysis, #suburbs, #budget) so back and links work.
-const VIEWS={market:"tabMarket",weekly:"tabWeekly",map:"tabMap",analysis:"tabAnalysis",charts2:"tabCharts2",suburbs:"tabSuburbs",extension:"tabExt",portfolio:"tabPort",budget:"tabBudget"};let view="market";
-function showTab(t,how){t=String(t||"").split("?")[0];if(t==="check")t="extension";if(!VIEWS[t])t="market";/* the Check a listing page became the Extension page (28 Nov) */if(typeof tourS!=="undefined"&&tourS)tourEnd();const was=view;view=t;
+const VIEWS={market:"tabMarket",weekly:"tabWeekly",map:"tabMap",analysis:"tabCharts2",suburbs:"tabSuburbs",extension:"tabExt",portfolio:"tabPort",budget:"tabBudget"};let view="market";
+function showTab(t,how){t=String(t||"").split("?")[0];if(t==="check")t="extension";if(t==="charts2")t="analysis";/* Charts v2 is the Charts tab (30 Nov) */if(!VIEWS[t])t="market";/* the Check a listing page became the Extension page (28 Nov) */if(typeof tourS!=="undefined"&&tourS)tourEnd();const was=view;view=t;
  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));document.querySelectorAll(".sb-ext").forEach(b=>b.classList.toggle("on",t==="extension"));
  for(const[k,id]of Object.entries(VIEWS))$(id).hidden=k!==t;document.body.dataset.view=t;
  if(how!=="pop"){const h=t==="market"?location.pathname+location.search:"#"+t;try{if(how==="init"||t===was)history.replaceState(null,"",h);else history.pushState(null,"",h);}catch(e){}}
@@ -5057,7 +5057,7 @@ function showTab(t,how){t=String(t||"").split("?")[0];if(t==="check")t="extensio
  if(t==="suburbs"&&typeof market==="function"&&was!=="suburbs")setTimeout(()=>{try{market();}catch(e){}},0);
  if(t==="budget")planUI();
  if(t==="portfolio"&&typeof pfUI==="function")pfUI();
- if(t==="analysis")setTimeout(anDraw,0);
+ 
  if(t==="weekly")setTimeout(()=>{try{headline();}catch(e){}weekly();},0);
 }
 // Tours start only from the Tour button (no auto-start: it interrupted the first search; tours to be redone).
@@ -5365,7 +5365,7 @@ plHome();
  const place=(ks,ph)=>{showTab("map");ks.forEach(k=>PL_ON[k]=true);plSave();if(ready)plApply();else plUI();toMap();};
  const ask=ph=>{const f=$("find");if(!f)return;f.dataset.ph=f.dataset.ph||f.placeholder;f.placeholder=ph;f.focus();f.addEventListener("blur",()=>{if(!f.value)f.placeholder=f.dataset.ph;},{once:true});};
  const snap=(code,sec)=>{showTab("weekly");setTimeout(()=>{if(code&&AREA!==code)wkChooseArea(code);if(sec){const m=$(sec);if(m)m.scrollIntoView({behavior:"smooth",block:"start"});}},120);};
- const ana=met=>{showTab("analysis");if(met)setTimeout(()=>{const s=$("tvMet");if(s&&s.value!==met){s.value=met;s.dispatchEvent(new Event("change"));}},150);};
+ const ana=met=>{showTab("analysis");if(met&&window.c2Show)setTimeout(()=>window.c2Show(met==="vol"?"[Greater Sydney houses dollars traded]":"[Greater Sydney houses]"),0);};
  const SUG=[
   ["Who sold at a loss this week?",()=>{showTab("map");atLatest();const f=$("spfilt");if(f&&f.value!=="loss"){f.value="loss";try{f.dispatchEvent(new Event("change"));}catch(e){}}setSp("week");toMap();if(map)map.flyTo({center:[151.0,-33.85],zoom:9.6,duration:900});}],
   ["What sold on my street?",()=>ask("Type your street, e.g. Pyrmont St, Pyrmont")],
@@ -6080,7 +6080,7 @@ addEventListener("keydown",e=>{if(e.key!=="Escape"||view!=="portfolio")return;if
 let pfRT=0;addEventListener("resize",()=>{if(view!=="portfolio")return;clearTimeout(pfRT);pfRT=setTimeout(()=>{pfChart();const h=PF.props.find(x=>x.id===PFV.open);if(h&&PFS[h.id]&&PFV.tab==="value")pfMini(h,PFS[h.id]);},150);});
 {const st=showTab;showTab=function(t,how){if(t!=="portfolio"){PFV.open=null;PFV.add=null;const d=$("pfDr");if(d)d.classList.remove("on");const m=$("pfAdd");if(m)m.remove();document.body.classList.remove("pf-lock");}st(t,how);};}
 /* ---------- Charts v2 (30 Nov): canvas charts on monthly series, with chart maths ----------
-   Reached at #charts2 while it is being built (the old workspace stays at #analysis until v2 matches it).
+   The Charts tab since 30 Nov (#analysis; #charts2 still works). The old workspace (12a-analysis.js, #tabAnalysis) is no longer shown.
    - Data: every series is a Float64Array over the months in MS.m (NaN = no figure), built once and kept. Suburb figures
      live in the 5-year history chunks (data/web/hist_N.js): the chunks in view load first, the rest in the background.
      Every sale (scatter) reads the suburbs' property files one by one, never blocking the page.
@@ -6577,7 +6577,7 @@ $("c2svp").addEventListener("click",e=>{const b=e.target.closest("[data-sv]");if
  else if(b.dataset.sv==="use"){c2Use(S2.saved[k]);$("c2svp").hidden=true;}else if(b.dataset.sv==="del"){S2.saved.splice(k,1);c2Save();c2SavedUI();}});
 function c2Toast(t){const el=document.createElement("div");el.className="c2-toast";el.textContent=t;root.querySelector(".c2").appendChild(el);setTimeout(()=>el.remove(),2400);}
 const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""),b64d=s=>decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/"))));
-$("c2link").addEventListener("click",()=>{const url=location.origin+location.pathname+"#charts2?c="+b64e(JSON.stringify(c2Setup()));
+$("c2link").addEventListener("click",()=>{const url=location.origin+location.pathname+"#analysis?c="+b64e(JSON.stringify(c2Setup()));
  (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>c2Toast("Link copied: anyone with it sees this chart"),()=>c2Ask("Copy this link",url,"Done"));});
 $("c2pic").addEventListener("click",()=>{const g=$("c2g"),r=g.getBoundingClientRect(),d=dpr(),cv=document.createElement("canvas");cv.width=r.width*d;cv.height=(r.height+28)*d;const x=cv.getContext("2d");x.scale(d,d);
  const TH=c2Theme();x.fillStyle=TH.bg;x.fillRect(0,0,r.width,r.height+28);
@@ -6588,12 +6588,14 @@ $("c2pic").addEventListener("click",()=>{const g=$("c2g"),r=g.getBoundingClientR
 $("c2fs").addEventListener("click",()=>{const el=root.querySelector(".c2");if(document.fullscreenElement)document.exitFullscreen();else if(el.requestFullscreen)el.requestFullscreen();});
 document.addEventListener("fullscreenchange",()=>setTimeout(c2Draw,50));
 // a shared link: #charts2?c=...
-(()=>{const m=location.hash.match(/^#charts2\?c=([\w-]+)/);if(!m)return;try{const x=JSON.parse(b64d(m[1]));if(x&&Array.isArray(x.charts)){S2.lay=x.lay||"1";S2.charts=x.charts.map(c=>({s:c.s||[],dr:c.dr||[],log:c.log||0,ph:c.ph||null,ys:{}}));S2.act=0;}}catch(e){}})();
+(()=>{const m=location.hash.match(/^#(?:charts2|analysis)\?c=([\w-]+)/);if(!m)return;try{const x=JSON.parse(b64d(m[1]));if(x&&Array.isArray(x.charts)){S2.lay=x.lay||"1";S2.charts=x.charts.map(c=>({s:c.s||[],dr:c.dr||[],log:c.log||0,ph:c.ph||null,ys:{}}));S2.act=0;}}catch(e){}})();
 
 /* ---- open ---- */
 let built=false;
 window.c2Open=function(){if(!MS)return;if(!built){c2Build();built=true;new ResizeObserver(()=>c2Draw()).observe($("c2g"));c2FUI();}c2Prefetch();c2Top();c2Paint();};
-const _show=showTab;showTab=function(t,how){_show(t,how);if(String(t||"").split("?")[0]==="charts2")window.c2Open();};
+const _show=showTab;showTab=function(t,how){_show(t,how);const k=String(t||"").split("?")[0];if(k==="charts2"||k==="analysis")window.c2Open();};
+// chart one series on the highlighted chart (used by Home suggestions)
+window.c2Show=e=>{dlgMode="show";dlgEdit=null;$("c2q").value=e;c2Apply();};
 if(!root.hidden)window.c2Open();
 }
 </script></body></html>
