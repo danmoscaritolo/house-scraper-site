@@ -6437,8 +6437,8 @@ function c2InFn(v,c){let depth=0;for(let i=c-1;i>=0;i--){const ch=v[i];if(ch==="
 const C2_FN_DOC=Object.fromEntries(C2_FNDOC.filter(d=>/^[a-z]/.test(d[0])).map(d=>[d[0],d]));
 function c2Hint(){const inp=$("c2q"),v=inp.value.trim(),h=$("c2hint"),fn=c2InFn(inp.value,inp.selectionStart??inp.value.length),doc=fn&&C2_FN_DOC[fn];
  let html=doc?`<span class="c2-sig"><b>${esc(doc[1])}</b> ${esc(doc[2])}</span>`:"";
- if(v){const e=c2Norm(v);try{c2Parse(e);html+=`<span class="c2-ok">✓ ${esc(e.replace(/[[\]]/g,""))} <em>press Enter</em></span>`;}catch(er){html+=`<span class="c2-bad">${esc(String(er.message||er))}</span>`;}}
- else html+=`<span class="c2-tip">Type a suburb or region. Click it (or use the arrow keys) to add it, then pick Units or a measure. Add maths from <b>ƒx Maths</b>. Press Enter to chart.</span>`;
+ if(v){const parts=c2Split(v).map(c2Norm);try{parts.forEach(c2Parse);html+=`<span class="c2-ok">✓ ${esc(parts.map(e=>e.replace(/[[\]]/g,"")).join("  ·  "))} <em>${parts.length>1?parts.length+" series, ":""}press Enter</em></span>`;}catch(er){html+=`<span class="c2-bad">${esc(String(er.message||er))}</span>`;}}
+ else html+=`<span class="c2-tip">Type a suburb or region. Click it (or use the arrow keys) to add it, then pick Units or a measure. Add maths from <b>ƒx Maths</b>. Separate series with a comma to chart several at once. Press Enter to chart.</span>`;
  h.innerHTML=html;}
 const C2_SHORT=(x,m)=>({price:x.k==="a"?"Median (3-month)":"Median (12-month)",price12:"Median (12-month)",dots:"Every sale",sales:"Sales",vol:"$ traded",rent:"Rent",yield:"Yield",low:"Low quartile",high:"High quartile"})[m];
 function c2Res(){c2Hint();const el=$("c2res"),inp=$("c2q");
@@ -6485,8 +6485,14 @@ $("c2clr").addEventListener("click",()=>{$("c2q").value="";span_=null;c2Res();$(
 $("c2go").addEventListener("click",()=>c2Apply());
 $("c2dlg").addEventListener("pointerdown",e=>{if(e.target.id==="c2dlg")c2Close2();});
 $("c2qb").addEventListener("click",()=>c2Open2("show"));$("c2add").addEventListener("click",()=>c2Open2("add"));
+const c2Split=src=>{const out=[];let d=0,b=0,cur="";for(const ch of src){if(ch==="(")d++;else if(ch===")")d--;else if(ch==="[")b++;else if(ch==="]")b--;if(ch===","&&d===0&&b===0){out.push(cur);cur="";}else cur+=ch;}out.push(cur);return out.map(x=>x.trim()).filter(Boolean);};
 function c2Norm(src){const t=src.trim();if(!t)return"";if(!/[[\]+*/^()×÷]/.test(t)&&!/\s-\s/.test(t)){const a=c2Atom(t)||c2Atom(t+" houses");if(a)return c2AtomTxt(a);const hit=c2Names().find(x=>x.n.toUpperCase().startsWith(t.toUpperCase()));if(hit)return c2AtomTxt({n:hit.n,seg:"house",m:"price"});}return t;}
-function c2Apply(){const e=c2Norm($("c2q").value);if(!e)return;c2Cache.delete(e);const r=c2Series({e});if(r.err&&!r.dots){$("c2hint").innerHTML=`<span class="c2-bad">${esc(r.err)}</span>`;return;}
+function c2Apply(){const parts=c2Split($("c2q").value).map(c2Norm);if(!parts.length)return;
+ for(const e of parts){c2Cache.delete(e);const r=c2Series({e});if(r.err&&!r.dots){$("c2hint").innerHTML=`<span class="c2-bad">${esc(r.err)}</span>`;return;}}
+ if(parts.length>1){if(dlgMode==="wl"){parts.forEach(c2WLAdd);c2Close2();return;}const ch=S2.charts[dlgEdit?dlgEdit.ci:S2.act]||S2.charts[0];if(dlgMode==="show"||dlgMode==="edit"){if(dlgMode==="edit"&&dlgEdit)ch.s.splice(dlgEdit.k,1);else{ch.s=[];ch.ph=null;ch.ys={};V2=null;}}
+  parts.forEach(e=>{const t=c2Parse(e),M=t.a&&C2_M[t.a.m],used=ch.s.map(s=>s.c);ch.s.push({e,c:C2_COL.find(c=>!used.includes(c))||C2_COL[ch.s.length%C2_COL.length],on:1,sty:M&&M.col?"col":undefined});});
+  c2Save();c2Close2();c2Draw();c2WL();return;}
+ const e=parts[0];
  if(dlgMode==="wl"){c2WLAdd(e);c2Close2();return;}
  const ch=S2.charts[dlgEdit?dlgEdit.ci:S2.act]||S2.charts[0],used=ch.s.map(s=>s.c),col=C2_COL.find(c=>!used.includes(c))||C2_COL[ch.s.length%C2_COL.length];
  const tree=c2Parse(e),M=tree.a&&C2_M[tree.a.m];
