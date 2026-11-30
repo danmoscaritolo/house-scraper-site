@@ -2217,6 +2217,7 @@ html:not([data-theme=dark]) .c2-pop{background:#fff}.c2-popr{left:auto;right:0}
 .c2-ask{width:min(380px,calc(100% - 32px));padding:16px;background:#1E222D;border:1px solid rgba(128,128,128,.3);border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.5);font:13.5px var(--sans)}
 html:not([data-theme=dark]) .c2-ask{background:#fff}.c2-ask p{margin:0 0 10px}.c2-ask input{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid rgba(128,128,128,.35);background:transparent;color:inherit;font:13px var(--mono)}
 .c2-ask div{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.c2-tip2{display:block;margin-top:3px;font-size:12px}
 </style></head><body>
 <header class="top"><div class="top-in">
 <div class="sb-head"><button type="button" class="pt-logo top-logo" data-tab="market" aria-label="Plotted, home"><svg class="pl-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10.5 23.5 5.5 27 25 8 27.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 10.5 27 25" stroke="currentColor" stroke-width="1" stroke-dasharray="1.6 2.2" opacity=".55"/><circle cx="23.5" cy="5.5" r="4" class="pl-dot"/></svg><span class="pl-word">plotted</span></button><button type="button" class="sbBtn" id="sbBtn" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 2.5v11" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
@@ -6441,7 +6442,7 @@ function c2InFn(v,c){let depth=0;for(let i=c-1;i>=0;i--){const ch=v[i];if(ch==="
 const C2_FN_DOC=Object.fromEntries(C2_FNDOC.filter(d=>/^[a-z]/.test(d[0])).map(d=>[d[0],d]));
 function c2Hint(){const inp=$("c2q"),v=inp.value.trim(),h=$("c2hint"),fn=c2InFn(inp.value,inp.selectionStart??inp.value.length),doc=fn&&C2_FN_DOC[fn];
  let html=doc?`<span class="c2-sig"><b>${esc(doc[1])}</b> ${esc(doc[2])}</span>`:"";
- if(v){const parts=c2Split(v).map(c2Norm);try{parts.forEach(c2Parse);html+=`<span class="c2-ok">✓ ${esc(parts.map(e=>e.replace(/[[\]]/g,"")).join("  ·  "))} <em>${parts.length>1?parts.length+" series, ":""}press Enter</em></span>`;}catch(er){html+=`<span class="c2-bad">${esc(String(er.message||er))}</span>`;}}
+ if(v){const parts=c2Split(v).map(c2Norm);try{parts.forEach(c2Parse);html+=`<span class="c2-ok">✓ ${esc(parts.map(e=>e.replace(/[[\]]/g,"")).join("  ·  "))} <em>${parts.length>1?parts.length+" series, ":""}press Enter</em></span>${parts.length<4&&!/,\s*$/.test(inp.value)?`<span class="c2-tip c2-tip2">Tip: type a comma, then another suburb, to chart both together.</span>`:""}`;}catch(er){html+=`<span class="c2-bad">${esc(String(er.message||er))}</span>`;}}
  else html+=`<span class="c2-tip">Type a suburb or region. Click it (or use the arrow keys) to add it, then pick Units or a measure. Add maths from <b>ƒx Maths</b>. Separate series with a comma to chart several at once. Press Enter to chart.</span>`;
  h.innerHTML=html;}
 const C2_SHORT=(x,m)=>({price:x.k==="a"?"Median (3-month)":"Median (12-month)",price12:"Median (12-month)",dots:"Every sale",sales:"Sales",vol:"$ traded",rent:"Rent",yield:"Yield",low:"Low quartile",high:"High quartile"})[m];
