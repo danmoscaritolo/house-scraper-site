@@ -6614,46 +6614,27 @@ function c2View(){if(!V2){const e=c2DataExt(),b=e.b+1.5,n=S2.r?S2.r*12:b-e.a+3;V
 const c2N=()=>({"1":1,"2h":2,"2v":2,"4":4})[S2.lay]||1;
 
 /* ---- the "before records" mark: our own line drawing of a figure sitting in a cave (bold, rounded strokes) ---- */
-// Drawn once per theme into an offscreen canvas and stamped, so it costs nothing while panning (1 Dec: shaded, with depth and a fire).
-const c2CaveC={};
-function c2Cave(g,cx,cy,TH){const k=(TH.dk?"d":"l")+dpr();let C_=c2CaveC[k];
- if(!C_){const W=200,H=120,d=dpr();C_=document.createElement("canvas");C_.width=W*d;C_.height=H*d;const x=C_.getContext("2d");x.scale(d,d);x.translate(100,108);c2CaveDraw(x,TH);c2CaveC[k]=C_;}
- g.drawImage(C_,cx-100,cy-108,200,120);}
-function c2CaveDraw(x,TH){const dk=TH.dk,P=(pts,close)=>{x.beginPath();x.moveTo(pts[0][0],pts[0][1]);for(let k=1;k<pts.length;k++){const p=pts[k];p.length===4?x.quadraticCurveTo(p[0],p[1],p[2],p[3]):x.lineTo(p[0],p[1]);}if(close)x.closePath();};
- const rockL=dk?"#5E636F":"#C9C4BA",rockM=dk?"#3A3E48":"#A39D92",rockD=dk?"#22252D":"#77716A",mouth=dk?"#07080B":"#2A2724";
- // ground shadow
- let gr=x.createRadialGradient(0,2,4,0,2,92);gr.addColorStop(0,"rgba(0,0,0,.35)");gr.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=gr;x.beginPath();x.ellipse(0,1,92,10,0,0,7);x.fill();
- // the rock: a lumpy mound, lit from the top left
- const rock=[[-86,0],[-90,-14,-80,-30],[-74,-50,-52,-62],[-34,-76,-10,-74],[8,-82,30,-72],[52,-66,66,-46],[82,-28,84,0]];
- P(rock,true);gr=x.createLinearGradient(-60,-80,50,10);gr.addColorStop(0,rockL);gr.addColorStop(.55,rockM);gr.addColorStop(1,rockD);x.fillStyle=gr;x.fill();
- // bulges: soft highlights and shade so the rock reads as round
- x.save();P(rock,true);x.clip();[[-46,-50,26,.22],[18,-58,22,.16],[54,-30,18,.1],[-70,-18,16,.12]].forEach(([bx,by,r,a])=>{const h=x.createRadialGradient(bx-r*.3,by-r*.4,1,bx,by,r);h.addColorStop(0,`rgba(255,255,255,${a})`);h.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=h;x.beginPath();x.arc(bx,by,r,0,7);x.fill();});
- const sh=x.createLinearGradient(0,-80,0,0);sh.addColorStop(.6,"rgba(0,0,0,0)");sh.addColorStop(1,"rgba(0,0,0,.28)");x.fillStyle=sh;x.fillRect(-100,-90,200,95);x.restore();
- // cracks
- x.strokeStyle=dk?"rgba(0,0,0,.45)":"rgba(60,50,40,.35)";x.lineWidth=1.1;x.lineCap="round";[[[-60,-44],[-52,-36],[-55,-26]],[[30,-64],[36,-54]],[[60,-22],[66,-12],[64,-4]]].forEach(c=>{x.beginPath();x.moveTo(...c[0]);c.slice(1).forEach(p=>x.lineTo(...p));x.stroke();});
- // the mouth: dark, deeper towards the back
- const mo=[[-46,0],[-50,-20,-38,-36],[-24,-50,-2,-50],[22,-52,34,-36],[44,-20,42,0]];
- P(mo,true);gr=x.createRadialGradient(-2,-14,4,-2,-14,52);gr.addColorStop(0,mouth);gr.addColorStop(.7,dk?"#14161C":"#4A4540");gr.addColorStop(1,dk?"#2A2D35":"#6E675E");x.fillStyle=gr;x.fill();
- // the lip of the mouth catches light on top, falls into shade below
- x.lineWidth=3;x.strokeStyle=dk?"rgba(255,255,255,.12)":"rgba(255,255,255,.4)";P(mo.slice(0,4));x.stroke();
- // stalactites
- x.fillStyle=dk?"#2A2D35":"#5B554D";[[-26,-44,7],[-12,-49,9],[10,-49,8],[24,-42,6]].forEach(([sx,sy,l])=>{x.beginPath();x.moveTo(sx-3,sy);x.lineTo(sx,sy+l);x.lineTo(sx+3,sy);x.closePath();x.fill();});
- // fire glow lighting the inside
- x.save();P(mo,true);x.clip();x.globalCompositeOperation="lighter";gr=x.createRadialGradient(12,-6,2,12,-6,46);gr.addColorStop(0,"rgba(255,170,60,.55)");gr.addColorStop(.5,"rgba(255,110,30,.18)");gr.addColorStop(1,"rgba(255,90,20,0)");x.fillStyle=gr;x.fillRect(-50,-55,100,56);x.restore();
- // the caveman: a seated silhouette hugging his knees, rim-lit on the side facing the fire
- const man=()=>{x.beginPath();x.arc(-11,-31,5,0,7);x.moveTo(-14,-27);x.quadraticCurveTo(-22,-20,-21,-8);x.quadraticCurveTo(-21,-2,-15,-1.5);x.lineTo(-1,-1.5);x.lineTo(1,-3);x.lineTo(-1,-5);x.lineTo(-3,-15);
-  x.quadraticCurveTo(-3,-20,-7,-19);x.quadraticCurveTo(-9,-23,-9,-26);x.closePath();
-  x.moveTo(-15,-12);x.quadraticCurveTo(-8,-12,-3,-15);x.lineTo(-3,-13);x.quadraticCurveTo(-8,-10,-15,-10);x.closePath();};   // arms round the knees
- man();x.fillStyle=dk?"#050608":"#1B1916";x.fill();
- x.save();man();x.clip();x.globalCompositeOperation="lighter";gr=x.createLinearGradient(-6,0,6,0);gr.addColorStop(0,"rgba(255,140,40,0)");gr.addColorStop(1,"rgba(255,150,50,.75)");x.fillStyle=gr;x.fillRect(-25,-40,30,42);x.restore();
- x.strokeStyle=dk?"#050608":"#1B1916";x.lineWidth=2;x.lineCap="round";x.beginPath();x.moveTo(-17,-6);x.lineTo(-23,-3);x.stroke();   // a club propped beside him
- // the fire: two logs and a flame
- x.strokeStyle="#5A3A22";x.lineWidth=3;x.beginPath();x.moveTo(5,-1);x.lineTo(19,-5);x.moveTo(6,-5);x.lineTo(20,-1);x.stroke();
- gr=x.createLinearGradient(12,-22,12,-2);gr.addColorStop(0,"rgba(255,230,120,.95)");gr.addColorStop(.5,"#FFA53A");gr.addColorStop(1,"#E8551E");x.fillStyle=gr;
- x.beginPath();x.moveTo(12,-22);x.quadraticCurveTo(19,-12,17,-4);x.quadraticCurveTo(12,-1,7,-4);x.quadraticCurveTo(5,-12,12,-22);x.fill();
- x.fillStyle="rgba(255,245,200,.9)";x.beginPath();x.moveTo(12,-14);x.quadraticCurveTo(15,-8,14,-5);x.quadraticCurveTo(12,-3.5,10,-5);x.quadraticCurveTo(9.5,-9,12,-14);x.fill();
- // a couple of stones out front
- [[-62,-2,8,4],[60,-2,7,3.5]].forEach(([sx,sy,rx,ry])=>{const sg=x.createRadialGradient(sx-2,sy-2,1,sx,sy,rx);sg.addColorStop(0,rockL);sg.addColorStop(1,rockD);x.fillStyle=sg;x.beginPath();x.ellipse(sx,sy,rx,ry,0,Math.PI,0);x.fill();});}
+function c2Cave(g,cx,cy,TH){g.save();g.strokeStyle=TH.mute;g.lineWidth=1.8;g.lineJoin="round";g.lineCap="round";
+ const P=(pts)=>{g.beginPath();g.moveTo(cx+pts[0][0],cy+pts[0][1]);for(let k=1;k<pts.length;k++){const p=pts[k];p.length===4?g.quadraticCurveTo(cx+p[0],cy+p[1],cx+p[2],cy+p[3]):g.lineTo(cx+p[0],cy+p[1]);}g.stroke();};
+ // the rock: a thick, uneven arch, heavier on the left
+ P([[-58,0],[-62,-10,-56,-22],[-50,-38,-34,-46],[-22,-54,-6,-52],[8,-56,20,-50],[40,-44,48,-28],[54,-14,52,0]]);
+ P([[-44,0],[-46,-16,-38,-28],[-28,-40,-12,-40],[2,-42,14,-38],[30,-34,36,-20],[40,-10,38,0]]);
+ // drips hanging inside the mouth
+ [[-30,-33,7],[-20,-39,8],[13,-38,8],[27,-29,6]].forEach(([dx,dy,l])=>P([[dx-2.5,dy],[dx,dy+l],[dx+2.5,dy+.5]]));
+ // a drop, and a couple of stones at the entrance
+ g.beginPath();g.moveTo(cx+6,cy-34);g.quadraticCurveTo(cx+9,cy-29,cx+6,cy-28);g.quadraticCurveTo(cx+3,cy-29,cx+6,cy-34);g.stroke();
+ g.beginPath();g.ellipse(cx-51,cy-3,7,3.5,0,Math.PI,0);g.stroke();g.beginPath();g.ellipse(cx+46,cy-3,6,3,0,Math.PI,0);g.stroke();
+ g.beginPath();g.arc(cx-36,cy-1.5,1.6,0,7);g.stroke();g.beginPath();g.arc(cx+33,cy-1.5,1.4,0,7);g.stroke();
+ // the figure, side on, sitting with its arms round its knees
+ g.beginPath();g.arc(cx-7,cy-31,5.5,0,7);g.stroke();     // head
+ P([[-11,-26],[-16,-14,-14,-1],[-4,0]]);                 // back, down to the seat
+ P([[-4,-25],[-3,-21,-2,-18]]);                          // chest
+ P([[-12,-7],[-4,-14,3,-19]]);                           // thigh up to the knee
+ P([[3,-19],[7,-17,7,-11],[6,-1],[12,0]]);               // knee, shin, foot
+ P([[-5,-21],[1,-19,5,-13]]);                            // arm round the shins
+ // a few "hmm" lines beside the head
+ [[-17,-37,-20,-40],[-18,-31,-22,-31],[2,-38,5,-41]].forEach(([a,b,c,d])=>P([[a,b],[c,d]]));
+ g.restore();}
 /* ---- cells and drawing ---- */
 let cells=[],hover=null,tool="",drag=null,raf=0,hovDr=null,meas=null,pend=null;
 // a drawing under 4 px end to end is almost certainly a slip: drop it (and its undo step)
@@ -6684,7 +6665,7 @@ function c2Paint(){if(root.hidden||!MS)return;const V=c2View(),TH=c2Theme();let 
   const ext=c2DataExt(),x0=X(ext.a-.5);
   if(x0>0){g.save();g.fillStyle=`rgba(${TH.line},.035)`;g.fillRect(0,T,Math.min(x0,W-R),H-B-T);g.strokeStyle=`rgba(${TH.line},.06)`;g.lineWidth=1;g.beginPath();for(let k=-H;k<Math.min(x0,W-R);k+=14){g.moveTo(k,H-B);g.lineTo(k+H,T);}g.save();g.beginPath();g.rect(0,T,Math.min(x0,W-R),H-B-T);g.clip();g.stroke();g.restore();
    if(x0<W-R){g.strokeStyle=`rgba(${TH.line},.35)`;g.setLineDash([4,4]);g.beginPath();g.moveTo(x0,T);g.lineTo(x0,H-B);g.stroke();g.setLineDash([]);}
-   if(x0>215){const cx=Math.min(x0,W-R)/2,cy=H-B-40;c2Cave(g,cx,cy,TH);g.fillStyle=TH.mute;g.font="11px Geist Mono, ui-monospace, monospace";g.textAlign="center";g.textBaseline="alphabetic";g.fillText(`No data pre ${c2Lab(ext.a).y}`,cx,cy+20);}
+   if(x0>130){const cx=Math.min(x0,W-R)/2,cy=H-B-40;c2Cave(g,cx,cy,TH);g.fillStyle=TH.mute;g.font="11px Geist Mono, ui-monospace, monospace";g.textAlign="center";g.textBaseline="alphabetic";g.fillText(`No data pre ${c2Lab(ext.a).y}`,cx,cy+20);}
    g.restore();}
   // time grid and labels
   const pxm=(W-R)/span,stY=[1,2,5,10,20,50].find(k=>k*12*pxm>=70)||50;g.font="11px Geist Mono, ui-monospace, monospace";g.textAlign="center";g.textBaseline="alphabetic";
