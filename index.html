@@ -2286,6 +2286,12 @@ html:not([data-theme=dark]) .tb .t tbody tr.sel,html:not([data-theme=dark]) .tb 
 [data-theme=dark] .c2-grid{background:var(--hair)}
 [data-theme=dark] .c2-cell{background:#262624;color:#ECEAE3}
 [data-theme=dark] .c2-sugg,[data-theme=dark] .c2-menu,[data-theme=dark] .c2-layp,[data-theme=dark] .c2-dlg,[data-theme=dark] .c2-pop,[data-theme=dark] .c2-ask{background:var(--sheet);border-color:var(--hair)}
+/* Charts: a clicked sale on a scatter */
+.c2-pk{position:absolute;z-index:7;width:250px;padding:9px 11px 10px;border-radius:8px;background:var(--paper,#fff);border:1px solid rgba(128,128,128,.32);box-shadow:0 8px 24px rgba(0,0,0,.28);font:12.5px var(--sans);display:flex;flex-direction:column;gap:3px}
+.c2-pk b{font-weight:600;padding-right:16px}.c2-pk>span{opacity:.7;font-size:11.5px}.c2-pkp{font:600 13px var(--mono);margin-top:2px}.c2-pkp em{font:400 11.5px var(--mono);opacity:.7;font-style:normal}
+.c2-pkc{font:12px var(--mono)}.c2-pkc.pos{color:#22AB94}.c2-pkc.neg{color:#F23645}.c2-pkn{font-size:11.5px;opacity:.75;line-height:1.4}
+.c2-pkx{position:absolute;top:4px;right:6px;border:0;background:none;color:inherit;font-size:16px;cursor:pointer;opacity:.6}.c2-pkm{align-self:flex-start;margin-top:5px}
+.c2-spop .c2-chk{display:flex;gap:7px;align-items:flex-start;font-size:12px;line-height:1.35;cursor:pointer}.c2-spop .c2-chk input{margin:2px 0 0}
 </style></head><body>
 <header class="top"><div class="top-in">
 <div class="sb-head"><button type="button" class="pt-logo top-logo" data-tab="market" aria-label="Plotted, home"><svg class="pl-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10.5 23.5 5.5 27 25 8 27.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 10.5 27 25" stroke="currentColor" stroke-width="1" stroke-dasharray="1.6 2.2" opacity=".55"/><circle cx="23.5" cy="5.5" r="4" class="pl-dot"/></svg><span class="pl-word">plotted</span></button><button type="button" class="sbBtn" id="sbBtn" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 2.5v11" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
@@ -6377,11 +6383,11 @@ const C2_MAXDOTS=160,c2DotS={};
 function c2Dots(a){const key=a.k+"|"+a.id+"|"+a.seg;let D_=c2DotS[key];if(D_)return D_;
  const subs=a.k==="s"?[a.id]:anSubsOf(a);D_=c2DotS[key]={i:new Float32Array(0),p:new Float32Array(0),n:0,got:0,total:subs.length,done:false,err:subs.length>C2_MAXDOTS?`${subs.length} suburbs is too many sales to draw: pick a region or a suburb`:null};
  if(D_.err){D_.done=true;return D_;}
- const I=[],P=[],Ld=[],RA=[],RB=[];(async()=>{for(const loc of subs){try{if(!(window.PR&&window.PR[loc]))await loadJS(`data/props/${pslug(loc)}.js`);const R=window.PR&&window.PR[loc];
-   if(R)for(const row of R.p){if(!!row[5]!==(a.seg==="unit"))continue;let pj=-1,pd=0;for(const t of row[7]){if(t[3]&&(t[3]>1||t[3]<0)){pj=-1;continue;}const p=t[2];if(!p){pj=-1;continue;}const i=anMi(t[1]??t[0]);if(i<0){pj=-1;continue;}
+ const I=[],P=[],Ld=[],RA=[],RB=[],SB=[],RW=[];D_.subs=subs;(async()=>{for(const [si,loc] of subs.entries()){try{if(!(window.PR&&window.PR[loc]))await loadJS(`data/props/${pslug(loc)}.js`);const R=window.PR&&window.PR[loc];
+   if(R)for(const [ri,row] of R.p.entries()){if(!!row[5]!==(a.seg==="unit"))continue;let pj=-1,pd=0;for(const t of row[7]){if(t[3]&&(t[3]>1||t[3]<0)){pj=-1;continue;}const p=t[2];if(!p){pj=-1;continue;}const i=anMi(t[1]??t[0]);if(i<0){pj=-1;continue;}
      // repeat sale: the same home's previous sale, as the data build pairs them (not a bulk or flagged sale, 60+ days apart)
-     const j=I.length;if(pj>=0&&t[0]-pd>=60){RA.push(pj);RB.push(j);}pj=j;pd=t[0];I.push(i);P.push(p);Ld.push(row[6]||0);}}}catch(e){}
-  D_.got++;if(D_.got%4===0||D_.got===subs.length){D_.i=Float32Array.from(I);D_.p=Float32Array.from(P);D_.l=Float32Array.from(Ld);D_.n=I.length;D_.ra=Int32Array.from(RA);D_.rb=Int32Array.from(RB);c2Draw();await new Promise(r=>setTimeout(r,0));}}
+     const j=I.length;if(pj>=0&&t[0]-pd>=60){RA.push(pj);RB.push(j);}pj=j;pd=t[0];I.push(i);P.push(p);Ld.push(row[6]||0);SB.push(si);RW.push(ri);}}}catch(e){}
+  D_.got++;if(D_.got%4===0||D_.got===subs.length){D_.i=Float32Array.from(I);D_.p=Float32Array.from(P);D_.l=Float32Array.from(Ld);D_.n=I.length;D_.ra=Int32Array.from(RA);D_.rb=Int32Array.from(RB);D_.sb=Int32Array.from(SB);D_.rw=Int32Array.from(RW);D_.g=null;c2Draw();await new Promise(r=>setTimeout(r,0));}}
   D_.done=true;c2Cache.forEach((v,k)=>{if(k.includes("every sale"))c2Cache.delete(k);});c2Draw();})();
  return D_;}
 
@@ -6425,7 +6431,7 @@ function c2Series(s){const hit=c2Cache.get(s.e);if(hit&&hit.done)return hit;
  try{const tree=c2Parse(s.e);
   if(tree.a&&tree.a.m==="dots"&&tree.a.k==="a"&&anSubsOf(tree.a).length>C2_MAXDOTS){const DN=c2Dens(tree.a),D0=window.DENS&&window.DENS[tree.a.id];
    const r={dens:DN,D0,v:new Float64Array(N2()).fill(NaN),unit:"$",lab:c2AtomTxt(tree.a).slice(1,-1)+(DN?` · ${DN.n.toLocaleString("en-AU")} sales, shaded by how many sold at each price`:c2DensL[tree.a.id]===2?"":" · loading"),done:!!DN||c2DensL[tree.a.id]===2,err:c2DensL[tree.a.id]===2?"Couldn't load this area's sales":null};c2Cache.set(s.e,r);return r;}
-  if(tree.a&&tree.a.m==="dots"){const D_=c2Dots(tree.a);const r={dots:D_,v:new Float64Array(N2()).fill(NaN),unit:"$",lab:c2AtomTxt(tree.a).slice(1,-1)+(D_.done?` · ${D_.n.toLocaleString("en-AU")} sales`+(D_.ra&&D_.ra.length&&S2.rep!==false?`, ${D_.ra.length.toLocaleString("en-AU")} resales linked`:""):` · loading ${D_.got} of ${D_.total} suburbs`),done:D_.done,err:D_.err};c2Cache.set(s.e,r);return r;}
+  if(tree.a&&tree.a.m==="dots"){const D_=c2Dots(tree.a);const r={dots:D_,v:new Float64Array(N2()).fill(NaN),unit:"$",lab:c2AtomTxt(tree.a).slice(1,-1)+(D_.done?` · ${D_.n.toLocaleString("en-AU")} sales`+(D_.ra&&D_.ra.length&&c2RepM(s)!=="none"?`, ${D_.ra.length.toLocaleString("en-AU")} resales linked`:""):` · loading ${D_.got} of ${D_.total} suburbs`),done:D_.done,err:D_.err};c2Cache.set(s.e,r);return r;}
   const ctx={atoms:[]},v=c2Eval(tree,ctx);
   const single=tree.a?tree.a:null,uOf=a=>a.k==="x"?C2_X[a.id][1]:C2_M[a.m].u,realA=tree.f==="real"&&tree.x[0].a?tree.x[0].a:null;
   const unit=single?uOf(single):realA?uOf(realA):(tree.f==="yoy"||tree.f==="chg")?"%":"x";
@@ -6586,10 +6592,14 @@ function c2Paint(){if(root.hidden||!MS)return;const V=c2View(),TH=c2Theme();let 
        P_[Math.min(lv-1,Math.floor(Math.pow(r.c[j+1]/rm,.6)*lv))].rect(xx,y2,bw,Math.max(1,y1-y2));}}
      g.fillStyle=col;for(let k=0;k<lv;k++){g.globalAlpha=.03+.8*Math.pow((k+1)/lv,1.7);g.fill(P_[k]);}g.globalAlpha=1;return;}
     if(x.d.dots){const D_=x.d.dots,r=D_.n>20000?1.1:D_.n>5000?1.5:2,ok=c2FOk(x.s);
-     if(S2.rep!==false&&D_.ra&&D_.ra.length){const m=D_.ra.length,up=new Path2D(),dn=new Path2D();let nu=0,nd=0;   // repeat sales: a line from a home's previous sale, green if the price rose, red if it fell
-      for(let k=0;k<m;k++){const a=D_.ra[k],b=D_.rb[k],ia=D_.i[a],ib=D_.i[b];if(ib<V.a-1||ia>V.b+1||!ok(D_,a)||!ok(D_,b))continue;const pa=D_.p[a],pb=D_.p[b];if(pb===pa)continue;const P_=pb>pa?up:dn;P_.moveTo(X(ia),Y(pa));P_.lineTo(X(ib),Y(pb));pb>pa?nu++:nd++;}
+     const rm=c2RepM(x.s);if(rm!=="none"&&D_.ra&&D_.ra.length){const m=D_.ra.length,up=new Path2D(),dn=new Path2D();let nu=0,nd=0;   // repeat sales: a line from a home's previous sale, green if the price rose, red if it fell
+      for(let k=0;k<m;k++){const a=D_.ra[k],b=D_.rb[k],ia=D_.i[a],ib=D_.i[b];if(ib<V.a-1||ia>V.b+1||!ok(D_,a)||!ok(D_,b))continue;const pa=D_.p[a],pb=D_.p[b];if(pb===pa||rm==="up"&&pb<pa||rm==="down"&&pb>pa)continue;const P_=pb>pa?up:dn;P_.moveTo(X(ia),Y(pa));P_.lineTo(X(ib),Y(pb));pb>pa?nu++:nd++;}
       g.lineWidth=m>3000?.8:1;g.globalAlpha=Math.min(.55,Math.max(.06,9/Math.sqrt(nu+nd||1)));g.strokeStyle=C2_UP;g.stroke(up);g.strokeStyle=C2_DN;g.stroke(dn);g.globalAlpha=1;}
-     g.fillStyle=col;g.globalAlpha=D_.n>20000?.35:.55;for(let j=0;j<D_.n;j++){const i=D_.i[j];if(i<V.a-1||i>V.b+1||!ok(D_,j))continue;g.fillRect(X(i)-r/2,Y(D_.p[j])-r/2,r,r);}g.globalAlpha=1;return;}
+     const al=D_.n>20000?.35:.55;
+     if(x.s.gl&&D_.ra){if(!D_.g||D_.g.length!==D_.n){D_.g=new Int8Array(D_.n);for(let k=0;k<D_.ra.length;k++){const a=D_.ra[k],b=D_.rb[k];D_.g[b]=D_.p[b]>D_.p[a]?1:D_.p[b]<D_.p[a]?-1:0;}}   // each sale green or red by its gain or loss on the home's previous sale
+      [[0,col,al*.6],[1,C2_UP,Math.min(.9,al+.2)],[-1,C2_DN,Math.min(.9,al+.2)]].forEach(([gv,c_,a_])=>{g.fillStyle=c_;g.globalAlpha=a_;for(let j=0;j<D_.n;j++){if(D_.g[j]!==gv)continue;const i=D_.i[j];if(i<V.a-1||i>V.b+1||!ok(D_,j))continue;g.fillRect(X(i)-r/2,Y(D_.p[j])-r/2,r,r);}});}
+     else{g.fillStyle=col;g.globalAlpha=al;for(let j=0;j<D_.n;j++){const i=D_.i[j];if(i<V.a-1||i>V.b+1||!ok(D_,j))continue;g.fillRect(X(i)-r/2,Y(D_.p[j])-r/2,r,r);}}g.globalAlpha=1;
+     if(c2Pk&&c2Pk.ci===ci&&c2Pk.D===D_)c2PkDraw(g,D_,X,Y,TH);return;}
     const v=x.d.v;
     if(x.s.sty==="col"){const bw=Math.max(1,pxm*.7),y0b=Y(Math.max(mn,0));g.fillStyle=col;g.globalAlpha=.55;for(let i=lo;i<=hi;i++){const q=v[i];if(isNaN(q))continue;const xx=X(i),yy=Y(q);g.fillRect(xx-bw/2,Math.min(yy,y0b),bw,Math.abs(y0b-yy)||1);}g.globalAlpha=1;}
     else{g.strokeStyle=col;g.lineWidth=x.s.w||1.8;g.lineJoin="round";g.beginPath();let pen=false;for(let i=lo;i<=hi;i++){const q=v[i];if(isNaN(q)||!isFinite(q)){pen=false;continue;}const xx=X(i),yy=Y(q);pen?g.lineTo(xx,yy):g.moveTo(xx,yy);pen=true;}g.stroke();}
@@ -6660,7 +6670,7 @@ function c2Wire(cell,ci){const cv=cell.cv,pos=e=>{const r=cv.getBoundingClientRe
   // a drawing under the pointer: select it, and drag its handle or the whole thing
   const hit=c2HitDraw(cell,ch,pt);ch.dr.forEach(d=>d.sel=false);
   if(hit){const snap=c2DrJ(ch);hit.d.sel=true;const d=toData(pt);drag={mode:"move",snap,ci,dw:hit.d,h:hit.h,i0:d.i,v0:d.v,a:[...hit.d.a],b:hit.d.b?[...hit.d.b]:null,pane:d.pane};cv.setPointerCapture(e.pointerId);c2Draw();return;}
-  const pp=cell.panes.find(q=>pt.y>=q.y0&&pt.y<=q.y0+q.h);const man=pp&&ch.ys&&ch.ys[pp.u];drag={mode:"pan",x:pt.x,y0:pt.y,V:{...c2View()},W:pt.W,ys:man?{u:pp.u,mn:man[0],mx:man[1],h:pp.h,lg:!!ch.log&&man[0]>0}:null};cv.setPointerCapture(e.pointerId);cv.style.cursor="grabbing";c2Draw();});
+  const pp=cell.panes.find(q=>pt.y>=q.y0&&pt.y<=q.y0+q.h);const man=pp&&ch.ys&&ch.ys[pp.u];drag={mode:"pan",t0:performance.now(),x:pt.x,y0:pt.y,V:{...c2View()},W:pt.W,ys:man?{u:pp.u,mn:man[0],mx:man[1],h:pp.h,lg:!!ch.log&&man[0]>0}:null};cv.setPointerCapture(e.pointerId);cv.style.cursor="grabbing";c2Draw();});
  cv.addEventListener("pointermove",e=>{const pt=pos(e);hover={ci,x:pt.x,y:pt.y,div:drag?-1:divAt(pt.y)};
   if(!drag){const h=!tool&&pt.x<pt.W-72?c2HitDraw(cell,S2.charts[ci],pt):null,nh=h?h.d:null;if(nh!==hovDr){hovDr=nh;}const onBtn=(cell.btn||[]).some(b=>pt.x>=b.x&&pt.x<=b.x+b.w&&pt.y>=b.y&&pt.y<=b.y+b.h);hover.axis=pt.x>pt.W-72||pt.y>pt.H-24;cv.style.cursor=onBtn?"pointer":hovDr?(h.h!=null?"grab":"move"):hover.div>0?"row-resize":pt.x>pt.W-72&&pt.y<pt.H-24?"ns-resize":"";}
   if(drag&&drag.mode==="ys"){const ch=S2.charts[ci],k=Math.exp((pt.y-drag.y)*.006),f=drag.lg?Math.log:(v=>v),fi=drag.lg?Math.exp:(v=>v),a=f(drag.mn),b=f(drag.mx),c=(a+b)/2,h=(b-a)/2*k;ch.ys[drag.u]=[fi(c-h),fi(c+h)];c2Draw();return;}
@@ -6669,12 +6679,14 @@ function c2Wire(cell,ci){const cv=cell.cv,pos=e=>{const r=cv.getBoundingClientRe
    if(drag.h===0)dw.a=[drag.a[0]+di,v];else if(drag.h===1)dw.b=[drag.b[0]+di,v];
    else{const dv=v-drag.v0;dw.a=[drag.a[0]+di,drag.a[1]+dv];if(drag.b)dw.b=[drag.b[0]+di,drag.b[1]+dv];}c2Draw();return;}
   if(drag&&drag.mode==="pan"&&drag.ys){const ch=S2.charts[ci],p=drag.ys;const lg=p.lg,f=lg?Math.log:(v=>v),fi=lg?Math.exp:(v=>v),dv=(pt.y-drag.y0)/p.h*(f(p.mx)-f(p.mn));ch.ys[p.u]=[fi(f(p.mn)+dv),fi(f(p.mx)+dv)];}
+  if(drag&&drag.mode==="pan"&&!drag.moved&&Math.hypot(pt.x-drag.x,pt.y-drag.y0)>3)drag.moved=1;
   if(drag&&drag.mode==="pan"){const span=drag.V.b-drag.V.a,dx=(pt.x-drag.x)/(drag.W-72)*span;V2={a:drag.V.a-dx,b:drag.V.b-dx};c2Clamp();}
   else if(drag&&drag.mode==="draw"){const d=toData(pt);drag.dw.b=[d.i,d.v];}
   else if(drag&&drag.mode==="meas"&&meas){const V=c2View();meas.b=[V.a+pt.x/(pt.W-72)*(V.b-V.a),drag.pane&&drag.pane.inv?drag.pane.inv(pt.y):meas.a[1]];}
   c2Draw();});
  cv.addEventListener("pointerup",()=>{if(drag&&drag.mode==="move"&&drag.snap!==c2DrJ(S2.charts[ci])){c2U.push({ci,dr:drag.snap});c2Rd.length=0;c2UndoUI();}
   if(drag&&drag.mode==="meas"){if(tool==="ms")c2SetTool("");if(meas&&Math.abs(X_(meas.b[0])-X_(meas.a[0]))<3)meas=null;}
+  if(drag&&drag.mode==="pan"&&!drag.moved&&!drag.ys&&performance.now()-drag.t0<500)c2Pick(ci,drag.x,drag.y0);
   if(drag&&(drag.mode==="pane"||drag.mode==="ys"||drag.mode==="move"||drag.ys))c2Save();if(drag&&drag.mode==="draw"){c2Save();c2SetTool("");}drag=null;cv.style.cursor="";c2Draw();});
  cv.addEventListener("pointerleave",()=>{if(!drag){hover=null;hovDr=null;c2Draw();}});
  cv.addEventListener("wheel",e=>{e.preventDefault();const pt=pos(e),V=c2View(),span=V.b-V.a,R=72,at=V.a+pt.x/(pt.W-R)*span;
@@ -6710,6 +6722,30 @@ function c2SetTool(t){
 root.querySelector(".c2-tools").addEventListener("click",e=>{const b=e.target.closest("[data-tool]");if(b){c2SetTool(b.dataset.tool);return;}const a=e.target.closest("[data-dact]");if(!a)return;const ch=S2.charts[S2.act];
  if(a.dataset.dact==="undo")c2Undo(false);else if(a.dataset.dact==="redo")c2Undo(true);else if(a.dataset.dact==="hide"){S2.hdr=S2.hdr?0:1;hovDr=null;c2Save();c2UndoUI();c2Draw();}
  else if(a.dataset.dact==="clr"&&ch&&ch.dr.length){c2Snap(S2.act);ch.dr=[];hovDr=null;c2Save();c2Draw();c2Toast("Drawings removed. Undo brings them back.");}});
+/* ---- resale options (a scatter's settings) ---- */
+const c2RepM=s=>(s&&s.rep)||(S2.rep===false?"none":"both");
+function c2RepUI(s){const rm=c2RepM(s);return`<div class="c2-sps"><b>Resale lines</b><span class="c2-seg">${[["both","Both"],["up","Gains"],["down","Losses"],["none","Off"]].map(([k,t])=>`<button data-rep="${k}" aria-pressed="${rm===k}">${t}</button>`).join("")}</span><label class="c2-chk"><input type="checkbox" data-repc ${s.gl?"checked":""}> Colour each sale green or red by its gain or loss on the home's last sale</label></div>`;}
+function c2RepSet(s,el){s.rep=el.dataset.rep;}
+/* ---- click a sale on a scatter: its address, price, previous sale; open it on the map ----
+   Nothing is worked out while panning: the nearest point is found only when a click lands (one pass over the sales in view). */
+let c2Pk=null;
+function c2Pick(ci,px,py){const cell=cells[ci],ch=S2.charts[ci];if(!cell)return;const V=c2View(),W=cell.el.clientWidth,span=V.b-V.a,X=i=>(i-V.a)/span*(W-72);
+ const pane=cell.panes.find(q=>py>=q.y0&&py<=q.y0+q.h);let best=null,bd=64;
+ if(pane&&pane.Y)for(const s of ch.s){if(!s.on)continue;const r=c2Series(s);if(!r.dots||r.unit!==pane.u)continue;const D_=r.dots,ok=c2FOk(s),i0=V.a+(px-8)/(W-72)*span,i1=V.a+(px+8)/(W-72)*span;
+  for(let j=0;j<D_.n;j++){const i=D_.i[j];if(i<i0||i>i1)continue;const dx=X(i)-px,dy=pane.Y(D_.p[j])-py,d=dx*dx+dy*dy;if(d<bd&&ok(D_,j)){bd=d;best={ci,s,D:D_,j,pane};}}}
+ c2Pk=best;c2PkCard();c2Draw();}
+// the home's sales, in order (they sit next to each other in the arrays)
+function c2PkChain(D_,j){let a=j,b=j;while(a>0&&D_.sb[a-1]===D_.sb[j]&&D_.rw[a-1]===D_.rw[j])a--;while(b<D_.n-1&&D_.sb[b+1]===D_.sb[j]&&D_.rw[b+1]===D_.rw[j])b++;const o=[];for(let k=a;k<=b;k++)o.push(k);return o;}
+function c2PkDraw(g,D_,X,Y,TH){const j=c2Pk.j;if(j>=D_.n)return;const ch_=c2PkChain(D_,j);g.save();g.globalAlpha=1;g.lineWidth=2;
+ for(let k=1;k<ch_.length;k++){const a=ch_[k-1],b=ch_[k];g.strokeStyle=D_.p[b]>=D_.p[a]?C2_UP:C2_DN;g.beginPath();g.moveTo(X(D_.i[a]),Y(D_.p[a]));g.lineTo(X(D_.i[b]),Y(D_.p[b]));g.stroke();}
+ ch_.forEach(k=>{g.fillStyle=k===j?"#F5C542":TH.bg;g.strokeStyle=k===j?"#F5C542":TH.ink;g.lineWidth=1.5;g.beginPath();g.arc(X(D_.i[k]),Y(D_.p[k]),k===j?5:3.5,0,7);g.fill();g.stroke();});g.restore();
+ const el=cells[c2Pk.ci]&&cells[c2Pk.ci].el.querySelector(".c2-pk");if(el){const x=X(D_.i[j]),y=Y(D_.p[j]),W=cells[c2Pk.ci].el.clientWidth;el.style.left=Math.max(4,Math.min(W-72-el.offsetWidth-4,x+12))+"px";el.style.top=Math.max(4,y-el.offsetHeight-10)+"px";el.style.visibility=x<0||x>W-72?"hidden":"";}}
+function c2PkCard(){cells.forEach(c=>{const o=c.el.querySelector(".c2-pk");if(o)o.remove();});if(!c2Pk)return;const{D,j,ci}=c2Pk,loc=D.subs[D.sb[j]],R=window.PR&&window.PR[loc],row=R&&R.p[D.rw[j]];if(!row){c2Pk=null;return;}
+ const ad=`${row[2]?row[2]+"/":""}${row[1]?row[1]+" ":""}${R.st[row[0]]||""}`.trim(),ch_=c2PkChain(D,j),k=ch_.indexOf(j),pv=k>0?ch_[k-1]:-1,mo=i=>c2Lab(D.i[i]).s;
+ let chg="";if(pv>=0){const r_=D.p[j]/D.p[pv]-1,yrs=(D.i[j]-D.i[pv])/12;chg=`<div class="c2-pkc ${r_>=0?"pos":"neg"}">${r_>=0?"+":""}${(r_*100).toFixed(1)}% on ${money(D.p[pv])} in ${mo(pv)}${yrs>=1?` · ${((Math.pow(D.p[j]/D.p[pv],1/yrs)-1)*100).toFixed(1)}% a yr`:""}</div>`;}
+ const el=document.createElement("div");el.className="c2-pk";el.innerHTML=`<button class="c2-pkx" title="Close">×</button><b>${esc(ad)}</b><span>${esc(title(loc.replace(/ \d{4}$/,"")))}</span><div class="c2-pkp">${money(D.p[j])} <em>${mo(j)}</em>${D.l&&D.l[j]?` <em>· ${Math.round(D.l[j]).toLocaleString("en-AU")} m²</em>`:""}</div>${chg}${ch_.length>1?`<div class="c2-pkn">Sold ${ch_.length} times: ${ch_.map(i=>`${money(D.p[i])} (${c2Lab(D.i[i]).y})`).join(" → ")}</div>`:""}<button class="c2-b c2-sm c2-pkm">Open on the map</button>`;
+ cells[ci].el.appendChild(el);el.querySelector(".c2-pkx").onclick=()=>{c2Pk=null;c2PkCard();c2Draw();};
+ el.querySelector(".c2-pkm").onclick=()=>{showTab("map");setTimeout(()=>openAddress(loc,R.st[row[0]],row[1],row[2]||"",true),60);};}
 /* ---- undo / redo for drawings (per chart, kept for this visit) ---- */
 const c2U=[],c2Rd=[],c2DrJ=ch=>JSON.stringify((ch.dr||[]).map(({sel,_w,_h,...d})=>d));
 function c2Snap(ci){c2U.push({ci,dr:c2DrJ(S2.charts[ci])});if(c2U.length>200)c2U.shift();c2Rd.length=0;c2UndoUI();}
@@ -6733,13 +6769,13 @@ function c2PaneAct(ci,u,a){const ch=S2.charts[ci];if(!ch)return;S2.act=ci;const 
 function c2SPop(ci,k,mode,anchor){const P=$("c2spop"),ch=S2.charts[ci],s=ch&&ch.s[k];if(!s)return;const r=c2Series(s);P._ci=ci;P._k=k;P._mode=mode;if(anchor)P._at=anchor.getBoundingClientRect();
  let h=`<div class="c2-sph"><i style="background:${s.c}"></i>${esc(r.lab)}</div><div class="c2-pal">${C2_PAL.map(c=>`<button data-c="${c}" style="background:${c}" aria-pressed="${c.toLowerCase()===String(s.c).toLowerCase()}" title="${c}"></button>`).join("")}</div><label class="c2-spr">Custom colour <input type="color" data-spc value="${/^#[0-9a-f]{6}$/i.test(s.c)?s.c:"#5B8DEF"}"></label>`;
  if(mode==="set"){if(r.dens)h+=`<p class="c2-spn">Every sale in a big area is drawn as a shaded cloud, so price and land filters don't apply. Pick a suburb or a smaller region for single sales.</p>`;
-  else if(r.dots){const F=s.f||{},fv=(f,v)=>v?(f[0]==="p"?money(v):v.toLocaleString("en-AU")):"";h+=`<div class="c2-sps"><b>Filters</b><div class="c2-spf"><label>Price from <input data-sf="pmin" value="${fv("p",F.pmin)}" placeholder="any" inputmode="numeric"></label><label>to <input data-sf="pmax" value="${fv("p",F.pmax)}" placeholder="any" inputmode="numeric"></label><label>Land from m² <input data-sf="lmin" value="${fv("l",F.lmin)}" placeholder="any" inputmode="numeric"></label><label>to <input data-sf="lmax" value="${fv("l",F.lmax)}" placeholder="any" inputmode="numeric"></label></div>${Object.values(S2.f||{}).some(Boolean)?`<p class="c2-spn">The Filters button at the top also applies to every scatter.</p>`:""}</div>`+(typeof c2RepUI==="function"?c2RepUI(s):"");}
+  else if(r.dots){const F=s.f||{},fv=(f,v)=>v?(f[0]==="p"?money(v):v.toLocaleString("en-AU")):"";h+=`<div class="c2-sps"><b>Filters</b><div class="c2-spf"><label>Price from <input data-sf="pmin" value="${fv("p",F.pmin)}" placeholder="any" inputmode="numeric"></label><label>to <input data-sf="pmax" value="${fv("p",F.pmax)}" placeholder="any" inputmode="numeric"></label><label>Land from m² <input data-sf="lmin" value="${fv("l",F.lmin)}" placeholder="any" inputmode="numeric"></label><label>to <input data-sf="lmax" value="${fv("l",F.lmax)}" placeholder="any" inputmode="numeric"></label></div>${Object.values(S2.f||{}).some(Boolean)?`<p class="c2-spn">The Filters button at the top also applies to every scatter.</p>`:""}</div>`+c2RepUI(s);}
   else h+=`<div class="c2-sps"><b>Style</b><span class="c2-seg"><button data-sty="" aria-pressed="${s.sty!=="col"}">Line</button><button data-sty="col" aria-pressed="${s.sty==="col"}">Columns</button></span>${s.sty!=="col"?`<b>Line width</b><span class="c2-seg">${[1,1.8,3].map(w=>`<button data-w="${w}" aria-pressed="${(s.w||1.8)===w}">${w===1?"Thin":w===3?"Thick":"Normal"}</button>`).join("")}</span>`:""}</div>`;}
  P.innerHTML=h;P.hidden=false;const rr=root.getBoundingClientRect(),a=P._at||rr;P.style.left=Math.max(4,Math.min(a.left-rr.left,rr.width-P.offsetWidth-8))+"px";P.style.top=Math.min(a.bottom-rr.top+6,rr.height-P.offsetHeight-8)+"px";}
 $("c2spop").addEventListener("click",e=>{const P=$("c2spop"),ch=S2.charts[P._ci],s=ch&&ch.s[P._k];if(!s)return;const c=e.target.closest("[data-c]"),st=e.target.closest("[data-sty]"),w=e.target.closest("[data-w]"),rp=e.target.closest("[data-rep]");
- if(c)s.c=c.dataset.c;else if(st)s.sty=st.dataset.sty||undefined;else if(w)s.w=+w.dataset.w;else if(rp&&typeof c2RepSet==="function")c2RepSet(s,rp);else return;c2Cache.delete(s.e);c2Save();c2Draw();c2SPop(P._ci,P._k,P._mode);});
+ if(c)s.c=c.dataset.c;else if(st)s.sty=st.dataset.sty||undefined;else if(w)s.w=+w.dataset.w;else if(rp)c2RepSet(s,rp);else return;c2Cache.delete(s.e);c2Save();c2Draw();c2SPop(P._ci,P._k,P._mode);});
 $("c2spop").addEventListener("input",e=>{const P=$("c2spop"),s=S2.charts[P._ci]&&S2.charts[P._ci].s[P._k];if(!s)return;if(e.target.matches("[data-spc]")){s.c=e.target.value;c2Save();c2Draw();}});
-$("c2spop").addEventListener("change",e=>{const P=$("c2spop"),s=S2.charts[P._ci]&&S2.charts[P._ci].s[P._k];if(!s)return;const f=e.target.dataset.sf;if(f){s.f=s.f||{};s.f[f]=numIn(e.target.value);c2Save();c2Draw();c2SPop(P._ci,P._k,P._mode);}});
+$("c2spop").addEventListener("change",e=>{const P=$("c2spop"),s=S2.charts[P._ci]&&S2.charts[P._ci].s[P._k];if(!s)return;if(e.target.matches("[data-repc]")){s.gl=e.target.checked?1:0;c2Save();c2Draw();return;}const f=e.target.dataset.sf;if(f){s.f=s.f||{};s.f[f]=numIn(e.target.value);c2Save();c2Draw();c2SPop(P._ci,P._k,P._mode);}});
 
 /* ---- right-click menu ---- */
 function c2Menu(x,y,ci,pt){const m=$("c2menu"),ch=S2.charts[ci],cell=cells[ci],hit=c2HitDraw(cell,ch,pt);
@@ -6756,7 +6792,7 @@ $("c2menu").addEventListener("click",e=>{const b=e.target.closest("button[data-m
  c2HideMenu();c2Save();c2Draw();});
 document.addEventListener("pointerdown",e=>{if(!e.target.closest("#c2menu"))c2HideMenu();if(!e.target.closest("#c2spop,[data-act=col],[data-act=set]"))$("c2spop").hidden=true;if(!e.target.closest(".c2-layw"))$("c2layp").hidden=true;if(!e.target.closest(".c2-wlmenu,#c2wlmore,#c2wlname"))c2WLMenuClose();});
 document.addEventListener("keydown",e=>{if(root.hidden)return;
- if(e.key==="Escape"){if(!$("c2dlg").hidden){c2Close2();return;}c2SetTool("");c2HideMenu();$("c2spop").hidden=true;if(meas){meas=null;c2Draw();}}
+ if(e.key==="Escape"){if(!$("c2dlg").hidden){c2Close2();return;}c2SetTool("");c2HideMenu();$("c2spop").hidden=true;if(meas){meas=null;c2Draw();}if(c2Pk){c2Pk=null;c2PkCard();c2Draw();}}
  if((e.metaKey||e.ctrlKey)&&!/input|textarea|select/i.test(e.target.tagName)&&$("c2dlg").hidden){const k=e.key.toLowerCase();if(k==="z"||k==="y"){e.preventDefault();c2Undo(k==="y"||e.shiftKey);return;}}
  if((e.key==="Delete"||e.key==="Backspace")&&!/input|textarea/i.test(e.target.tagName)){const ch=S2.charts[S2.act];if(ch&&ch.dr.some(d=>d.sel)){c2Snap(S2.act);ch.dr=ch.dr.filter(d=>!d.sel);hovDr=null;c2Save();c2Draw();e.preventDefault();}}
  if($("c2dlg").hidden&&!/input|textarea|select/i.test(e.target.tagName)&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&/^[a-z]$/i.test(e.key)){c2Open2("show");$("c2q").value=e.key;c2Res();e.preventDefault();}});
@@ -6765,8 +6801,8 @@ document.addEventListener("keydown",e=>{if(root.hidden)return;
    One row per place: Houses/Units and the measures. Clicking a place puts [Ryde houses] into the box at the cursor; Units
    and the measure chips change that token; arrow keys preview each place as a token; Backspace after ] removes the token;
    functions from the Maths tab wrap or start an expression. */
-let dlgMode="show",dlgTab="all",dlgEdit=null,sug=[],sel=0,span_=null,dlgQ="",rentB="";
-function c2Open2(mode,edit){dlgMode=mode==="edit"?"edit":mode;dlgEdit=edit||null;const inp=$("c2q");
+let dlgMode="show",dlgTab="all",dlgEdit=null,sug=[],sel=0,span_=null,dlgQ="",rentB="",keepQ="",dlgOnly=false;
+function c2Open2(mode,edit){dlgMode=mode==="edit"?"edit":mode;dlgEdit=edit||null;keepQ="";dlgOnly=false;const inp=$("c2q");
  inp.value=edit?S2.charts[edit.ci].s[edit.k].e:"";$("c2dlg").hidden=false;$("c2mode").hidden=!!edit||mode==="wl";
  $("c2go").textContent=edit?"Update":mode==="wl"?"Add to list":"Show";span_=null;dlgQ="";c2ModeUI();c2Res();setTimeout(()=>{inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length);},0);}
 function c2Close2(){$("c2dlg").hidden=true;}
@@ -6784,10 +6820,10 @@ function c2Hint(){const inp=$("c2q"),v=inp.value.trim(),h=$("c2hint"),fn=c2InFn(
  if(v){const parts=c2Split(v).map(c2Norm);try{parts.forEach(c2Parse);html+=`<span class="c2-ok">✓ ${esc(parts.map(e=>e.replace(/[[\]]/g,"")).join("  ·  "))} <em>${parts.length>1?parts.length+" series, ":""}press Enter</em></span>${parts.length<4&&!/,\s*$/.test(inp.value)?`<span class="c2-tip c2-tip2">Tip: type a comma, then another suburb, to chart both together.</span>`:""}`;}catch(er){html+=`<span class="c2-bad">${esc(String(er.message||er))}</span>`;}}
  else html+=`<span class="c2-tip">Type a suburb or region. Click it (or use the arrow keys) to add it, then pick Units or a measure. Add maths from <b>ƒx Maths</b>. Separate series with a comma to chart several at once. Press Enter to chart.</span>`;
  h.innerHTML=html;}
-const C2_SHORT=(x,m)=>({macro:"Economy",price:x.k==="a"?"Median (3-month)":"Median (12-month)",price12:"Median (12-month)",dots:"Every sale",sales:"Sales volume",vol:"$ traded",rent:"Rent",yield:"Yield",low:"Low quartile",high:"High quartile"})[m];
+const C2_SHORT=(x,m)=>({macro:"Economy",price:x.k==="a"?"Median (3-month)":"Median (12-month)",price12:"Median (12-month)",dots:"All",sales:"Sales volume",vol:"$ traded",rent:"Rent",yield:"Yield",low:"Low quartile",high:"High quartile"})[m];
 function c2Res(){c2Hint();const el=$("c2res"),inp=$("c2q");
  if(dlgTab==="f"){el.innerHTML=`<p class="c2-dnote">Click to add it to the box. With a place already in the box, a function wraps it, e.g. [Ryde houses] becomes yoy([Ryde houses]).</p>`+C2_FNDOC.map((d,k)=>`<button class="c2-fn" data-fn="${k}"><code>${esc(d[1])}</code><span>${esc(d[2])}</span><em>${esc(d[3])}</em></button>`).join("");return;}
- const tk=c2Tok_(inp),w=tk?null:c2Word(inp),q=(span_?dlgQ:(w?w.q:"")).trim().toUpperCase();if(!span_)dlgQ=w?w.q:"";
+ const tk=c2Tok_(inp),w=tk?null:c2Word(inp),q=(span_?dlgQ:(w?w.q:(tk&&keepQ?keepQ:""))).trim().toUpperCase();if(!span_)dlgQ=w?w.q:"";
  let L=c2Names().filter(x=>(dlgTab==="all"||x.k===dlgTab)&&(!q||x.n.toUpperCase().includes(q)));
  L.sort((a,b)=>(q&&a.n.toUpperCase().startsWith(q)?0:1)-(q&&b.n.toUpperCase().startsWith(q)?0:1)||(q&&a.n.toUpperCase()===q?0:1)-(q&&b.n.toUpperCase()===q?0:1)||(a.k==="a"?0:1)-(b.k==="a"?0:1)||(a.k==="x"&&b.k==="x"?C2_XK.indexOf(a.id)-C2_XK.indexOf(b.id):0)||a.n.length-b.n.length||a.n.localeCompare(b.n));
  // the token under the cursor shows first, with its options
@@ -6798,6 +6834,7 @@ function c2Res(){c2Hint();const el=$("c2res"),inp=$("c2q");
   return`<div class="c2-place${k===sel?" sel":""}${cur?" cur":""}" data-k="${k}"><div class="c2-pn"><b>${esc(x.n)}</b><span>${x.k==="a"?"Region":"Suburb"}</span>
    <span class="c2-seg c2-hu"><button data-seg="house" aria-pressed="${seg==="house"}">Houses</button><button data-seg="unit" aria-pressed="${seg==="unit"}">Units</button></span></div>
    <div class="c2-pm">${ms.map(mm=>mm==="rent"&&x.k==="s"?`<span class="c2-rg"><button data-m="rent" aria-pressed="${m==="rent"||!!rb}">Rent</button>${["1","2","3","4"].map(b=>`<button data-m="rent${b}" aria-pressed="${rb===b}" title="${b==="4"?"4 or more":b}-bedroom rent">${b==="4"?"4+":b}</button>`).join("")}<button data-m="rentall" title="Every bedroom size at once: 1, 2, 3 and 4+ beds">All beds</button></span>`
+    :mm==="dots"?`<button data-m="dots" aria-pressed="${m==="dots"&&!dlgOnly}" title="Every sale as a scatter, with the 12-month median and sales volume">All</button><button data-m="dots" data-only="1" aria-pressed="${m==="dots"&&dlgOnly}" title="Every sale as a scatter, on its own">Scatter plot</button>`
     :`<button data-m="${mm}" aria-pressed="${m===mm}" title="${esc(C2_M[mm].t)}">${esc(C2_SHORT(x,mm))}</button>`).join("")}<button data-real="1" title="The median in today's dollars, adjusted for inflation (CPI), e.g. real([Ryde houses])">Today's $</button></div></div>`;}).join("")||`<p class="c2-dnote">No suburb or region matches “${esc(q)}”.</p>`;}
 // put a place token into the box (replacing the word being typed, or the token under the cursor)
 function c2Put(x,seg,m,keepSpan){const inp=$("c2q"),v=inp.value,tok=x.k==="x"?c2AtomTxt(x):m==="rentall"?["1","2","3","4"].map(b=>c2AtomTxt({n:x.n,seg,m:"rent"+b})).join(", "):c2AtomTxt({n:x.n,seg,m});let s0,e0;
@@ -6811,12 +6848,12 @@ $("c2res").addEventListener("click",e=>{const inp=$("c2q");
   dlgTab="all";span_=null;c2ModeUI();inp.focus();c2Res();return;}
  const pl=e.target.closest(".c2-place");if(!pl)return;const k=+pl.dataset.k,x=sug[k];if(!x)return;const tk=c2Tok_(inp),cur=pl.classList.contains("cur")&&tk?tk.a:null;
  let seg=cur?cur.seg:"house",m=cur?cur.m:"price";const bs=e.target.closest("[data-seg]"),bm=e.target.closest("[data-m]");
- if(bs)seg=bs.dataset.seg;if(bm)m=bm.dataset.m;if(m==="dots"&&!c2Has(x,"dots"))m="price";
+ if(bs)seg=bs.dataset.seg;if(bm){m=bm.dataset.m;dlgOnly=!!bm.dataset.only;}if(m==="dots"&&!c2Has(x,"dots"))m="price";{const w0=c2Word(inp);if(w0&&w0.q.trim())keepQ=w0.q;}
  if(e.target.closest("[data-real]")){if(!/^(price|price12|low|high)$/.test(m))m="price";c2Put(x,seg,m,false);const v=inp.value,c=inp.selectionStart,o=v.lastIndexOf("[",c-1);
   if(o>=0&&!/real\($/.test(v.slice(0,o))){inp.value=v.slice(0,o)+"real("+v.slice(o,c)+")"+v.slice(c);inp.setSelectionRange(c+6,c+6);}span_=null;c2Res();return;}
  c2Put(x,seg,m,false);span_=null;c2Res();});
 $("c2res").addEventListener("mouseover",e=>{const pl=e.target.closest(".c2-place");if(!pl||pl.classList.contains("sel"))return;root.querySelectorAll(".c2-place.sel").forEach(x=>x.classList.remove("sel"));pl.classList.add("sel");});
-$("c2q").addEventListener("input",()=>{span_=null;c2Res();});$("c2q").addEventListener("click",()=>{span_=null;c2Res();});
+$("c2q").addEventListener("input",()=>{span_=null;if(!$("c2q").value.trim()){keepQ="";dlgOnly=false;}c2Res();});$("c2q").addEventListener("click",()=>{span_=null;c2Res();});
 $("c2q").addEventListener("keyup",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){span_=null;c2Res();}});
 $("c2q").addEventListener("keydown",e=>{const inp=$("c2q");
  // arrows walk the list and preview each place as a token in the box
@@ -6836,7 +6873,7 @@ const c2Split=src=>{const out=[];let d=0,b=0,cur="";for(const ch of src){if(ch==
 function c2Norm(src){const t=src.trim();if(!t)return"";if(!/[[\]+*/^()×÷]/.test(t)&&!/\s-\s/.test(t)){const a=c2Atom(t)||c2Atom(t+" houses");if(a)return c2AtomTxt(a);const hit=c2Names().find(x=>x.n.toUpperCase().startsWith(t.toUpperCase()));if(hit)return c2AtomTxt({n:hit.n,seg:"house",m:"price"});}return t;}
 function c2Apply(){const parts=c2Split($("c2q").value).map(c2Norm);if(!parts.length)return;
  for(const e of parts){c2Cache.delete(e);const r=c2Series({e});if(r.err&&!r.dots){$("c2hint").innerHTML=`<span class="c2-bad">${esc(r.err)}</span>`;return;}}
- if(parts.length>1){if(dlgMode==="wl"){parts.forEach(c2WLAdd);c2Close2();return;}const ch=S2.charts[dlgEdit?dlgEdit.ci:S2.act]||S2.charts[0];if(dlgMode==="show"||dlgMode==="edit"){if(dlgMode==="edit"&&dlgEdit)ch.s.splice(dlgEdit.k,1);else{ch.s=[];ch.ph=null;ch.ys={};V2=null;}}
+ if(parts.length>1){if(dlgMode==="wl"){parts.forEach(c2WLAdd);c2Close2();return;}const ch=S2.charts[dlgEdit?dlgEdit.ci:S2.act]||S2.charts[0];if(dlgMode==="show"||dlgMode==="edit"){if(dlgMode==="edit"&&dlgEdit)ch.s.splice(dlgEdit.k,1);else{ch.s=[];ch.ph=null;ch.ys={};ch.po=null;ch.pc=null;ch.mx=null;V2=null;}}
   parts.forEach(e=>{const t=c2Parse(e),M=t.a&&C2_M[t.a.m],used=ch.s.map(s=>s.c);ch.s.push({e,c:C2_COL.find(c=>!used.includes(c))||C2_COL[ch.s.length%C2_COL.length],on:1,sty:M&&M.col?"col":undefined});});
   c2Save();c2Close2();c2Draw();c2WL();return;}
  const e=parts[0];
@@ -6846,7 +6883,8 @@ function c2Apply(){const parts=c2Split($("c2q").value).map(c2Norm);if(!parts.len
  if(dlgMode==="edit"&&dlgEdit){const s=ch.s[dlgEdit.k];if(s){s.e=e;s.sty=M&&M.col?"col":undefined;}}
  else if(dlgMode==="show"){ch.s=[{e,c:C2_COL[0],on:1,sty:M&&M.col?"col":undefined}];ch.ph=null;ch.ys={};
   if(tree.f==="real"&&tree.x[0].a)ch.s.push({e:c2AtomTxt(tree.x[0].a),c:C2_COL[1],on:1});
-  if(tree.a&&(tree.a.m==="price"||tree.a.m==="dots")){if(tree.a.m==="dots")ch.s.push({e:c2AtomTxt({...tree.a,m:"price"}),c:C2_COL[1],on:1});ch.s.push({e:c2AtomTxt({...tree.a,m:"sales"}),c:C2_COL[0],on:1,sty:"col"});}V2=null;}
+  ch.po=null;ch.pc=null;ch.mx=null;
+  if(tree.a&&(tree.a.m==="price"||tree.a.m==="dots"&&!dlgOnly)){if(tree.a.m==="dots")ch.s.push({e:c2AtomTxt({...tree.a,m:"price"}),c:C2_COL[1],on:1});ch.s.push({e:c2AtomTxt({...tree.a,m:"sales"}),c:C2_COL[0],on:1,sty:"col"});}V2=null;}
  else ch.s.push({e,c:col,on:1,sty:M&&M.col?"col":undefined});
  c2Save();c2Close2();c2Draw();c2WL();}
 function c2QB(){}
