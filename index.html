@@ -2299,6 +2299,16 @@ html:not([data-theme=dark]) .tb .t tbody tr.sel,html:not([data-theme=dark]) .tb 
 .maplibregl-popup.tip .maplibregl-popup-content{background:var(--sheet,#fff)}   /* map cards follow the theme (dark mode had light text on white, 1 Dec) */
 
 [data-theme=dark] .c2-spop,[data-theme=dark] .c2-pk{background:#1E222D}[data-theme=dark] .c2-txed{background:#131722}
+.c2-pk{cursor:grab;user-select:none}.c2-pk.drag{cursor:grabbing;box-shadow:0 14px 34px rgba(0,0,0,.4)}.c2-pk.c2-pks{width:auto;min-width:150px;max-width:220px;padding:7px 10px;gap:1px}.c2-pks .c2-pkp{margin-top:0}
+/* map: pick the colour scheme from the colour key (1 Dec) */
+.legend .lg-cs{cursor:pointer}.legend .ramp.lg-cs:hover{outline:2px solid var(--focus);outline-offset:2px}
+.legend .lg-csb{display:block;margin:6px 0 2px;padding:0;border:0;background:none;color:var(--focus);font:500 12px var(--sans);cursor:pointer}
+.lgpop{position:absolute;z-index:30;width:270px;padding:12px;border-radius:8px;background:var(--sheet);color:var(--ink);border:1px solid var(--hair);box-shadow:0 10px 30px rgba(0,0,0,.22);font:13px var(--sans)}
+.lgpop .t{font:600 13px var(--sans);margin:0 18px 8px 0}.lgpop-x{position:absolute;top:6px;right:8px;border:0;background:none;color:inherit;font-size:17px;cursor:pointer;opacity:.6}
+.lgopts{display:flex;flex-direction:column;gap:4px}.lgopts button{display:flex;align-items:center;gap:9px;padding:5px 6px;border:1px solid transparent;border-radius:6px;background:none;color:inherit;font:13px var(--sans);text-align:left;cursor:pointer}
+.lgopts button:hover{background:var(--wash)}.lgopts button[aria-pressed=true]{border-color:var(--focus);background:var(--wash)}.lgopts i{flex:none;width:64px;height:10px;border-radius:3px}.lgopts small{color:var(--slate)}
+.lgcust{display:flex;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--hair)}.lgcust label{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--slate)}.lgcust input{width:40px;height:24px;border:0;padding:0;background:none;cursor:pointer}
+.c2-li .n{min-width:70px}.c2-li .pos,.c2-li .neg{white-space:nowrap}
 </style></head><body>
 <header class="top"><div class="top-in">
 <div class="sb-head"><button type="button" class="pt-logo top-logo" data-tab="market" aria-label="Plotted, home"><svg class="pl-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10.5 23.5 5.5 27 25 8 27.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 10.5 27 25" stroke="currentColor" stroke-width="1" stroke-dasharray="1.6 2.2" opacity=".55"/><circle cx="23.5" cy="5.5" r="4" class="pl-dot"/></svg><span class="pl-word">plotted</span></button><button type="button" class="sbBtn" id="sbBtn" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 2.5v11" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
@@ -2903,8 +2913,29 @@ const DIP=["#A8201A","#E8866A","#F5F2E6"];
 // colour schemes for the price maps (cheap to dear); growth keeps red and green so they never look alike
 const PALS={warm:["#F6F0DF","#EAC88C","#D9874E","#A8483F","#5B2435"],blue:["#EEF2F5","#B7CCDD","#6F9CC0","#33658F","#14324F"],
  purple:["#F3EEF4","#D3BFD9","#A27FB3","#6B4785","#36204A"],vivid:["#414487","#2A788E","#22A884","#7AD151","#FDE725"],grey:INK};
-let pal=(()=>{try{const v=localStorage.getItem("hs_pal2");return PALS[v]?v:"vivid";}catch(e){return"vivid";}})();   // hs_pal2: new default (blue cheap, yellow dear) for everyone
-const stopsOf=M=>M.stops==="PRICE"?PALS[pal]:M.stops;
+let pal=(()=>{try{const v=localStorage.getItem("hs_pal2");return PALS[v]||v==="custom"?v:"vivid";}catch(e){return"vivid";}})();   // hs_pal2: new default (blue cheap, yellow dear) for everyone
+/* Colour schemes you pick by clicking the colour key (Dan, 1 Dec): a family per kind of map (prices; rises and falls; steady
+   growth and yield), each with a few ready-made ramps and a custom one from your own colours. Saved in hs_cs; prices keep hs_pal2. */
+const CSF={PRICE:{n:"prices",opts:{vivid:["Vivid",PALS.vivid],warm:["Warm",PALS.warm],blue:["Blue",PALS.blue],purple:["Purple",PALS.purple],grey:["Grey",PALS.grey]},def:"vivid",k:2},
+ DIV:{n:"rises and falls",opts:{rg:["Red / green",DIV],ob:["Orange / blue (colour-blind friendly)",["#C2410C","#F59E6B","#F4F3EC","#6FA8DC","#1D4E89"]],mt:["Magenta / teal",["#B5179E","#E07BCD","#F4F3EC","#5CC8C0","#0F766E"]]},def:"rg",k:3},
+ SEQ:{n:"growth and yield",opts:{green:["Green",SEQ],blue:["Blue",PALS.blue],purple:["Purple",PALS.purple],vivid:["Vivid",PALS.vivid]},def:"green",k:2}};
+let CS=(()=>{try{return JSON.parse(localStorage.getItem("hs_cs"))||{};}catch(e){return{};}})();
+const csFam=M=>M.stops==="PRICE"?"PRICE":M.stops===DIV?"DIV":M.stops===SEQ?"SEQ":null;
+const csKey=f=>f==="PRICE"?pal:(CS[f]||CSF[f].def);
+const csCustom=f=>{const c=CS["c"+f];if(!c)return null;return c.length===2?[c[0],"#"+lerp(hex(c[0]),hex(c[1]),.5).map(x=>x.toString(16).padStart(2,"0")).join(""),c[1]]:c;};
+const stopsOf=M=>{const f=csFam(M);if(!f)return M.stops;const k=csKey(f);if(k==="custom")return csCustom(f)||CSF[f].opts[CSF[f].def][1];return(CSF[f].opts[k]||CSF[f].opts[CSF[f].def])[1];};
+function csSet(f,k){if(f==="PRICE"){pal=k;try{localStorage.setItem("hs_pal2",k);}catch(e){}try{palUI();}catch(e){}}else CS[f]=k;try{localStorage.setItem("hs_cs",JSON.stringify(CS));}catch(e){}paintMap();legend();}
+function csPop(){let P=$("lgpop");const lg=$("legend"),M=METRICS[metric],f=csFam(M);if(!f){if(P)P.hidden=true;return;}
+ if(!P){P=document.createElement("div");P.id="lgpop";P.className="lgpop";lg.parentElement.appendChild(P);
+  P.addEventListener("click",e=>{const b=e.target.closest("[data-cs]");if(b)csSet(P._f,b.dataset.cs);else if(e.target.closest(".lgpop-x"))P.hidden=true;if(b)csPop();});
+  P.addEventListener("input",e=>{const i=e.target.closest("[data-cc]");if(!i)return;const F=CSF[P._f],cur=CS["c"+P._f]||(F.k===3?["#C2410C","#F4F3EC","#1D4E89"]:["#F3F1E2","#07402F"]);cur[+i.dataset.cc]=i.value;CS["c"+P._f]=cur;csSet(P._f,"custom");});
+  document.addEventListener("pointerdown",e=>{if(!P.hidden&&!e.target.closest("#lgpop,#legend"))P.hidden=true;});}
+ P._f=f;const F=CSF[f],k=csKey(f),cu=CS["c"+f]||(F.k===3?["#C2410C","#F4F3EC","#1D4E89"]:["#F3F1E2","#07402F"]),cs=csCustom(f)||cu;
+ P.innerHTML=`<button class="lgpop-x" aria-label="Close">×</button><div class="t">Colours for ${F.n}</div><div class="lgopts">${Object.entries(F.opts).map(([key,[nm,st]])=>`<button data-cs="${key}" aria-pressed="${key===k}"><i style="background:linear-gradient(90deg,${st.join(",")})"></i>${nm}${key===F.def?" <small>(default)</small>":""}</button>`).join("")}
+  <button data-cs="custom" aria-pressed="${k==="custom"}"><i style="background:linear-gradient(90deg,${cs.join(",")})"></i>Your own</button></div>
+  <div class="lgcust">${(F.k===3?["Falls","No change","Rises"]:["Low","High"]).map((l,i)=>`<label><input type="color" data-cc="${i}" value="${cu[i]}">${l}</label>`).join("")}</div>`;
+ P.hidden=false;const pr=lg.parentElement.getBoundingClientRect(),r=lg.getBoundingClientRect();P.style.left=Math.max(6,r.left-pr.left)+"px";
+ if(r.top-pr.top>P.offsetHeight+16){P.style.top="";P.style.bottom=(pr.bottom-r.top+8)+"px";}else{P.style.bottom="";P.style.top=(r.bottom-pr.top+8)+"px";}}
 // Budget bands from the spread of prices: below the cheapest quarter = out of budget; up to the median = a stretch;
 // median to upper quarter = within budget; above the upper quarter = comfortably within. Same for rents.
 const BL=["Out of budget","A stretch","Within budget","Comfortably within budget"];
@@ -2949,7 +2980,8 @@ function legend0(){const M=METRICS[metric],el=document.getElementById("legend");
  const na=`<div class="na"><i class="hatch"></i>${M.cat?"No sales, or no limit set":metric==="g5"&&ti<60?"Needs 5 years of history before this date":metric==="yield"&&!isLatest()?"Not enough sales or rent data (rents start 2021)":"Not enough sales or rent data"}</div>`;
  if(M.cat){const has=M.rent?!!rb:!!buyLim();el.innerHTML=`<div class="t">${M.label}${M.rent&&rb?`: $${Math.round(rb.pw)} a week`:""}</div>`+(has?`<div class="cats">${CAT[metric].map(([l,c])=>`<div><i style="background:${c}"></i>${l}</div>`).join("")}</div>`:`<div>${M.rent?"Enter your rent above the map.":B.map_src==="own"?"Enter a price limit above the map.":"Set a price in Your budget, or choose My own above the map."}</div>`)+na;return;}
  const ticks=M.ticks||(M.tickv?M.tickv.map(money):[M.fmt(M.dom[0]),M.fmt((M.dom[0]+M.dom[1])/2),M.fmt(M.dom[1])]);
- el.innerHTML=`<div class="t">${M.label}${MS&&!isLatest()?`<br><span style="color:var(--focus);font-weight:400">${RNG?`${mlabel(RNG.a)} to ${mlabel(RNG.b)}`:`Sales ${mshift(ti,-12)} to ${mlabel()}`}</span>`:""}</div><div class="ramp" style="background:linear-gradient(90deg,${stopsOf(M).join(",")})"></div><div class="ticks">${ticks.map(t=>`<span>${t}</span>`).join("")}</div>${na}`;}
+ el.innerHTML=`<div class="t">${M.label}${MS&&!isLatest()?`<br><span style="color:var(--focus);font-weight:400">${RNG?`${mlabel(RNG.a)} to ${mlabel(RNG.b)}`:`Sales ${mshift(ti,-12)} to ${mlabel()}`}</span>`:""}</div><div class="ramp${csFam(M)?" lg-cs":""}" style="background:linear-gradient(90deg,${stopsOf(M).join(",")})"${csFam(M)?' title="Click to change these colours" role="button" tabindex="0"':""}></div><div class="ticks">${ticks.map(t=>`<span>${t}</span>`).join("")}</div>${csFam(M)?'<button class="lg-csb lg-cs" type="button">Change colours</button>':""}${na}`;
+ const P=$("lgpop");if(P&&!P.hidden){if(csFam(M))setTimeout(csPop,0);else P.hidden=true;}}
 
 /* ---------- map ---------- */
 const nameToId={},bbox={};
@@ -5586,7 +5618,7 @@ rFillAll();
  if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&!store.get("hs_alive_seen")){const els=[...$("ptStats").querySelectorAll("b")],t0=performance.now();els.forEach(e=>{const m=e.textContent.match(/^([\d.,]+)(.*)$/);e._v=m?parseFloat(m[1].replace(/,/g,"")):null;e._s=m?m[2]:"";e._d=m&&m[1].includes(".")?1:0;e._c=m&&m[1].includes(",");e._t=e.textContent;});
   const step=t=>{const k=Math.min(1,(t-t0)/900),q=1-Math.pow(1-k,3);els.forEach(e=>{if(e._v==null)return;const v=e._v*q;e.textContent=k===1?e._t:(e._c?Math.round(v).toLocaleString("en-AU"):v.toFixed(e._d))+e._s;});if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);}
  let rzT,rzW=innerWidth;addEventListener("resize",()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(SIM&&!$("tabBudget").hidden)bxChart();if(innerWidth!==rzW){rzW=innerWidth;headline();}},200);});
- $("legend").addEventListener("click",e=>{if(e.target.closest(".lg-x,.lg-open")){lgMin=!lgMin;store.set("hs_lg",lgMin);legend();}});
+ $("legend").addEventListener("click",e=>{if(e.target.closest(".lg-x,.lg-open")){lgMin=!lgMin;store.set("hs_lg",lgMin);legend();return;}if(e.target.closest(".lg-cs")){const P=$("lgpop");if(P&&!P.hidden)P.hidden=true;else csPop();}});
  $("detail").addEventListener("click",e=>{const svg=e.target.closest&&e.target.closest(".chart svg[data-hov]");if(!svg||!MS)return;const hov=JSON.parse(svg.dataset.hov);if(!hov.q)return;
   const r=svg.getBoundingClientRect(),vx=(e.clientX-r.left)/r.width*hov.vw;let k=0;hov.xs.forEach((x,i)=>{if(Math.abs(x-vx)<Math.abs(hov.xs[k]-vx))k=i;});const i=qMonth(hov.q[k]);if(i==null)return;stopPlay();setTime(i);});
  $("ptFresh").addEventListener("click",()=>{showTab("map");if(isLatest&&!isLatest())setTime(TL);setSp("week");toMap();});
@@ -6604,7 +6636,10 @@ function c2Cave(g,cx,cy,TH){g.save();g.strokeStyle=TH.mute;g.lineWidth=1.8;g.lin
  [[-17,-37,-20,-40],[-18,-31,-22,-31],[2,-38,5,-41]].forEach(([a,b,c,d])=>P([[a,b],[c,d]]));
  g.restore();}
 /* ---- cells and drawing ---- */
-let cells=[],hover=null,tool="",drag=null,raf=0,hovDr=null,meas=null;
+let cells=[],hover=null,tool="",drag=null,raf=0,hovDr=null,meas=null,pend=null;
+// a drawing under 4 px end to end is almost certainly a slip: drop it (and its undo step)
+function c2DrTiny(ci,dw){const cell=cells[ci],ch=S2.charts[ci];if(!cell||!dw||!dw.b)return;const p=cell.panes.find(q=>q.u===dw.u)||cell.panes[0];if(!p||!p.Y)return;
+ if(Math.hypot(X_(dw.b[0])-X_(dw.a[0]),p.Y(dw.b[1])-p.Y(dw.a[1]))<4){ch.dr=ch.dr.filter(d=>d!==dw);c2U.pop();c2UndoUI();}}
 const X_=i=>{const V=c2View(),c=cells[S2.act];return c?(i-V.a)/(V.b-V.a)*(c.el.clientWidth-72):i;};
 const dpr=()=>Math.min(2,window.devicePixelRatio||1);
 function c2Build(){const g=$("c2g");g.dataset.lay=S2.lay;while(S2.charts.length<c2N())S2.charts.push({s:[],dr:[],log:0});
@@ -6724,19 +6759,23 @@ function c2Wire(cell,ci){const cv=cell.cv,pos=e=>{const r=cv.getBoundingClientRe
  const toData=(pt)=>{const V=c2View(),span=V.b-V.a,R=72;const pane=cell.panes.find(q=>pt.y>=q.y0&&pt.y<=q.y0+q.h)||cell.panes[0];return{i:V.a+pt.x/(pt.W-R)*span,v:pane.inv?pane.inv(pt.y):0,u:pane.u,pane};};
  const divAt=y=>{for(let k=1;k<cell.panes.length;k++){if(cell.panes[k].c||cell.panes[k-1].c)continue;const gy=cell.panes[k].y0-10;if(y>=gy-3&&y<=gy+13)return k;}return -1;};
  cv.addEventListener("pointerdown",e=>{if(e.button!==0)return;const was=S2.act;S2.act=ci;const pt=pos(e);const ch=S2.charts[ci];c2HideMenu();if(was!==ci)c2Draw();
+  // finishing a two-click drawing or ruler: this click sets its end
+  if(pend){if(pend.ci===ci){const d=toData(pt);if(pend.meas){if(meas)meas.b=[d.i,pend.pane&&pend.pane.inv?pend.pane.inv(pt.y):meas.b[1]];}else pend.dw.b=[d.i,d.v];}
+   if(!pend.meas){const p=pend;c2DrTiny(p.ci,p.dw);c2Save();}pend=null;c2SetTool("");c2Draw();return;}
   const R=72,btn=(cell.btn||[]).find(b=>pt.x>=b.x&&pt.x<=b.x+b.w&&pt.y>=b.y&&pt.y<=b.y+b.h);
   if(btn){if(btn.k==="auto")ch.ys={};else{ch.log=ch.log?0:1;ch.ys={};}c2Save();c2Draw();return;}
   if(pt.x>pt.W-R&&pt.y<pt.H-24){const pane=cell.panes.find(q=>pt.y>=q.y0&&pt.y<=q.y0+q.h);if(pane&&pane.inv){ch.ys=ch.ys||{};drag={mode:"ys",ci,u:pane.u,y:pt.y,mn:pane.mn,mx:pane.mx,lg:!!ch.log&&pane.mn>0};cv.setPointerCapture(e.pointerId);return;}}
   const dk=divAt(pt.y);if(dk>0){ch.ph=Object.assign({},ch.ph||{},Object.fromEntries(cell.panes.filter(q=>!q.c).map(q=>[q.u,q.h])));drag={mode:"pane",ci,k:dk,y:pt.y,a:cell.panes[dk-1].h,b:cell.panes[dk].h,ua:cell.panes[dk-1].u,ub:cell.panes[dk].u};cv.setPointerCapture(e.pointerId);return;}
   if(meas){meas=null;c2Draw();}
-  if(tool==="ms"||(!tool&&e.shiftKey)){const d=toData(pt);meas={ci,u:d.u,a:[d.i,d.v],b:[d.i,d.v]};drag={mode:"meas",ci,pane:d.pane};cv.setPointerCapture(e.pointerId);c2Draw();return;}
+  if(tool==="ms"||(!tool&&e.shiftKey)){const d=toData(pt);meas={ci,u:d.u,a:[d.i,d.v],b:[d.i,d.v]};drag={mode:"meas",ci,pane:d.pane,x0:pt.x,y0:pt.y};cv.setPointerCapture(e.pointerId);c2Draw();return;}
   if(tool){c2Snap(ci);const d=toData(pt);const dw={t:tool,u:d.u,a:[d.i,d.v]};if(tool==="hl"||tool==="vl"){ch.dr.push(dw);c2SetTool("");c2Save();c2Draw();return;}
-   if(tool==="tx"){ch.dr.push(dw);c2SetTool("");c2Draw();c2TextEdit(ci,dw,true);return;}dw.b=[d.i,d.v];ch.dr.push(dw);drag={mode:"draw",dw,ci};cv.setPointerCapture(e.pointerId);return;}
+   if(tool==="tx"){ch.dr.push(dw);c2SetTool("");c2Draw();c2TextEdit(ci,dw,true);return;}dw.b=[d.i,d.v];ch.dr.push(dw);drag={mode:"draw",dw,ci,x0:pt.x,y0:pt.y};cv.setPointerCapture(e.pointerId);return;}
   // a drawing under the pointer: select it, and drag its handle or the whole thing
   const hit=c2HitDraw(cell,ch,pt);ch.dr.forEach(d=>d.sel=false);
   if(hit){const snap=c2DrJ(ch);hit.d.sel=true;const d=toData(pt);drag={mode:"move",snap,ci,dw:hit.d,h:hit.h,i0:d.i,v0:d.v,a:[...hit.d.a],b:hit.d.b?[...hit.d.b]:null,pane:d.pane};cv.setPointerCapture(e.pointerId);c2Draw();return;}
   const pp=cell.panes.find(q=>pt.y>=q.y0&&pt.y<=q.y0+q.h);const man=pp&&ch.ys&&ch.ys[pp.u];drag={mode:"pan",t0:performance.now(),x:pt.x,y0:pt.y,V:{...c2View()},W:pt.W,ys:man?{u:pp.u,mn:man[0],mx:man[1],h:pp.h,lg:!!ch.log&&man[0]>0}:null};cv.setPointerCapture(e.pointerId);cv.style.cursor="grabbing";c2Draw();});
  cv.addEventListener("pointermove",e=>{const pt=pos(e);hover={ci,x:pt.x,y:pt.y,div:drag?-1:divAt(pt.y)};
+  if(pend&&pend.ci===ci&&!drag){const d=toData(pt);if(pend.meas){if(meas)meas.b=[d.i,pend.pane&&pend.pane.inv?pend.pane.inv(pt.y):meas.b[1]];}else pend.dw.b=[d.i,d.v];c2Draw();return;}
   if(!drag){const h=!tool&&pt.x<pt.W-72?c2HitDraw(cell,S2.charts[ci],pt):null,nh=h?h.d:null;if(nh!==hovDr){hovDr=nh;}const onBtn=(cell.btn||[]).some(b=>pt.x>=b.x&&pt.x<=b.x+b.w&&pt.y>=b.y&&pt.y<=b.y+b.h);hover.axis=pt.x>pt.W-72||pt.y>pt.H-24;cv.style.cursor=onBtn?"pointer":hovDr?(h.h!=null?"grab":"move"):hover.div>0?"row-resize":pt.x>pt.W-72&&pt.y<pt.H-24?"ns-resize":"";}
   if(drag&&drag.mode==="ys"){const ch=S2.charts[ci],k=Math.exp((pt.y-drag.y)*.006),f=drag.lg?Math.log:(v=>v),fi=drag.lg?Math.exp:(v=>v),a=f(drag.mn),b=f(drag.mx),c=(a+b)/2,h=(b-a)/2*k;ch.ys[drag.u]=[fi(c-h),fi(c+h)];c2Draw();return;}
   if(drag&&drag.mode==="pane"){const ch=S2.charts[ci],dy=pt.y-drag.y,a=Math.max(40,Math.min(drag.a+drag.b-40,drag.a+dy));ch.ph[drag.ua]=a;ch.ph[drag.ub]=drag.a+drag.b-a;c2Draw();return;}
@@ -6749,8 +6788,12 @@ function c2Wire(cell,ci){const cv=cell.cv,pos=e=>{const r=cv.getBoundingClientRe
   else if(drag&&drag.mode==="draw"){const d=toData(pt);drag.dw.b=[d.i,d.v];}
   else if(drag&&drag.mode==="meas"&&meas){const V=c2View();meas.b=[V.a+pt.x/(pt.W-72)*(V.b-V.a),drag.pane&&drag.pane.inv?drag.pane.inv(pt.y):meas.a[1]];}
   c2Draw();});
- cv.addEventListener("pointerup",()=>{if(drag&&drag.mode==="move"&&drag.snap!==c2DrJ(S2.charts[ci])){c2U.push({ci,dr:drag.snap});c2Rd.length=0;c2UndoUI();}
-  if(drag&&drag.mode==="meas"){if(tool==="ms")c2SetTool("");if(meas&&Math.abs(X_(meas.b[0])-X_(meas.a[0]))<3)meas=null;}
+ cv.addEventListener("pointerup",e=>{if(drag&&drag.mode==="move"&&drag.snap!==c2DrJ(S2.charts[ci])){c2U.push({ci,dr:drag.snap});c2Rd.length=0;c2UndoUI();}
+  // a click that didn't move: the line (or ruler) now follows the mouse until the next click
+  const still=drag&&drag.x0!=null&&(q=>Math.hypot(q.x-drag.x0,q.y-drag.y0)<6)(pos(e));
+  if(drag&&drag.mode==="meas"){if(still){pend={ci,meas:1,pane:drag.pane};drag=null;cv.style.cursor="";c2Draw();return;}if(tool==="ms")c2SetTool("");if(meas&&Math.abs(X_(meas.b[0])-X_(meas.a[0]))<3)meas=null;}
+  if(drag&&drag.mode==="draw"&&still){pend={ci,dw:drag.dw};drag=null;cv.style.cursor="";c2Draw();return;}
+  if(drag&&drag.mode==="draw")c2DrTiny(ci,drag.dw);
   if(drag&&drag.mode==="pan"&&!drag.moved&&performance.now()-drag.t0<900)c2Pick(ci,drag.x,drag.y0);
   if(drag&&(drag.mode==="pane"||drag.mode==="ys"||drag.mode==="move"||drag.ys))c2Save();if(drag&&drag.mode==="draw"){c2Save();c2SetTool("");}drag=null;cv.style.cursor="";c2Draw();});
  cv.addEventListener("pointerleave",()=>{if(!drag){hover=null;hovDr=null;c2Draw();}});
@@ -6778,10 +6821,11 @@ function c2Clamp(){const n=N2(),V=V2;if(!V)return;const span=V.b-V.a;if(V.a<-120
 function c2HitDraw(cell,ch,pt){if(S2.hdr)return null;const V=c2View(),W=cell.el.clientWidth,span=V.b-V.a,X=i=>(i-V.a)/span*(W-72);
  for(const d of (ch.dr||[]).slice().reverse()){const p=cell.panes.find(q=>q.u===d.u)||cell.panes[0];if(!p.Y)continue;const xa=X(d.a[0]),ya=p.Y(d.a[1]);
   if(d.t==="tx"){if(pt.x>=xa-6&&pt.x<=xa+(d._w||30)+6&&pt.y>=ya-10&&pt.y<=ya-6+(d._h||16))return{d,h:null};continue;}
-  if(d.t==="hl"&&Math.abs(pt.y-ya)<6)return{d,h:null};if(d.t==="vl"&&Math.abs(pt.x-xa)<6)return{d,h:null};if(!d.b)continue;const xb=X(d.b[0]),yb=p.Y(d.b[1]);
-  if(Math.hypot(pt.x-xa,pt.y-ya)<8)return{d,h:0};if(Math.hypot(pt.x-xb,pt.y-yb)<8)return{d,h:1};
+  if(d.t==="hl"&&Math.abs(pt.y-ya)<8)return{d,h:null};if(d.t==="vl"&&Math.abs(pt.x-xa)<8)return{d,h:null};if(!d.b)continue;const xb=X(d.b[0]),yb=p.Y(d.b[1]);
+  if(Math.hypot(xb-xa,yb-ya)<14&&pt.x>=Math.min(xa,xb)-10&&pt.x<=Math.max(xa,xb)+10&&pt.y>=Math.min(ya,yb)-10&&pt.y<=Math.max(ya,yb)+10)return{d,h:null};   // a tiny drawing: anywhere near it
+  if(Math.hypot(pt.x-xa,pt.y-ya)<10)return{d,h:0};if(Math.hypot(pt.x-xb,pt.y-yb)<10)return{d,h:1};
   if(d.t==="rc"&&pt.x>=Math.min(xa,xb)-4&&pt.x<=Math.max(xa,xb)+4&&pt.y>=Math.min(ya,yb)-4&&pt.y<=Math.max(ya,yb)+4)return{d,h:null};
-  if(d.t==="tl"||d.t==="ar"||d.t==="ry"){const L=Math.hypot(xb-xa,yb-ya)||1,t=Math.max(0,Math.min(d.t==="ry"?1e9:1,((pt.x-xa)*(xb-xa)+(pt.y-ya)*(yb-ya))/(L*L)));if(Math.hypot(pt.x-(xa+t*(xb-xa)),pt.y-(ya+t*(yb-ya)))<6)return{d,h:null};}}return null;}
+  if(d.t==="tl"||d.t==="ar"||d.t==="ry"){const L=Math.hypot(xb-xa,yb-ya)||1,t=Math.max(0,Math.min(d.t==="ry"?1e9:1,((pt.x-xa)*(xb-xa)+(pt.y-ya)*(yb-ya))/(L*L)));if(Math.hypot(pt.x-(xa+t*(xb-xa)),pt.y-(ya+t*(yb-ya)))<8)return{d,h:null};}}return null;}
 function c2SetTool(t){
  tool=t;root.querySelectorAll("[data-tool]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tool===t));root.querySelector(".c2-grid").classList.toggle("drawing",!!t);}
 root.querySelector(".c2-tools").addEventListener("click",e=>{const b=e.target.closest("[data-tool]");if(b){c2SetTool(b.dataset.tool);return;}const a=e.target.closest("[data-dact]");if(!a)return;const ch=S2.charts[S2.act];
@@ -6805,21 +6849,32 @@ function c2Pick(ci,px,py){const cell=cells[ci],ch=S2.charts[ci];if(!cell)return;
  c2PkCard();c2Draw();}
 // the home's sales, in order (they sit next to each other in the arrays)
 function c2PkChain(D_,j){let a=j,b=j;while(a>0&&D_.sb[a-1]===D_.sb[j]&&D_.rw[a-1]===D_.rw[j])a--;while(b<D_.n-1&&D_.sb[b+1]===D_.sb[j]&&D_.rw[b+1]===D_.rw[j])b++;const o=[];for(let k=a;k<=b;k++)o.push(k);return o;}
-function c2PkDraw(g,D_,X,Y,TH){const j=c2Pk.j;if(j>=D_.n)return;const ch_=c2PkChain(D_,j);g.save();g.globalAlpha=1;g.lineWidth=2;
+// one card per sale of the home, each beside its dot; drag a card anywhere (a thin line keeps it tied to its dot)
+function c2PkDraw(g,D_,X,Y,TH){const j=c2Pk.j;if(j>=D_.n)return;const ch_=c2PkChain(D_,j),cell=cells[c2Pk.ci];if(!cell)return;const W=cell.el.clientWidth,H=cell.el.clientHeight;g.save();g.globalAlpha=1;g.lineWidth=2;
  for(let k=1;k<ch_.length;k++){const a=ch_[k-1],b=ch_[k];g.strokeStyle=D_.p[b]>=D_.p[a]?C2_UP:C2_DN;g.beginPath();g.moveTo(X(D_.i[a]),Y(D_.p[a]));g.lineTo(X(D_.i[b]),Y(D_.p[b]));g.stroke();}
- ch_.forEach(k=>{g.fillStyle=k===j?"#F5C542":TH.bg;g.strokeStyle=k===j?"#F5C542":TH.ink;g.lineWidth=1.5;g.beginPath();g.arc(X(D_.i[k]),Y(D_.p[k]),k===j?5:3.5,0,7);g.fill();g.stroke();});
- // every other sale of the home gets its own tag (price, month, change on the sale before), so the line reads as one home's history
- g.font="600 11px Geist Mono, ui-monospace, monospace";g.textBaseline="middle";ch_.forEach((k,n)=>{if(k===j)return;const x=X(D_.i[k]),y=Y(D_.p[k]),pv=n>0?ch_[n-1]:-1,r_=pv>=0?D_.p[k]/D_.p[pv]-1:null;
-  const t1=`${n+1}. ${money(D_.p[k])} · ${c2Lab(D_.i[k]).s}`,t2=r_==null?"first sale":`${r_>=0?"+":""}${(r_*100).toFixed(0)}% on sale ${n}`,w=Math.max(g.measureText(t1).width,g.measureText(t2).width)+12,bx=Math.max(2,x-w-8),by=y+(n%2?8:-38);
-  g.fillStyle=TH.dk?"rgba(30,34,45,.94)":"rgba(255,255,255,.95)";g.strokeStyle=r_==null?TH.mute:r_>=0?C2_UP:C2_DN;g.lineWidth=1;g.beginPath();g.roundRect?g.roundRect(bx,by,w,30,4):g.rect(bx,by,w,30);g.fill();g.stroke();
-  g.textAlign="left";g.fillStyle=TH.ink;g.fillText(t1,bx+6,by+9);g.fillStyle=r_==null?TH.mute:r_>=0?C2_UP:C2_DN;g.fillText(t2,bx+6,by+21);});g.restore();
- const el=cells[c2Pk.ci]&&cells[c2Pk.ci].el.querySelector(".c2-pk");if(el){const x=X(D_.i[j]),y=Y(D_.p[j]),W=cells[c2Pk.ci].el.clientWidth;el.style.left=Math.max(4,Math.min(W-72-el.offsetWidth-4,x+12))+"px";el.style.top=Math.max(4,y-el.offsetHeight-10)+"px";el.style.visibility=x<0||x>W-72?"hidden":"";}}
-function c2PkCard(){cells.forEach(c=>{const o=c.el.querySelector(".c2-pk");if(o)o.remove();});if(!c2Pk)return;const{D,j,ci}=c2Pk,loc=D.subs[D.sb[j]],R=window.PR&&window.PR[loc],row=R&&R.p[D.rw[j]];if(!row){c2Pk=null;return;}
- const ad=`${row[2]?row[2]+"/":""}${row[1]?row[1]+" ":""}${R.st[row[0]]||""}`.trim(),ch_=c2PkChain(D,j),k=ch_.indexOf(j),pv=k>0?ch_[k-1]:-1,mo=i=>c2Lab(D.i[i]).s;
- let chg="";if(pv>=0){const r_=D.p[j]/D.p[pv]-1,yrs=(D.i[j]-D.i[pv])/12;chg=`<div class="c2-pkc ${r_>=0?"pos":"neg"}">${r_>=0?"+":""}${(r_*100).toFixed(1)}% on ${money(D.p[pv])} in ${mo(pv)}${yrs>=1?` · ${((Math.pow(D.p[j]/D.p[pv],1/yrs)-1)*100).toFixed(1)}% a yr`:""}</div>`;}
- const el=document.createElement("div");el.className="c2-pk";el.innerHTML=`<button class="c2-pkx" title="Close">×</button><b>${esc(ad)}</b><span>${esc(title(loc.replace(/ \d{4}$/,"")))}</span><div class="c2-pkp">${money(D.p[j])} <em>${mo(j)}</em>${D.l&&D.l[j]?` <em>· ${Math.round(D.l[j]).toLocaleString("en-AU")} m²</em>`:""}</div>${chg}${ch_.length>1?`<div class="c2-pkn">Sale ${k+1} of ${ch_.length} for this home (each one is tagged on the chart): ${ch_.map(i=>`${money(D.p[i])} (${c2Lab(D.i[i]).y})`).join(" → ")}</div>`:""}<button class="c2-b c2-sm c2-pkm">Open on the map</button>`;
- cells[ci].el.appendChild(el);el.querySelector(".c2-pkx").onclick=()=>{c2Pk=null;c2PkCard();c2Draw();};
- el.querySelector(".c2-pkm").onclick=()=>{showTab("map");setTimeout(()=>openAddress(loc,R.st[row[0]],row[1],row[2]||"",true),60);};}
+ const off=c2Pk.off||(c2Pk.off={}),placed=[];
+ [...cell.el.querySelectorAll(".c2-pk")].sort((a,b)=>(b.dataset.k==j)-(a.dataset.k==j)).forEach(el=>{const k=+el.dataset.k,n=ch_.indexOf(k);if(n<0)return;const x=X(D_.i[k]),y=Y(D_.p[k]),w=el.offsetWidth,h=el.offsetHeight;el._ax=x;el._ay=y;
+  let L=k===j?x+14:x-w-14,T=k===j?y-h-12:(n%2?y+10:y-h-10);L=Math.max(2,Math.min(W-72-w-2,L));T=Math.max(2,Math.min(H-26-h,T));
+  // cards that haven't been moved step out of each other's way
+  if(!off[k])for(let q=0;q<8;q++){const hit=placed.find(p=>L<p[0]+p[2]+4&&L+w+4>p[0]&&T<p[1]+p[3]+4&&T+h+4>p[1]);if(!hit)break;T=hit[1]+hit[3]+6;if(T+h>H-26)T=Math.max(2,hit[1]-h-6);}
+  if(off[k]){L=x+off[k][0];T=y+off[k][1];}L=Math.max(2,Math.min(W-72-w-2,L));T=Math.max(2,Math.min(H-26-h,T));placed.push([L,T,w,h]);el.style.left=L+"px";el.style.top=T+"px";
+  el.style.visibility=x<-40||x>W-30?"hidden":"";
+  const cx=Math.max(L,Math.min(L+w,x)),cy=Math.max(T,Math.min(T+h,y));if(Math.hypot(cx-x,cy-y)>8){g.strokeStyle=TH.mute;g.lineWidth=1;g.setLineDash([3,3]);g.beginPath();g.moveTo(x,y);g.lineTo(cx,cy);g.stroke();g.setLineDash([]);}});
+ ch_.forEach(k=>{g.fillStyle=k===j?"#F5C542":TH.bg;g.strokeStyle=k===j?"#F5C542":TH.ink;g.lineWidth=1.5;g.beginPath();g.arc(X(D_.i[k]),Y(D_.p[k]),k===j?5:3.5,0,7);g.fill();g.stroke();});g.restore();}
+function c2PkCard(){cells.forEach(c=>c.el.querySelectorAll(".c2-pk").forEach(o=>o.remove()));if(!c2Pk)return;const{D,j,ci}=c2Pk,loc=D.subs[D.sb[j]],R=window.PR&&window.PR[loc],row=R&&R.p[D.rw[j]];if(!row){c2Pk=null;return;}
+ const ad=`${row[2]?row[2]+"/":""}${row[1]?row[1]+" ":""}${R.st[row[0]]||""}`.trim(),ch_=c2PkChain(D,j),mo=i=>c2Lab(D.i[i]).s,N=ch_.length;
+ const chg=(k,pv)=>{if(pv<0)return N>1?`<div class="c2-pkc">First sale on record</div>`:"";const r_=D.p[k]/D.p[pv]-1,yrs=(D.i[k]-D.i[pv])/12;return`<div class="c2-pkc ${r_>=0?"pos":"neg"}">${r_>=0?"+":""}${(r_*100).toFixed(1)}% on ${money(D.p[pv])} (${mo(pv)})${yrs>=1?` · ${((Math.pow(D.p[k]/D.p[pv],1/yrs)-1)*100).toFixed(1)}% a yr`:""}</div>`;};
+ ch_.forEach((k,n)=>{const main=k===j,el=document.createElement("div");el.className="c2-pk"+(main?"":" c2-pks");el.dataset.k=k;
+  el.innerHTML=main?`<button class="c2-pkx" title="Close">×</button><b>${esc(ad)}</b><span>${esc(title(loc.replace(/ \d{4}$/,"")))}${N>1?` · sale ${n+1} of ${N}`:""}</span><div class="c2-pkp">${money(D.p[k])} <em>${mo(k)}</em>${D.l&&D.l[k]?` <em>· ${Math.round(D.l[k]).toLocaleString("en-AU")} m²</em>`:""}</div>${chg(k,n?ch_[n-1]:-1)}<button class="c2-b c2-sm c2-pkm">Open on the map</button>`
+   :`<span>Sale ${n+1} of ${N} · same home</span><div class="c2-pkp">${money(D.p[k])} <em>${mo(k)}</em></div>${chg(k,n?ch_[n-1]:-1)}`;
+  el.title="Drag to move";cells[ci].el.appendChild(el);
+  // drag the card; a click without moving does nothing
+  el.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;e.preventDefault();e.stopPropagation();const x0=e.clientX,y0=e.clientY;try{el.setPointerCapture(e.pointerId);}catch(er){}
+   // a moved card keeps its place relative to its dot (so it follows pans and zooms); start from where it sits now
+   c2Pk.off=c2Pk.off||{};const o=[parseFloat(el.style.left)-el._ax,parseFloat(el.style.top)-el._ay];el.classList.add("drag");
+   const mv=ev=>{c2Pk.off[k]=[o[0]+ev.clientX-x0,o[1]+ev.clientY-y0];c2Draw();},up=()=>{el.classList.remove("drag");el.removeEventListener("pointermove",mv);el.removeEventListener("pointerup",up);};
+   el.addEventListener("pointermove",mv);el.addEventListener("pointerup",up);});
+  if(main){el.querySelector(".c2-pkx").onclick=()=>{c2Pk=null;c2PkCard();c2Draw();};el.querySelector(".c2-pkm").onclick=()=>{showTab("map");setTimeout(()=>openAddress(loc,R.st[row[0]],row[1],row[2]||"",true),60);};}});}
 /* ---- undo / redo for drawings (per chart, kept for this visit) ---- */
 const c2U=[],c2Rd=[],c2DrJ=ch=>JSON.stringify((ch.dr||[]).map(({sel,_w,_h,...d})=>d));
 function c2Snap(ci){c2U.push({ci,dr:c2DrJ(S2.charts[ci])});if(c2U.length>200)c2U.shift();c2Rd.length=0;c2UndoUI();}
@@ -6866,7 +6921,7 @@ $("c2menu").addEventListener("click",e=>{const b=e.target.closest("button[data-m
  c2HideMenu();c2Save();c2Draw();});
 document.addEventListener("pointerdown",e=>{if(!e.target.closest("#c2menu"))c2HideMenu();if(!e.target.closest("#c2spop,[data-act=col],[data-act=set]"))$("c2spop").hidden=true;if(!e.target.closest(".c2-layw"))$("c2layp").hidden=true;if(!e.target.closest(".c2-wlmenu,#c2wlmore,#c2wlname"))c2WLMenuClose();});
 document.addEventListener("keydown",e=>{if(root.hidden)return;
- if(e.key==="Escape"){if(!$("c2dlg").hidden){c2Close2();return;}c2SetTool("");c2HideMenu();$("c2spop").hidden=true;if(meas){meas=null;c2Draw();}if(c2Pk){c2Pk=null;c2PkCard();c2Draw();}}
+ if(e.key==="Escape"){if(pend){if(!pend.meas){const ch=S2.charts[pend.ci];ch.dr=ch.dr.filter(d=>d!==pend.dw);c2U.pop();c2UndoUI();}else meas=null;pend=null;c2Draw();}if(!$("c2dlg").hidden){c2Close2();return;}c2SetTool("");c2HideMenu();$("c2spop").hidden=true;if(meas){meas=null;c2Draw();}if(c2Pk){c2Pk=null;c2PkCard();c2Draw();}}
  if((e.metaKey||e.ctrlKey)&&!/input|textarea|select/i.test(e.target.tagName)&&$("c2dlg").hidden){const k=e.key.toLowerCase();if(k==="z"||k==="y"){e.preventDefault();c2Undo(k==="y"||e.shiftKey);return;}}
  if((e.key==="Delete"||e.key==="Backspace")&&!/input|textarea/i.test(e.target.tagName)){const ch=S2.charts[S2.act];if(ch&&ch.dr.some(d=>d.sel)){c2Snap(S2.act);ch.dr=ch.dr.filter(d=>!d.sel);hovDr=null;c2Save();c2Draw();e.preventDefault();}}
  if($("c2dlg").hidden&&!/input|textarea|select/i.test(e.target.tagName)&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&/^[a-z]$/i.test(e.key)){c2Open2("show");$("c2q").value=e.key;c2Res();e.preventDefault();}});
