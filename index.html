@@ -2292,6 +2292,11 @@ html:not([data-theme=dark]) .tb .t tbody tr.sel,html:not([data-theme=dark]) .tb 
 .c2-pkc{font:12px var(--mono)}.c2-pkc.pos{color:#22AB94}.c2-pkc.neg{color:#F23645}.c2-pkn{font-size:11.5px;opacity:.75;line-height:1.4}
 .c2-pkx{position:absolute;top:4px;right:6px;border:0;background:none;color:inherit;font-size:16px;cursor:pointer;opacity:.6}.c2-pkm{align-self:flex-start;margin-top:5px}
 .c2-spop .c2-chk{display:flex;gap:7px;align-items:flex-start;font-size:12px;line-height:1.35;cursor:pointer}.c2-spop .c2-chk input{margin:2px 0 0}
+#detail .navback{margin:0 0 10px}
+#detail .rtab th{white-space:normal;line-height:1.25;vertical-align:bottom}#detail .rtab th.num,#detail .rtab td.num{text-align:right}#detail .rtab td.num{white-space:nowrap}#detail .rtab th+th,#detail .rtab td+td{padding-left:10px}
+#detail .extl{display:flex;gap:14px;margin:-4px 0 12px;font-size:13px}#detail .extl a{color:var(--focus);text-decoration:none}#detail .extl a:hover{text-decoration:underline}
+#detail .rtab td:first-child{white-space:nowrap}
+.maplibregl-popup.tip .maplibregl-popup-content{background:var(--sheet,#fff)}   /* map cards follow the theme (dark mode had light text on white, 1 Dec) */
 </style></head><body>
 <header class="top"><div class="top-in">
 <div class="sb-head"><button type="button" class="pt-logo top-logo" data-tab="market" aria-label="Plotted, home"><svg class="pl-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10.5 23.5 5.5 27 25 8 27.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 10.5 27 25" stroke="currentColor" stroke-width="1" stroke-dasharray="1.6 2.2" opacity=".55"/><circle cx="23.5" cy="5.5" r="4" class="pl-dot"/></svg><span class="pl-word">plotted</span></button><button type="button" class="sbBtn" id="sbBtn" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 2.5v11" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
@@ -3018,11 +3023,13 @@ function spLoad(key){if(spLoaded[key]||spLoading[key])return;spLoading[key]=1;sp
 const spRad=()=>spMode==="week"?["interpolate",["linear"],["zoom"],9,.34,12,.52,15,.8,17,1.05]:["interpolate",["linear"],["zoom"],9,.2,12,.32,15,.62,17,.92];
 function spPaint(){const mode=document.getElementById("spcol").value,rk=mode==="size"?"ra":"r";return{"icon-color":spFilt==="loss"?"#B23A48":spFilt==="odd"?"#5E4B8B":mode==="abs"
   ?["interpolate",["linear"],["ln",["get","p"]],Math.log(6e5),HEX[0],Math.log(1.1e6),HEX[1],Math.log(1.8e6),HEX[2],Math.log(3e6),HEX[3],Math.log(5.5e6),HEX[4]]
-  :["interpolate",["linear"],["get",rk],.7,HREL[0],.87,HREL[1],1,"#D8D2C2",1.18,HREL[3],1.45,HREL[4]],
- "icon-opacity":.95,"icon-halo-color":"#0E1A16","icon-halo-width":["interpolate",["linear"],["zoom"],10,.4,13,1.1,16,1.7]};}
+  :["interpolate",["linear"],["get",rk],.7,HREL[0],.87,HREL[1],1,HREL[2],1.18,HREL[3],1.45,HREL[4]],
+ "icon-opacity":.95,"icon-halo-color":spDk()?"#ECEAE3":"#0E1A16","icon-halo-width":["interpolate",["linear"],["zoom"],10,.4,13,1.1,16,1.7]};}
 // Like a listings map: every sale has a dark ring until you open it, then the ring goes (white). Remembered in this browser.
 const SEEN=(()=>{try{return JSON.parse(localStorage.getItem("hs_seen")||"{}")}catch(e){return{}}})();
-const spRing=y=>{const v=SEEN[y];return v&&v.length?["case",["in",["get","i"],["literal",v]],"#FFFFFF","#0E1A16"]:"#0E1A16";};
+const spDk=()=>document.documentElement.dataset.theme==="dark";
+// the ring: dark on the light map, light on the dark map, until you open the sale (then it matches the map and goes)
+const spRing=y=>{const v=SEEN[y],on=spDk()?"#ECEAE3":"#0E1A16",off=spDk()?"#1F1E1D":"#FFFFFF";return v&&v.length?["case",["in",["get","i"],["literal",v]],off,on]:on;};
 function spSeen(y,i){const v=SEEN[y]||(SEEN[y]=[]);if(!v.includes(i)){v.push(i);try{localStorage.setItem("hs_seen",JSON.stringify(SEEN));}catch(e){}}try{map.setPaintProperty(spId(y),"icon-halo-color",spRing(y));}catch(e){}}
 function spAdd(y){const P=window.SP&&window.SP[y];if(!P||!ready||spLoaded[y])return;const id="sp_"+y.replace(/[^0-9a-z]/gi,"_");LID[id]=y;const n=P.p.length,f=new Array(n);
  for(let i=0;i<n;i++)f[i]={type:"Feature",properties:{i,d:P.d[i],u:P.u[i],pp:(P.pp&&P.pp[i])||0,m:(P.m&&P.m[i])||1,r:P.r[i]??1,ra:(P.ra&&P.ra[i])??P.r[i]??1,p:P.p[i],a:(P.a&&P.a[i])||0},geometry:{type:"Point",coordinates:[150+P.x[i]/1e5,-34+P.y[i]/1e5]}};
@@ -3049,7 +3056,7 @@ function spStatus0(){const el=document.getElementById("spinfo");if(!el)return;if
  const[lo,hi]=spWindow(),u=seg==="unit"?1:0,ok=spFiltFn(),bd=map.getBounds(),x0=(bd.getWest()-150)*1e5,x1=(bd.getEast()-150)*1e5,y0=(bd.getSouth()+34)*1e5,y1=(bd.getNorth()+34)*1e5;let n=0;
  for(const y of spKeys()){const P=window.SP&&window.SP[y];if(!P)continue;for(let i=0;i<P.d.length;i++){const X=P.x[i],Y=P.y[i];if(X>=x0&&X<=x1&&Y>=y0&&Y<=y1&&P.d[i]>lo&&P.d[i]<=hi&&P.u[i]===u&&ok(P,i)&&sfOk(P.p[i],P.a[i]||0))n++;}}
  el.textContent=` · ${n.toLocaleString("en-AU")} ${spFilt==="loss"?(n===1?"sale at a loss":"sales at a loss"):spFilt==="odd"?(n===1?"unusual sale":"unusual sales"):(seg==="unit"?"unit":"house")+(n===1?" sale":" sales")} shown${sfOn()?" (filtered)":""}`;}
-function spLegend(){const abs=document.getElementById("spcol").value==="abs",st=abs?HEX:[HREL[0],HREL[1],"#D8D2C2",HREL[3],HREL[4]];
+function spLegend(){const abs=document.getElementById("spcol").value==="abs",st=abs?HEX:HREL;
  if(spFilt!=="all")return`<div class="t" style="margin-top:10px"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${spFilt==="loss"?"#B23A48":"#5E4B8B"};margin-right:6px"></i>Each dot is ${spFilt==="loss"?"a sale for less than the home last sold for":"an unusual sale (several homes at one price, or far from the suburb's typical price), left out of medians"}, settled ${RNG?`from ${mlabel(RNG.a)} to ${mlabel(RNG.b)}`:spMode==="year"?`from ${mshift(ti,-12)} to ${mlabel()}`:spMode==="week"?`in the week to ${dday(MS.ad[ti])}`:`in the month to ${mlabel()}`}. Click one for details.</div>`;
  return`<div class="t" style="margin-top:10px">Each dot is ${spFilt==="loss"?"a sale for less than the home last sold for":spFilt==="odd"?"an unusual sale (several homes at one price, or far from the suburb's typical price), left out of medians":"a sale"}, settled ${RNG?`from ${mlabel(RNG.a)} to ${mlabel(RNG.b)}`:spMode==="year"?`from ${mshift(ti,-12)} to ${mlabel()}`:spMode==="week"?`in the week to ${dday(MS.ad[ti])}`:`in the month to ${mlabel()}`}</div><div class="ramp" style="background:linear-gradient(90deg,${st.join(",")})"></div>
  <div class="ticks">${(abs?["$600k","$1.8m","$5.5m"]:document.getElementById("spcol").value==="size"?["30% under","Typical for its size","45% over"]:["30% under","Suburb median","45% over"]).map(t=>`<span>${t}</span>`).join("")}</div>`;}
@@ -3175,15 +3182,16 @@ function pmIcons(){if(!map||map.hasImage("pm-house"))return;
   x.globalCompositeOperation="destination-out";x.fillRect(20.5,30,7,11);}),{sdf:true,pixelRatio:2});
  map.addImage("pm-apt",pmSdf(x=>{x.fillRect(12,6,24,36);x.globalCompositeOperation="destination-out";
   for(const wy of[11,19,27])for(const wx of[16.5,26.5])x.fillRect(wx,wy,5,4.5);x.fillRect(21,35,6,7);}),{sdf:true,pixelRatio:2});}
-const pmCol=()=>document.documentElement.dataset.theme==="dark"?"#A9A79E":"#77756D";
+const pmCol=()=>document.documentElement.dataset.theme==="dark"?"#848C9E":"#8C929E",pmHalo=()=>document.documentElement.dataset.theme==="dark"?"#1F1E1D":"#FFFFFF";   // homes without a sale in view: cool slate with a ring the colour of the map, so they sit apart from the sale icons and the base map
 function pmInit(){pmIcons();map.addSource("pm",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
  const m=(f,sz)=>typeof sz==="number"?sz*f:["*",f,sz];   // a building's icon grows a little with its number of units
  const lay=(id,t,img,sz)=>map.addLayer({id,type:"symbol",source:"pm",minzoom:PM_Z-.01,filter:["==",["get","t"],t],
   layout:{"icon-image":img,"icon-size":["interpolate",["linear"],["zoom"],PM_Z,m(.36,sz),16,m(.5,sz),17,m(.78,sz),18,m(1.1,sz)],"icon-allow-overlap":true,"icon-ignore-placement":true},
-  paint:{"icon-color":pmCol(),"icon-opacity":["interpolate",["linear"],["zoom"],PM_Z,0,PM_Z+.5,.8]}});
+  paint:{"icon-color":pmCol(),"icon-halo-color":pmHalo(),"icon-halo-width":.8,"icon-opacity":["interpolate",["linear"],["zoom"],PM_Z,0,PM_Z+.5,.8]}});
  lay("pm-h",0,"pm-house",1);lay("pm-u",1,"pm-apt",["interpolate",["linear"],["get","n"],1,.9,20,1.15,150,1.45]);
  map.on("moveend",pmView);pmView();}
-function pmTheme(){if(!ready)return;for(const l of["pm-h","pm-u"])if(map.getLayer(l))map.setPaintProperty(l,"icon-color",pmCol());}
+function pmTheme(){if(!ready)return;for(const l of["pm-h","pm-u"])if(map.getLayer(l)){map.setPaintProperty(l,"icon-color",pmCol());map.setPaintProperty(l,"icon-halo-color",pmHalo());}
+ try{for(const y in spLoaded)map.setPaintProperty(spId(y),"icon-halo-color",spRing(y));}catch(e){}}
 // Units are grouped into a building by street (any spelling) and the number's leading digits (300A and 300B are one complex).
 const pmNum=x=>{const s=String(x||"").toUpperCase().replace(/\s+/g,"");return(s.match(/^\d+/)||[s])[0];};
 function pmSk(R){return R._sk||(R._sk=R.st.map(x=>norm(x).join(" ")));}
@@ -3291,7 +3299,7 @@ function pmChart(loc,B,mode){const now=MS&&MS.ad?MS.ad[TL]:B.single[0].x[0],pts=
  return`<div class="bch"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sale prices in this building over time">${g}</svg>
   <div class="bkey"><span><i class="k-dt"></i>One sale</span>${med.length>1?`<span><i class="k-md"></i>Median each year</span>`:""}${sub.length>1?`<span><i class="k-sb"></i>${esc(title(loc))} units (12-month median)</span>`:""}</div></div>`;}
 function pmBldHtml(S){const R=S.R,loc=S.loc,B=pmBldInfo(R,S.bk);if(!B.ps.length)return`<p class="empty">No units found.</p>`;
- const back=`<p style="margin:0 0 10px">${S.street&&S.street.length>B.ps.length?`<button class="linkbtn" id="propStreet" style="margin-right:18px">← All ${S.street.length} homes on ${esc(S.st)}</button>`:""}<button class="linkbtn" id="propBack">${S.street&&S.street.length>B.ps.length?"":"← "}${esc(title(loc))} overview</button></p>`;
+ const back=`<p style="margin:0 0 10px">${S.street&&S.street.length>B.ps.length?`<button class="linkbtn" id="propStreet" style="margin-right:18px">Sales on ${esc(S.st)} (${S.street.length} homes) →</button>`:""}<button class="linkbtn" id="propBack">${esc(title(loc))} overview →</button></p>`;
  const now=MS&&MS.ad?MS.ad[TL]:B.sales[0].x[0],rec=B.single.filter(s=>s.x[0]>=now-3*365.25&&!(s.x[3]<0)).map(s=>s.x[2]);
  const rs=B.single.filter(s=>s.pv&&!s.pv[3]&&s.x[0]-s.pv[0]>=365).map(s=>Math.pow(s.x[2]/s.pv[2],365.25/(s.x[0]-s.pv[0]))-1);
  const ur=byKey[loc+"|unit"],sg=ur?ur[C.cagr_10y]:null,first=B.sales.length?new Date(SP_EP+B.sales[B.sales.length-1].x[0]*864e5).getUTCFullYear():null;
@@ -3342,9 +3350,14 @@ const norm=x=>String(x).toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).fi
 let PSI=null,P_SEL=null,pMarker=null,suggI=-1,suggs=[];
 async function streetIndex(){if(PSI)return PSI;try{if(!window.PS)await loadJS("data/props/streets.js");}catch(e){return PSI=[];}
  return PSI=window.PS.map(([st,loc])=>({st,loc,s:norm(st),l:norm(loc),k:norm(st+" "+loc),m:/^[0-9'"]|\b(off|unit|lot)\b/i.test(st)}));}
-function parseQ(q){const m=q.trim().match(/^(?:(?:unit|u|apt|shop)?\s*([0-9]+[a-z]?)\s*\/\s*)?([0-9]+[a-z]?)(?:\s*-\s*[0-9]+[a-z]?)?\s+(.+)$/i);
- return m?{unit:m[1]||"",num:m[2],rest:m[3]}:{unit:"",num:"",rest:q.trim()};}
-async function suggest(q){const out=[];if(q.trim().length<2)return out;const{unit,num,rest}=parseQ(q),toks=norm(rest);
+// "502/86 Smith St", "Unit 502, 86 Smith St", "506-86 Smith St", "86/506 Smith St" (the wrong way round), "84-88 Smith St", "2/118-122 Smith St":
+// the numbers are kept as typed and openAddress tries each reading (1 Dec)
+function parseQ(q){const t=q.trim().replace(/\s+/g," ");let m=t.match(/^(?:unit|u|apt|apartment|flat|shop|suite|villa|townhouse)\.?\s*([0-9]+[a-z]?)\s*[,/ ]\s*([0-9]+[a-z]?)(?:\s*-\s*([0-9]+[a-z]?))?,?\s+(.+)$/i);
+ if(m)return{unit:m[1],num:m[2],num2:m[3]||"",rest:m[4]};
+ m=t.match(/^(?:([0-9]+[a-z]?)\s*\/\s*)?([0-9]+[a-z]?)(?:\s*-\s*([0-9]+[a-z]?))?,?\s+(.+)$/i);
+ return m?{unit:m[1]||"",num:m[2],num2:m[3]||"",rest:m[4]}:{unit:"",num:"",num2:"",rest:t};}
+const qNum=x=>`${x.unit?x.unit+"/":""}${x.num||""}${x.num2?"-"+x.num2:""}`;
+async function suggest(q){const out=[];if(q.trim().length<2)return out;const{unit,num,num2,rest}=parseQ(q),toks=norm(rest);
  if(!num){const Q=q.trim().toUpperCase();for(const n of Object.keys(bbox).sort())if(n.startsWith(Q)&&out.length<5)out.push({type:"sub",loc:n});}
  if(!toks.length)return out;const idx=await streetIndex();
  // Rank every match rather than taking the first ten in A-Z order: a word matched in the street name beats one matched only
@@ -3357,12 +3370,12 @@ async function suggest(q){const out=[];if(q.trim().length<2)return out;const{uni
   if(r.s[0]&&r.s[0].startsWith(toks[0]))sc+=2;if(r.s.every(w=>toks.some(t=>w.startsWith(t))))sc+=2;if(r.l.every(w=>toks.some(t=>w.startsWith(t))))sc+=1.5;if(r.m)sc-=3;sc-=Math.max(0,r.s.length-3)*.2;hit.push([sc,r]);}
  hit.sort((a,b)=>b[0]-a[0]||(a[1].st<b[1].st?-1:1));
  const seen=new Set();for(const[,r]of hit){const key=r.s.join(" ")+"|"+r.loc;if(seen.has(key))continue;seen.add(key);   // "Allen St" and "Allen Street" are one street
-  out.push({type:"addr",st:r.st,loc:r.loc,num,unit});if(out.length>=10)break;}
+  out.push({type:"addr",st:r.st,loc:r.loc,num,unit,num2});if(out.length>=10)break;}
  return out;}
 function renderSugg(){const ul=$("sugg");ul.hidden=!suggs.length;$("find").setAttribute("aria-expanded",!!suggs.length);
- ul.innerHTML=suggs.map((x,i)=>`<li role="option" data-i="${i}" aria-selected="${i===suggI}">${x.type==="sub"?`${esc(title(x.loc))}<span>suburb</span>`:`${x.unit?esc(x.unit)+"/":""}${x.num?esc(x.num)+" ":""}${esc(x.st)}, ${esc(title(x.loc))}${x.num?"":"<span>street</span>"}`}</li>`).join("");}
-function pickSugg(x){suggs=[];renderSugg();if(!x)return;$("find").value=x.type==="sub"?title(x.loc):`${x.unit?x.unit+"/":""}${x.num?x.num+" ":""}${x.st}, ${title(x.loc)}`;
- if(x.type==="sub"){P_SEL=null;select(x.loc);}else openAddress(x.loc,x.st,x.num,x.unit);}
+ ul.innerHTML=suggs.map((x,i)=>`<li role="option" data-i="${i}" aria-selected="${i===suggI}">${x.type==="sub"?`${esc(title(x.loc))}<span>suburb</span>`:`${x.num?esc(qNum(x))+" ":""}${esc(x.st)}, ${esc(title(x.loc))}${x.num?"":"<span>street</span>"}`}</li>`).join("");}
+function pickSugg(x){suggs=[];renderSugg();if(!x)return;$("find").value=x.type==="sub"?title(x.loc):`${x.num?qNum(x)+" ":""}${x.st}, ${title(x.loc)}`;
+ if(x.type==="sub"){P_SEL=null;select(x.loc);}else openAddress(x.loc,x.st,x.num,x.unit,false,x.num2);}
 function searchWire(){const f=$("find");let t=0,seq=0;
  f.addEventListener("input",()=>{clearTimeout(t);t=setTimeout(async()=>{const my=++seq,r=await suggest(f.value);if(my!==seq)return;suggs=r;suggI=r.length?0:-1;renderSugg();},120);});
  f.addEventListener("focus",()=>{streetIndex();});
@@ -3371,9 +3384,22 @@ function searchWire(){const f=$("find");let t=0,seq=0;
  f.addEventListener("blur",()=>setTimeout(()=>{suggs=[];renderSugg();},150));
  $("sugg").addEventListener("mousedown",e=>{const li=e.target.closest("li");if(li){e.preventDefault();pickSugg(suggs[+li.dataset.i]);}});}
 const uNorm=u=>String(u||"").toUpperCase().replace(/\s+/g,"");
-async function openAddress(loc,st,num,unit,exact){try{if(!(window.PR&&window.PR[loc]))await loadJS(`data/props/${pslug(loc)}.js`);}catch(e){P_SEL={loc,err:true};detail();return;}
+// each home's number as written in the records, read once per suburb: a unit typed into the number ("2/118-122") and ranges ("21 - 19")
+const pA=R=>R._pa||(R._pa=R.p.map(p=>{let n=String(p[1]||"").toUpperCase().replace(/\s+/g,""),u=uNorm(p[2]);const m=n.match(/^([0-9A-Z]+)\/(.+)$/);if(m){if(!u)u=m[1];n=m[2];}
+ const r=n.match(/^(\d+)[A-Z]?-(\d+)[A-Z]?$/);return{n,u,lo:r?Math.min(+r[1],+r[2]):null,hi:r?Math.max(+r[1],+r[2]):null};}));
+async function openAddress(loc,st,num,unit,exact,num2){try{if(!(window.PR&&window.PR[loc]))await loadJS(`data/props/${pslug(loc)}.js`);}catch(e){P_SEL={loc,err:true};detail();return;}
  const R=window.PR[loc],nk=norm(st).join(" "),sis=new Set(R.st.map((x,i)=>norm(x).join(" ")===nk?i:-1).filter(i=>i>=0)),onSt=R.p.filter(p=>sis.has(p[0]));   // every spelling of the street
- let c=onSt.filter(p=>!num||p[1].toUpperCase()===String(num).toUpperCase());if(unit||exact)c=c.filter(p=>uNorm(p[2])===uNorm(unit));
+ let c=num2&&!exact?[]:onSt.filter(p=>!num||p[1].toUpperCase()===String(num).toUpperCase());if(unit||exact)c=c.filter(p=>uNorm(p[2])===uNorm(unit));   // "1-18": read as unit 1 of 18 or a range before house 1
+ if(!c.length&&num&&!exact){const A=pA(R),ix=new Map(R.p.map((p,i)=>[p,i])),N=uNorm,at=p=>A[ix.get(p)],iv=n=>parseInt(n),
+  isN=(a,n)=>!!n&&(a.n===N(n)||(a.lo!=null&&iv(n)>=a.lo&&iv(n)<=a.hi)),q=[];
+  if(unit)q.push(p=>{const a=at(p);return isN(a,num)&&a.u===N(unit);});                 // the unit is written into the number in the records
+  if(unit)q.push(p=>{const a=at(p);return isN(a,unit)&&a.u===N(num);});                 // 86/506: number and unit the wrong way round
+  if(num2){q.push(p=>{const a=at(p);return isN(a,num2)&&a.u===N(num);});                // 506-86: unit, dash, number
+   q.push(p=>{const a=at(p);return isN(a,num)&&a.u===N(num2);});
+   q.push(p=>{const a=at(p);return a.lo!=null&&a.lo===Math.min(iv(num),iv(num2))&&(!unit||a.u===N(unit));});}   // a range: 84-88 or 88-84
+  q.push(p=>{const a=at(p);return isN(a,num)&&(!unit||a.u===N(unit));});               // 86 inside a recorded 84-88
+  if(unit)q.push(p=>isN(at(p),num));                                                   // that unit isn't on record: every home at the number
+  for(const f of q){const cc=onSt.filter(f);if(cc.length){c=cc;break;}}}
  P_SEL={loc,st,num,unit,R,street:onSt,list:c.length===1?null:(c.length?c:onSt),p:c.length===1?c[0]:null,miss:!c.length};
  const pr=P_SEL.p||P_SEL.list.find(p=>p[3]!=null);
  if(pr&&pr[3]!=null&&map){const ll=[150+pr[3]/1e5,-34+pr[4]/1e5];if(!pMarker)pMarker=new maplibregl.Marker({color:hiC()});pMarker.setLngLat(ll).addTo(map);map.flyTo({center:ll,zoom:P_SEL.p?16:15,duration:800});}
@@ -3383,8 +3409,24 @@ function propEstimate(loc,unit,price,day){const rg=((byKey[loc+"|house"]||byKey[
  if(a==null||b==null){const m=(MS.mkt[rg]||MS.mkt.all)[unit?"unit":"house"];a=m[i]*1000;b=m[TL]*1000;src="sydney";}
  if(!a||!b)return null;return{v:price*b/a,ch:b/a-1,src,early};}
 const sAddr=a=>`${a[0]?a[0]+"/":""}${a[1]} ${a[2]}`;
-function propHtml(){const S=P_SEL,loc=S.loc;if(S.bld&&S.R)return pmBldHtml(S);const stBack=S.p&&S.street&&S.street.length>1?`<button class="linkbtn" id="propStreet" style="margin-right:18px">← All ${S.street.length} homes on ${esc(S.st)}</button>`:"";
- const back=`<p style="margin:0 0 10px">${stBack}<button class="linkbtn" id="propBack">${stBack?"":"← "}${esc(title(loc))} overview</button></p>`;
+// links out to the big listing sites for one address (1 Dec): a search scoped to each site, which lands on the property's page
+// there without guessing their URL formats
+function extLinks(ad,loc){const r=byKey&&(byKey[loc+"|house"]||byKey[loc+"|unit"]),pc=r?r[C.postcode]:"",q=`${ad} ${title(loc.replace(/ \d{4}$/,""))} NSW ${pc}`.trim(),
+ g=site=>`https://duckduckgo.com/?q=${encodeURIComponent("\\"+q+" site:"+site)}`;
+ return`<p class="extl"><a href="${g("realestate.com.au")}" target="_blank" rel="noopener">realestate.com.au ↗</a><a href="${g("domain.com.au")}" target="_blank" rel="noopener">Domain ↗</a></p>`;}
+// the street you searched or opened, picked out on the map (1 Dec): the base map's own road lines by name, every spelling
+const RDFULL={st:"street",rd:"road",ave:"avenue",av:"avenue",dr:"drive",pl:"place",cres:"crescent",cr:"crescent",cl:"close",ct:"court",pde:"parade",pd:"parade",hwy:"highway",tce:"terrace",cct:"circuit",bvd:"boulevard",blvd:"boulevard",gr:"grove",sq:"square",esp:"esplanade",la:"lane",ln:"lane",pwy:"parkway",wy:"way",cir:"circle",gdns:"gardens",gld:"glade",hts:"heights",mews:"mews",row:"row",rise:"rise",vw:"view",wk:"walk",ch:"chase",cnr:"corner",prom:"promenade",tr:"trail",pkwy:"parkway"};
+let roadK=null;
+function roadHi(st){if(typeof map==="undefined"||!map||!ready||!map.getSource("openmaptiles"))return;const k=st||"";if(k===roadK)return;roadK=k;
+ if(!map.getLayer("roadhi")){const before=(map.getStyle().layers.find(l=>l.type==="symbol")||{}).id;
+  map.addLayer({id:"roadhi",type:"line",source:"openmaptiles","source-layer":"transportation_name",filter:["==",["get","name"],"\u0000"],layout:{"line-cap":"round","line-join":"round"},
+   paint:{"line-color":"#F5C542","line-opacity":.6,"line-width":["interpolate",["linear"],["zoom"],11,3,14,6,16,10,18,16]}},before);}
+ if(!st){map.setFilter("roadhi",["==",["get","name"],"\u0000"]);return;}
+ let w=String(st).toLowerCase().replace(/[^a-z0-9' ]/g," ").split(/\s+/).filter(Boolean);while(w.length>2&&w[w.length-1]===w[w.length-2])w.pop();   // "Nancarrow Ave Ave"
+ const last=w[w.length-1],full=RDFULL[last]||last,base=w.slice(0,-1).join(" "),cap=s=>s.replace(/\b[a-z]/g,c=>c.toUpperCase()),V=[...new Set([w.join(" "),base+" "+full,base+" "+last].map(cap))];
+ map.setFilter("roadhi",["in",["get","name"],["literal",V]]);}
+function propHtml(){const S=P_SEL,loc=S.loc;if(S.bld&&S.R)return pmBldHtml(S);const stBack=S.p&&S.street&&S.street.length>1?`<button class="linkbtn" id="propStreet" style="margin-right:18px">Sales on ${esc(S.st)} (${S.street.length} homes) →</button>`:"";
+ const back=`<p style="margin:0 0 10px">${stBack}<button class="linkbtn" id="propBack">${esc(title(loc))} overview →</button></p>`;
  if(S.err)return back+`<h2>Address search unavailable</h2><p class="empty">The property files are missing. Run <code>python tools/build_points.py</code>.</p>`;
  const R=S.R,addr=p=>`${p[2]?p[2].replace(/\s+/g,"")+"/":""}${p[1]?p[1]+" ":""}${R.st[p[0]]}`;
  if(!S.p){const tn=parseInt(S.num)||0,L=S.list.slice().sort((a,b)=>(tn?Math.abs((parseInt(a[1])||0)-tn)-Math.abs((parseInt(b[1])||0)-tn):0)||(parseInt(a[1])||0)-(parseInt(b[1])||0)||String(a[2]).localeCompare(String(b[2]),undefined,{numeric:true}));
@@ -3400,7 +3442,7 @@ function propHtml(){const S=P_SEL,loc=S.loc;if(S.bld&&S.R)return pmBldHtml(S);co
    <div class="tl-m">Settled ${dday(x[0])}${x[1]&&x[1]!==x[0]?` · contract ${dday(x[1])}`:""}</div>
    ${pv?`<div class="tl-m">${ok?`${ch<0?"Down":"Up"} ${dollars(Math.abs(x[2]-pv[2]))} on ${dollars(pv[2])}, held ${held}${pa!=null?` · <b class="${pa<0?"neg":"pos"}">${signed(pa,1)} a year</b>`:""}`:`Held ${held} since the sale before`}</div>`:`<div class="tl-m">First sale on record</div>`}
    ${x[3]>1?`<div class="tl-m">Total for ${x[3]} properties sold together, not this home alone.</div>`:x[3]<0?`<div class="tl-m">Unusual for the suburb that year (often a development site, part share or family transfer), so it's left out of medians and value estimates.</div>`:""}</div></li>`;});
- let h=back+`<div class="prop"><h2>${esc(addr(p))}</h2><p class="sub">${esc(title(loc))} · ${unit?"Unit (strata)":"House"}${p[6]?` · ${unit?"lot":"land"} ${p[6].toLocaleString("en-AU")} m²`:""}</p>`;h+=pmBldLine(S)+pmTabs(S,"History");if(S.tab==="bud")return h+pmHomeBudget(S,p,unit,est,last,latest,sub)+"</div>";
+ let h=back+`<div class="prop"><h2>${esc(addr(p))}</h2><p class="sub">${esc(title(loc))} · ${unit?"Unit (strata)":"House"}${p[6]?` · ${unit?"lot":"land"} ${p[6].toLocaleString("en-AU")} m²`:""}</p>${extLinks(addr(p),loc)}`;h+=pmBldLine(S)+pmTabs(S,"History");if(S.tab==="bud")return h+pmHomeBudget(S,p,unit,est,last,latest,sub)+"</div>";
  if(sub&&sub[0]==="p")h+=`<div class="est"><div class="l" style="font-size:12.5px;color:var(--slate)">This lot was subdivided</div><p style="margin:4px 0 0">Around ${sub[1]} it was redeveloped as ${esc(sub[3])}: ${sub[4].map(a=>`<a href="#" data-sub="${esc(JSON.stringify(a))}">${esc(sAddr(a))}</a>`).join(", ")}${sub[2]>sub[4].length?` and ${sub[2]-sub[4].length} more`:""}. The home that sold here no longer exists, so there's no value estimate.</p><p class="note" style="margin:4px 0 0">Worked out from the sales records: the old property stopped selling and new ones appeared at the same number. The type of home is a best guess from titles and lot sizes.</p></div>`;
  else if(sub&&sub[0]==="c")h+=`<p class="note" style="margin:0 0 10px">Built after the original lot, ${esc(sAddr(sub[2]))}, was subdivided around ${sub[1]}. <a href="#" data-sub="${esc(JSON.stringify(sub[2]))}">See its earlier sales</a>.</p>`;
  const skipped=latest!==last&&latest[3]<0?`The latest sale (${dollars(latest[2])}, ${new Date(SP_EP+latest[0]*864e5).getUTCFullYear()}) was unusual for the suburb, so it isn't used here. `:"";
@@ -3412,7 +3454,7 @@ function propHtml(){const S=P_SEL,loc=S.loc;if(S.bld&&S.R)return pmBldHtml(S);co
  return h;}
 
 /* ---------- sales colours ---------- */
-const HEX=["#F3EEDF","#E8C98F","#D08A4E","#A04A3E","#5B2435"],HREL=["#D11F2E","#F2766B","#F1EEE6","#3CCB85","#0B9150"];
+const HEX=["#F3EEDF","#E8C98F","#D08A4E","#A04A3E","#5B2435"],HREL=["#2F6BE0","#7FA6F2","#F2C14E","#F28A3C","#D9480F"];   // sale icons by price against the suburb median: blue under, amber near, orange over (1 Dec: grey homes and red/green clashed)
 function paintMap(){legend();spApply();if(!ready)return;
  for(const f of GEO.features){const n=f.properties.n,c=colour(rowFor(n),n+"|"+seg);map.setFeatureState({source:"sub",id:f.id},{c:c||"#D9D7CF",has:!!c});}
  map.setFilter("sel",["==",["get","n"],sel||""]);if(map.getLayer("sel2"))map.setFilter("sel2",["==",["get","n"],sel||""]);}
@@ -3843,7 +3885,9 @@ function ovCharts(r){const k=r[C.locality]+"|"+r[C.segment],rk=r[C.postcode]+"|"
  let s0=Math.max(0,e-n);if(RNG)s0=Math.min(s0,Math.max(0,RNG.a-6));else if(!isLatest())s0=Math.min(s0,Math.max(0,ti-12));
  const ix=[];for(let i=s0;i<=e;i++)ix.push(i);const mk=RNG?{a:RNG.a,b:RNG.b}:isLatest()?null:{a:ti};
  const pv=ix.map(i=>sv(k,1,i)),pl=ix.map(i=>sv(k,2,i)),ph=ix.map(i=>sv(k,3,i)),nul=ix.map(()=>null);
- const rc=rentChart(r[C.postcode],r[C.segment],ix,mk);
+ // the rent chart always shows every month of rent records (from 2021), whatever the years chosen for prices
+ const rk0=r[C.postcode]+"|"+r[C.segment];let r0=0;while(r0<e&&rv(rk0,r0)==null)r0++;const ixr=[];for(let i=Math.max(0,r0-1);i<=e;i++)ixr.push(i);
+ const rc=rentChart(r[C.postcode],r[C.segment],ixr,mk);
  const yb=`<span class="seg ovyrs" role="group" aria-label="Years shown">${[[5,"5 yrs"],[10,"10 yrs"],[0,"All"]].map(([y,l])=>`<button data-ovy="${y}" aria-pressed="${ovYrs===y}">${l}</button>`).join("")}</span>`;
  
  return`<div class="chart"><div class="chd"><h3>Median price, 12 months to each month</h3>${yb}</div>${mline(ix,pv,pl,ph,money,"#0E1A16","rgba(14,26,22,.08)",false,mk)}</div>
@@ -3851,9 +3895,14 @@ function ovCharts(r){const k=r[C.locality]+"|"+r[C.segment],rk=r[C.postcode]+"|"
 // Rent lines: tap a chip to show or hide each one (all homes, 1, 2, 3, 4+ bedrooms), so any mix can be compared.
 let RLINES=new Set(["all"]);
 const RL=[["all","All homes","#1F6E68"],["1","1 bed",BEDC[1]],["2","2 bed",BEDC[2]],["3","3 bed",BEDC[3]],["4","4+ bed",BEDC[4]]];
-function rentChart(pc,sg,ix,mk){const anyB=[...RLINES].some(k=>k!=="all"),ss={};let st="ok";
+function rentChart(pc,sg,ix,mk){const p3=String(pc).slice(0,3),RB_=window.RBM&&window.RBM[p3];
+ if(!RB_&&!RBM_L[p3]){RBM_L[p3]=1;loadJS(`data/web/rbm_${p3}.js`).then(()=>detail()).catch(()=>{RBM_L[p3]="err";});}
+ // a bedroom chip only where this postcode has leases of that size (1 Dec); until the file arrives, just All homes
+ const has=k=>{if(k==="all")return true;const z=RB_&&RB_[`${pc}|${sg}|${k}`];return!!(z&&z.slice(1).some(v=>v!=null));};
+ for(const k of[...RLINES])if(k!=="all"&&RB_&&!has(k))RLINES.delete(k);if(!RLINES.size)RLINES.add("all");
+ const anyB=[...RLINES].some(k=>k!=="all"),ss={};let st="ok";
  if(anyB)for(const b of["1","2","3","4"])if(RLINES.has(b)){const v=rbmSeries(pc,sg,b,ix);if(v==="err")st="err";else if(v==null)st=st==="err"?st:"load";else ss[b]=v;}
- const chips=`<div class="rchips">${RL.map(([k,l,c])=>`<button type="button" data-rl="${k}" aria-pressed="${RLINES.has(k)}" style="--c:${c}"><i></i>${l}</button>`).join("")}</div>`;
+ const chips=`<div class="rchips">${RL.filter(([k])=>has(k)).map(([k,l,c])=>`<button type="button" data-rl="${k}" aria-pressed="${RLINES.has(k)}" style="--c:${c}"><i></i>${l}</button>`).join("")}</div>`;
  if(st==="err")return chips+`<p class="note">Rents by bedrooms aren't available yet.</p>`;if(st==="load")return chips+`<p class="note">Loading rents…</p>`;
  const S=RL.filter(([k])=>RLINES.has(k)).map(([k,l,c])=>({name:l,short:k==="all"?"":k==="4"?"4+":k,c,v:k==="all"?ix.map(i=>rv(pc+"|"+sg,i)):ss[k],w:k==="all"?2.4:2}));
  if(!S.length)return chips+`<p class="note">Tap a chip to show a line.</p>`;
@@ -3912,12 +3961,12 @@ function rentsTab(r){const pc=String(r[C.postcode]),sg=RSEG||seg;
  if(!window.RB){if(!rentsTab.l){rentsTab.l=1;loadJS("data/web/rentb.js").then(()=>detail()).catch(()=>{rentsTab.l="err";detail();});}return`<p class="note">${rentsTab.l==="err"?"Rents by bedrooms aren't available.":"Loading rents…"}</p>`;}
  const p3=pc.slice(0,3);if(!(window.RBM&&window.RBM[p3])&&!RBM_L[p3]){RBM_L[p3]=1;loadJS(`data/web/rbm_${p3}.js`).then(()=>detail()).catch(()=>{RBM_L[p3]="err";});}
  const yago=(b,now)=>{const z=window.RBM&&window.RBM[p3]&&window.RBM[p3][`${pc}|${sg}|${Math.min(4,b)}`];if(!z||b>=4)return null;const v=z.slice(1),a=v[v.length-13];return a&&now?now/a-1:null;};
- const rows=[["0","Studio"],["1","1 bedroom"],["2","2 bedrooms"],["3","3 bedrooms"],["4","4 bedrooms"],["5","5 or more"],["*","All homes"]].map(([b,l])=>{const v=window.RB.r[`${pc}|${sg}|${b}`];if(!v)return"";
+ const rows=[["0","Studio"],["1","1 bed"],["2","2 beds"],["3","3 beds"],["4","4 beds"],["5","5+ beds"],["*","All homes"]].map(([b,l])=>{const v=window.RB.r[`${pc}|${sg}|${b}`];if(!v)return"";
   const yc=b==="*"?null:yago(+b,v[2]);
   return`<tr${b==="*"?' class="tot"':""}><td>${l}</td><td class="num">$${v[2].toLocaleString("en-AU")}</td><td class="num muted">$${v[1]}–$${v[3]}</td><td class="num muted">${v[0].toLocaleString("en-AU")}</td><td class="num ${yc==null?"":yc<0?"neg":"pos"}">${yc==null?"":signed(yc,0)}</td></tr>`;}).join("");
  const ix=[];for(let i=Math.max(0,TL-60);i<=TL;i++)ix.push(i);
  return`<div class="rhead"><span class="seg ovyrs" role="group" aria-label="Home type">${[["house","Houses"],["unit","Units"]].map(([k,l])=>`<button data-rseg="${k}" aria-pressed="${sg===k}">${l}</button>`).join("")}</span><span class="note">Postcode ${pc} · 12 months to ${new Date(window.RB.asof+"T00:00:00").toLocaleDateString("en-AU",{month:"short",year:"numeric"})}</span></div>
-  ${rows?`<table class="rtab"><tr><th>Bedrooms</th><th>Median a week</th><th>Middle half</th><th>Leases</th><th>On a year</th></tr>${rows}</table>`:`<p class="note">No ${sg==="unit"?"unit":"house"} leases recorded in this postcode in the last 12 months.</p>`}
+  ${rows?`<table class="rtab"><tr><th>Size</th><th class="num">Median a week</th><th class="num">Middle half</th><th class="num">Leases</th><th class="num">On a year</th></tr>${rows}</table>`:`<p class="note">No ${sg==="unit"?"unit":"house"} leases recorded in this postcode in the last 12 months.</p>`}
   <div class="chart"><div class="chd"><h3>Rent by bedrooms, 12 months to each month</h3></div>${rentChart(pc,sg,ix,null)}</div>
   <p class="note">New bonds lodged with NSW Fair Trading. Each row needs 5+ leases; the middle half is the 25th to 75th percentile. Bond records give the postcode, not the suburb, so neighbouring suburbs that share ${pc} are included.</p>`;}
 // Your budget tab: how this suburb sits against the budget (today's prices and rents)
@@ -3951,7 +4000,21 @@ function thenBox(k){if(!MS||isLatest())return"";if(RNG)return periodBox(k);const
   <div class="stat"><div class="v">${signed(tg(k,12))}</div><div class="l">On a year before</div></div></div>
   <p class="note">${sv(k,4)} sales in that year.${since!=null?` Since then the median has moved <b>${signed(since)}</b>${pa!=null?`, ${signed(pa)} a year`:""}.`:""} The dashed line on the charts marks this point.</p></div>`;}
 const dLoading={};function detLoad(L){if(dLoading[L])return;dLoading[L]=1;const el=document.createElement("script");el.src=`data/web/det_${L}.js`;el.onload=()=>detail();document.head.appendChild(el);}
-function detail(){const el=document.getElementById("detail");
+/* ---- the side panel's history (Dan, 1 Dec): Back always returns to the exact view you came from (suburb tab, sales
+   list, street, building, property) and where you'd scrolled to; streets and buildings are links forward. ---- */
+let NAV=[],navCur=null,navGo=false;
+const navKey=()=>{const P=P_SEL;return{sel,dtab,P:P?{loc:P.loc,p:P.p,list:P.list,st:P.st,bld:!!P.bld,bk:P.bk,tab:P.tab,num:P.num,unit:P.unit,miss:P.miss,R:P.R,street:P.street}:null};};
+const navSame=(a,b)=>a&&b&&a.sel===b.sel&&a.dtab===b.dtab&&!a.P===!b.P&&(!a.P||a.P.loc===b.P.loc&&a.P.p===b.P.p&&a.P.list===b.P.list&&a.P.bld===b.P.bld&&a.P.bk===b.P.bk&&a.P.st===b.P.st);
+function navLabel(s){const P=s.P;if(P){if(P.bld&&P.R){try{return pmBName(P.R,pmGroups(P.R)[P.bk]||[]);}catch(e){return"the building";}}if(P.p&&P.R)return`${P.p[2]?P.p[2].replace(/\s+/g,"")+"/":""}${P.p[1]?P.p[1]+" ":""}${P.R.st[P.p[0]]}`;return P.st||title(P.loc);}
+ if(s.sel){const t={overview:"",trends:" · Trends",sales:" · Sales",rents:" · Rents",budget:" · Your budget"}[s.dtab]||"";return title(s.sel)+t;}return"the map view";}
+function navBack(){const s=NAV.pop();if(!s)return;navGo=true;sel=s.sel;dtab=s.dtab;P_SEL=s.P?{...s.P}:null;
+ if(P_SEL&&P_SEL.p&&P_SEL.p[3]!=null)pmPin([150+P_SEL.p[3]/1e5,-34+P_SEL.p[4]/1e5]);else if(!P_SEL&&pMarker)pMarker.remove();
+ try{paintMap();}catch(e){}detail();navGo=false;const el=$("detail");el.scrollTop=s.sc||0;if(s.sc)setTimeout(()=>{el.scrollTop=s.sc;},350);}
+function detail(){const el=document.getElementById("detail"),k=navKey();
+ if(!navSame(k,navCur)){if(navCur&&!navGo){navCur.sc=el.scrollTop;NAV.push(navCur);if(NAV.length>40)NAV.shift();}navCur=k;}
+ detailRender();try{roadHi(P_SEL&&P_SEL.st&&!P_SEL.err?P_SEL.st:null);}catch(e){}
+ if(NAV.length){const last=NAV[NAV.length-1];el.insertAdjacentHTML("afterbegin",`<p class="navback"><button class="linkbtn" id="navBack">← Back to ${esc(navLabel(last))}</button></p>`);$("navBack").addEventListener("click",navBack);}}
+function detailRender(){const el=document.getElementById("detail");
  if(P_SEL){el.innerHTML=propHtml();const b=$("propBack");b&&b.addEventListener("click",()=>{P_SEL=null;if(pMarker)pMarker.remove();detail();});
   el.querySelectorAll("[data-sub]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const[u,n,st0]=JSON.parse(a.dataset.sub);
    const st=(P_SEL.R.st.find(x=>x.toUpperCase()===st0.toUpperCase()))||st0;openAddress(P_SEL.loc,st,n,u||"",true);}));
@@ -5438,7 +5501,7 @@ document.querySelectorAll("#myrs [data-my]").forEach(b=>b.addEventListener("clic
 // Dark mode: a class on <html> (set before the page draws, from the saved choice or the device setting); the base map's
 // own layers are recoloured in place, so the suburb colours and sale dots keep their meaning.
 {const base={},isDark=()=>document.documentElement.dataset.theme==="dark";
- const dk=l=>{const id=l.id.toLowerCase();if(l.type==="background")return{"background-color":"#1F1E1D"};
+ const dk=l=>{const id=l.id.toLowerCase();if(id==="roadhi")return null;if(l.type==="background")return{"background-color":"#1F1E1D"};
   if(l.type==="fill")return{"fill-color":/water|ocean|lake/.test(id)?"#1C2529":/building/.test(id)?"#2E2D2A":"#252523"};
   if(l.type==="line")return{"line-color":/water|river/.test(id)?"#24323A":/boundary|admin/.test(id)?"#4A4944":"#3A3935"};
   if(l.type==="symbol")return{"text-color":"#A8A69D","text-halo-color":"#1F1E1D"};return null;};
