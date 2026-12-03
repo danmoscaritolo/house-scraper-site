@@ -2357,6 +2357,7 @@ html:not([data-theme=dark]) .tb .t tbody tr.sel,html:not([data-theme=dark]) .tb 
 .pm-ls{margin:6px 0 2px}.pm-ls .l{display:block;font:500 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--slate)}.pm-ls .pr{margin:2px 0 0}.pm-ls small{color:var(--slate)}
 .tip .vc .vc-b{display:inline-block;color:var(--sheet);margin:0}.tip .vc.sm .vc-b{font-size:12px}.tip .vc .vc-r span{display:block;margin:0;font-size:10px}
 .tl-i.now .tl-n,.tl-i.now .tl-n b,.tl-i.now .tl-n span{color:#fff}   /* the latest sale: white on the blue circle (Dan, 3 Dec) */
+.lgft{display:flex;justify-content:flex-end;margin-top:10px}.lgdone{padding:5px 16px;border-radius:6px;border:0;background:var(--focus);color:#fff;font:500 13px var(--sans);cursor:pointer}.lgdone:hover{filter:brightness(1.08)}
 </style></head><body>
 <header class="top"><div class="top-in">
 <div class="sb-head"><button type="button" class="pt-logo top-logo" data-tab="market" aria-label="Plotted, home"><svg class="pl-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10.5 23.5 5.5 27 25 8 27.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 10.5 27 25" stroke="currentColor" stroke-width="1" stroke-dasharray="1.6 2.2" opacity=".55"/><circle cx="23.5" cy="5.5" r="4" class="pl-dot"/></svg><span class="pl-word">plotted</span></button><button type="button" class="sbBtn" id="sbBtn" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 2.5v11" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
@@ -2977,10 +2978,11 @@ function csSet(f,k){if(f==="PRICE"){pal=k;try{localStorage.setItem("hs_pal2",k);
 // the colour key's popover: the map's colours (csPop) or the sale icons' colours (spcPop, 06-sales-points)
 function lgPopEl(kind){let P=$("lgpop");
  if(!P){P=document.createElement("div");P.id="lgpop";P.className="lgpop";$("legend").parentElement.appendChild(P);
-  P.addEventListener("click",e=>{if(e.target.closest(".lgpop-x")){P.hidden=true;return;}const b=e.target.closest("[data-cs]"),c=e.target.closest("[data-spc]"),f=e.target.closest("[data-spf]"),g=e.target.closest("[data-csf]");
+  P.addEventListener("click",e=>{if(e.target.closest(".lgpop-x,.lgdone")){P.hidden=true;return;}const b=e.target.closest("[data-cs]"),c=e.target.closest("[data-spc]"),f=e.target.closest("[data-spf]"),g=e.target.closest("[data-csf]");
    if(b){csSet(P._f,b.dataset.cs);csPop();}else if(c){spColSet(c.dataset.spc);spcPop();}else if(f){spFlipSet(!spFlip);spcPop();}
    else if(g){CS["f"+P._f]=!CS["f"+P._f];try{localStorage.setItem("hs_cs",JSON.stringify(CS));}catch(x){}paintMap();legend();csPop();}});
-  P.addEventListener("input",e=>{const i=e.target.closest("[data-cc]");if(!i)return;const F=CSF[P._f],cur=CS["c"+P._f]||(F.k===3?["#C2410C","#F4F3EC","#1D4E89"]:["#F3F1E2","#07402F"]);cur[+i.dataset.cc]=i.value;CS["c"+P._f]=cur;csSet(P._f,"custom");});
+  P.addEventListener("input",e=>{const i=e.target.closest("[data-cc]");if(!i)return;const f=P._f,F=CSF[f],cur=CS["c"+f]||(F.k===3?["#C2410C","#F4F3EC","#1D4E89"]:["#F3F1E2","#07402F"]);cur[+i.dataset.cc]=i.value;CS["c"+f]=cur;
+   P._noRe=true;csSet(f,"custom");P._noRe=false;const sw=P.querySelector('[data-cs="custom"] i');if(sw)sw.style.background=`linear-gradient(90deg,${csFlip(f,csCustom(f)).join(",")})`;});
   document.addEventListener("pointerdown",e=>{if(!P.hidden&&!e.target.closest("#lgpop,#legend"))P.hidden=true;});}
  P._kind=kind;P.dataset.k=kind;return P;}
 const lgFlipBtn=(on,attr)=>`<button type="button" class="lgflip" ${attr} aria-pressed="${!!on}"><i></i>Flip colours</button>`;
@@ -2991,8 +2993,8 @@ function lgPopAt(P){const lg=$("legend");P.hidden=false;const pr=lg.parentElemen
 function csPop(){let P=$("lgpop");const M=METRICS[metric],f=csFam(M);if(!f){if(P)P.hidden=true;return;}
  P=lgPopEl("cs");P._f=f;const F=CSF[f],k=csKey(f),cu=CS["c"+f]||(F.k===3?["#C2410C","#F4F3EC","#1D4E89"]:["#F3F1E2","#07402F"]),cs=csCustom(f)||cu;
  P.innerHTML=`<button class="lgpop-x" aria-label="Close">×</button><div class="t">Colours for ${F.n}</div><div class="lgopts">${Object.entries(F.opts).map(([key,[nm,st]])=>`<button data-cs="${key}" aria-pressed="${key===k}"><i style="background:linear-gradient(90deg,${csFlip(f,st).join(",")})"></i>${nm}${key===F.def?" <small>(default)</small>":""}</button>`).join("")}
-  <button data-cs="custom" aria-pressed="${k==="custom"}"><i style="background:linear-gradient(90deg,${csFlip(f,cs).join(",")})"></i>Your own</button></div>${lgFlipBtn(CS["f"+f],"data-csf")}
-  <div class="lgcust">${(F.k===3?["Falls","No change","Rises"]:["Low","High"]).map((l,i)=>`<label><input type="color" data-cc="${i}" value="${cu[i]}">${l}</label>`).join("")}</div>`;
+  <button data-cs="custom" aria-pressed="${k==="custom"}"><i style="background:linear-gradient(90deg,${csFlip(f,cs).join(",")})"></i>Custom</button></div>${k==="custom"?`<div class="lgcust">${(F.k===3?["Falls","No change","Rises"]:["Low","High"]).map((l,i)=>`<label><input type="color" data-cc="${i}" value="${cu[i]}">${l}</label>`).join("")}</div>`:""}${lgFlipBtn(CS["f"+f],"data-csf")}
+  <div class="lgft"><button type="button" class="lgdone">Done</button></div>`;
  lgPopAt(P);}
 // Budget bands from the spread of prices: below the cheapest quarter = out of budget; up to the median = a stretch;
 // median to upper quarter = within budget; above the upper quarter = comfortably within. Same for rents.
@@ -3039,7 +3041,7 @@ function legend0(){const M=METRICS[metric],el=document.getElementById("legend");
  if(M.cat){const has=M.rent?!!rb:!!buyLim();el.innerHTML=`<div class="t">${M.label}${M.rent&&rb?`: $${Math.round(rb.pw)} a week`:""}</div>`+(has?`<div class="cats">${CAT[metric].map(([l,c])=>`<div><i style="background:${c}"></i>${l}</div>`).join("")}</div>`:`<div>${M.rent?"Enter your rent above the map.":B.map_src==="own"?"Enter a price limit above the map.":"Set a price in Your budget, or choose My own above the map."}</div>`)+na;return;}
  const ticks=M.ticks||(M.tickv?M.tickv.map(money):[M.fmt(M.dom[0]),M.fmt((M.dom[0]+M.dom[1])/2),M.fmt(M.dom[1])]);
  el.innerHTML=`<div class="t">${M.label}${MS&&!isLatest()?`<br><span style="color:var(--focus);font-weight:400">${RNG?`${mlabel(RNG.a)} to ${mlabel(RNG.b)}`:`Sales ${mshift(ti,-12)} to ${mlabel()}`}</span>`:""}</div><div class="ramp${csFam(M)?" lg-cs":""}" style="background:linear-gradient(90deg,${stopsOf(M).join(",")})"${csFam(M)?' title="Click to change these colours" role="button" tabindex="0"':""}></div><div class="ticks">${ticks.map(t=>`<span>${t}</span>`).join("")}</div>${csFam(M)?'<button class="lg-csb lg-cs" type="button">Change colours</button>':""}${na}`;
- const P=$("lgpop");if(P&&!P.hidden&&P._kind!=="sp"){if(csFam(M))setTimeout(csPop,0);else P.hidden=true;}}
+ const P=$("lgpop");if(P&&!P.hidden&&P._kind!=="sp"&&!P._noRe){if(csFam(M))setTimeout(csPop,0);else P.hidden=true;}}
 
 /* ---------- map ---------- */
 const nameToId={},bbox={};
@@ -3165,7 +3167,7 @@ function spColSet(v){const s=document.getElementById("spcol");s.value=v;s.dispat
 function spFlipSet(v){spFlip=v;store.set("hs_spflip",v);const pt=spPaint();for(const y in spLoaded)try{map.setPaintProperty(spId(y),"icon-color",pt["icon-color"]);}catch(e){}legend();}
 // the sale colours popover, opened from the sales part of the colour key (it replaces "Colour dots by" under Filters)
 function spcPop(){const P=lgPopEl("sp"),md=spColMode();
- P.innerHTML=`<button class="lgpop-x" aria-label="Close">×</button><div class="t">Colour sales by</div><div class="lgopts">${SPC.map(([k,l])=>`<button data-spc="${k}" aria-pressed="${k===md}"><i style="background:linear-gradient(90deg,${spSt(k==="chg"?GL0:k==="abs"?HEX0:HREL0).join(",")})"></i>${l}</button>`).join("")}</div>${lgFlipBtn(spFlip,"data-spf")}`;
+ P.innerHTML=`<button class="lgpop-x" aria-label="Close">×</button><div class="t">Colour sales by</div><div class="lgopts">${SPC.map(([k,l])=>`<button data-spc="${k}" aria-pressed="${k===md}"><i style="background:linear-gradient(90deg,${spSt(k==="chg"?GL0:k==="abs"?HEX0:HREL0).join(",")})"></i>${l}</button>`).join("")}</div>${lgFlipBtn(spFlip,"data-spf")}<div class="lgft"><button type="button" class="lgdone">Done</button></div>`;
  lgPopAt(P);}
 function spAt(e){const L=spLayers();if(!L.length)return null;const b=4;return map.queryRenderedFeatures([[e.point.x-b,e.point.y-b],[e.point.x+b,e.point.y+b]],{layers:L})[0]||null;}
 function spAddr(P,i){const st=P.st[P.s[i]]||"",n=P.n[i],un=P.un[i];return`${un?un.replace(/\s+/g,"")+"/":""}${n?n+" ":""}${st}`.trim();}
@@ -6322,17 +6324,19 @@ function mvNow(loc,unit,mv){if(!mv||!MS||!MS.ad||mv.d==null)return null;const i=
 const mvNew=()=>window.PMVM&&PMVM.new>0?PMVM.new:.14;   // tools/rebuild_premium.py, via data/mv/meta.js
 function homeRebuilt(est,unit,yrs){if(unit||!est||!est.mv||(yrs!=null&&yrs<3))return null;const v=est.mv*(1+mvNew());
  return v>est.v*1.05?{v,lo:v*.85,hi:v*1.15}:null;}
-const MV_BLEND={house:[[2,.5],[15,.25],[99,.15]],unit:[[99,.35]]};
+// Last sale's share of the blend by years since it (2019-26 Sydney house resales, refitted 3 Dec with no premium fade in the
+// last-sale value: the model already pulls a dear home's value toward its suburb, and fading as well pulled it twice).
+const MV_BLEND={house:[[2,.7],[5,.5],[10,.4],[15,.35],[99,.2]],unit:[[99,.35]]};
 const mvW=(unit,yrs,rough)=>{if(rough)return .7;const B=MV_BLEND[unit?"unit":"house"];return(B.find(b=>yrs<b[0])||B[B.length-1])[1];};
 function homeValue(loc,unit,price,day,mv){if(!MS||!MS.ad)return null;
- const a=price>0&&day!=null?homeAnchor(loc,unit,price,day):null,m=mvNow(loc,unit,mv);
+ const m=mvNow(loc,unit,mv),a=price>0&&day!=null?homeAnchor(loc,unit,price,day,m?0:PF_PREM):null;   // no fade when blended
  if(!m)return a&&a.yrs<=20?a:null;
  if(!a||a.yrs>20){const band=(m.rough?.22:.15)+(m.share<.8?.03:0);return{v:m.v,ch:price>0?m.v/price-1:null,band,lo:m.v*(1-band),hi:m.v*(1+band),ev:m.rough?"Rough":"Fair evidence",src:"model",prem:null,yrs:a?a.yrs:null,mv:m.v,an:null,rough:m.rough};}
  const w=mvW(unit,a.yrs,m.rough),v=Math.exp(w*Math.log(a.v)+(1-w)*Math.log(m.v)),band=Math.min(.2,.07+.003*a.yrs+(m.share<.8?.03:0)+(m.rough?.03:0));
  return{...a,v,ch:v/price-1,band,lo:v*(1-band),hi:v*(1+band),ev:band<.1?"Good evidence":band<.16?"Fair evidence":"Rough",mv:m.v,an:a.v,w,rough:m.rough};}
-function homeAnchor(loc,unit,price,day){if(!MS||!MS.ad||!(price>0))return null;const h={loc,uflag:unit?1:0},i0=pfMi(day),{idx,share}=pfIndex(h,i0);
+function homeAnchor(loc,unit,price,day,fade=PF_PREM){if(!MS||!MS.ad||!(price>0))return null;const h={loc,uflag:unit?1:0},i0=pfMi(day),{idx,share}=pfIndex(h,i0);
  if(!idx[TL]||!idx[i0])return null;let v=price*idx[TL]/idx[i0],prem=null;
- if(!unit){const m=sv(loc+"|house",1,i0);if(m>0){prem=Math.max(-1.2,Math.min(1.2,Math.log(price/m)));v*=Math.exp(-PF_PREM*prem*Math.min(1,(TL-i0)/12));}}
+ if(!unit){const m=sv(loc+"|house",1,i0);if(m>0){prem=Math.max(-1.2,Math.min(1.2,Math.log(price/m)));v*=Math.exp(-fade*prem*Math.min(1,(TL-i0)/12));}}
  const yrs=Math.max(0,(MS.ad[TL]-day)/365.25),band=Math.min(.25,.06+.006*yrs+(share<.8?.04:0));
  return{v,ch:v/price-1,band,lo:v*(1-band),hi:v*(1+band),ev:band<.1?"Good evidence":band<.16?"Fair evidence":"Rough",src:share>=.8?"suburb":"region",prem,yrs};}
 function pfCalc(h){if(!MS)return null;const bd=pfDay(h.buy.d);if(bd==null||!(h.buy.p>0))return null;
@@ -6350,11 +6354,13 @@ function pfCalc(h){if(!MS)return null;const bd=pfDay(h.buy.d);if(bd==null||!(h.b
  // Houses bought well above (below) their suburb's median typically lose (gain) part of that gap: on 2002-2026 repeat sales,
  // 38% of the log gap at purchase has gone by the next sale, most of it within the first year or two (tools/premium_test.py:
  // typical error 12.0% -> 10.9% on 2025-26 resales). Units showed no gain, so they're left alone; your own value is never adjusted.
- let prem=null;if(!last.own&&!h.uflag){const m=sv(h.loc+"|house",1,last.i);if(m>0){prem=Math.max(-1.2,Math.min(1.2,Math.log(last.p/m)));
+ // With a model value to blend with, no fade: the model already pulls toward the suburb (resale test: 11.0% -> 10.4%).
+ const mt=!last.own&&!miss?mvNow(h.loc,h.uflag,mvOf(h.loc,pfRec(h))):null;
+ let prem=null;if(!last.own&&!h.uflag&&!mt){const m=sv(h.loc+"|house",1,last.i);if(m>0){prem=Math.max(-1.2,Math.min(1.2,Math.log(last.p/m)));
   for(let i=last.i+1;i<=TL;i++)v[i]*=Math.exp(-PF_PREM*prem*Math.min(1,(i-last.i)/12));}}
  // Plotted's model value for the home (not with your own value, nor after works the records don't show yet): the path from
  // the last known price bends evenly to the blend of the two, as homeValue does.
- const yrs=Math.max(0,(MS.ad[TL]-last.d)/365.25),mt=!last.own&&!miss?mvNow(h.loc,h.uflag,mvOf(h.loc,pfRec(h))):null;let blend=null;
+ const yrs=Math.max(0,(MS.ad[TL]-last.d)/365.25);let blend=null;
  if(mt&&v[TL]>0){const w=mvW(h.uflag,yrs,mt.rough),tgt=Math.exp(w*Math.log(v[TL])+(1-w)*Math.log(mt.v)),k=tgt/v[TL],n=TL-last.i;
   if(n>0)for(let i=last.i+1;i<=TL;i++)v[i]*=Math.pow(k,(i-last.i)/n);else v[TL]=tgt;blend={mv:mt.v,w};}
  // Works after the last known price: step up at completion to the model's value for a rebuilt or fully renovated home (mvNew()).
