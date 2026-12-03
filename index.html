@@ -2053,6 +2053,18 @@ body.pf-lock{overflow:hidden}
 .pf-warn{margin:0 0 14px;padding:12px 14px;border-radius:10px;background:rgba(201,101,15,.09);border:1px solid rgba(201,101,15,.28);font-size:13.5px;line-height:1.5}
 .pf-warn b{font-weight:600}
 .pf-wl{stroke:var(--slate);stroke-width:1;stroke-dasharray:3 3}
+/* month + year date control, "I don't know the price", the add flow's question rows (3 Dec) */
+.pf-dt{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px}
+.pf-dt select{font:500 15px var(--sans);color:var(--ink);background:var(--sheet);border:1px solid var(--hair);border-radius:9px;height:42px;padding:0 10px;width:100%;box-sizing:border-box}
+.pf-dt select:focus{outline:0;border-color:var(--hi-line);box-shadow:0 0 0 3px var(--hi-soft)}
+.pf-dth{color:var(--loss)}
+.pf-unk{font:400 13.5px/1.5 var(--sans);color:var(--slate);margin:0;padding:10px 12px;border:1px dashed var(--hair);border-radius:9px}
+.pf-q{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--hi-soft);font-size:14px}
+.pf-q .pf-btn{height:34px}
+.pf-lead{font-size:14.5px;color:var(--ink);margin:4px 0 12px}
+.pf-wq{margin:0 0 6px}
+.pf-wk{border-top:1px solid var(--hair);padding-top:4px;margin-top:10px}.pf-t4+.pf-wk,.pf-lead+.pf-wk{border-top:0;margin-top:0}
+
 .pf-dot.own{fill:var(--hi);stroke:var(--sheet);stroke-width:2}
 
 /* Extension page mockup: the 0.6 dial */
@@ -3626,7 +3638,7 @@ function gaValue(S){const loc=S.loc,now=MS&&MS.ad?MS.ad[MS.ad.length-1]:0,vs=[];
  vs.sort((a,b)=>a-b);if(vs.length>=3){const q=f=>vs[Math.min(vs.length-1,Math.floor(f*vs.length))];return{v:q(.5),lo:q(.25),hi:q(.75),src:"street",n:vs.length};}
  const r=byKey[loc+"|house"];if(r&&r[C.med_now])return{v:r[C.med_now],lo:r[C.p25],hi:r[C.p75],src:"suburb",n:r[C.n_now]};return null;}
 function gaHtml(S){const loc=S.loc,e=gaValue(S),ad=`${S.num} ${S.st}`;
- let h=`<div class="prop"><div class="dhead"><div><h2>${esc(ad)}</h2><p class="sub">${esc(title(loc))} · No sale on record since 1990</p></div>${propX()}</div>`;
+ let h=`<div class="prop"><div class="dhead"><div><h2>${esc(ad)}</h2><p class="sub">${esc(title(loc))} · No sale on record since 1990</p></div>${pfMapBtn(S)}${propX()}</div>`;
  // just this home (Dan, 3 Dec): no list of the street's other sales under it
  if(!e)return h+`<p class="note">This address hasn't sold since 1990, and there aren't enough sales nearby for a rough value.</p></div>`;
  const rb=e.src==="model"?homeRebuilt({v:e.v,mv:e.v},e.unit,null):null;
@@ -3665,7 +3677,7 @@ function propHtml(){const S=P_SEL,loc=S.loc;if(S.bld&&S.R)return pmBldHtml(S);if
    <div class="tl-m">Settled ${dday(x[0])}${x[1]&&x[1]!==x[0]?` · contract ${dday(x[1])}`:""}</div>
    ${pv?`<div class="tl-m">${ok?`${ch<0?"Down":"Up"} ${dollars(Math.abs(x[2]-pv[2]))} on ${dollars(pv[2])}, held ${held}${pa!=null?` · <b class="${pa<0?"neg":"pos"}">${signed(pa,1)} a year</b>`:""}`:`Held ${held} since the sale before`}</div>`:`<div class="tl-m">First sale on record</div>`}
    ${x[3]>1?`<div class="tl-m">Total for ${x[3]} properties sold together, not this home alone.</div>`:x[3]<0?`<div class="tl-m">Unusual for the suburb that year (often a development site, part share or family transfer), so it's left out of medians and value estimates.</div>`:""}</div></li>`;});
- let h=`<div class="prop"><div class="dhead"><div><h2>${esc(addr(p))}</h2><p class="sub">${esc(title(loc))} · ${unit?"Unit (strata)":"House"}${p[6]?` · ${unit?"lot":"land"} ${p[6].toLocaleString("en-AU")} m²`:""}</p></div>${propX()}</div>${altNote(S)}`;h+=pmBldLine(S)+pmTabs(S,"History");if(S.tab==="bud")return h+pmHomeBudget(S,p,unit,est,last,latest,sub)+"</div>";
+ let h=`<div class="prop"><div class="dhead"><div><h2>${esc(addr(p))}</h2><p class="sub">${esc(title(loc))} · ${unit?"Unit (strata)":"House"}${p[6]?` · ${unit?"lot":"land"} ${p[6].toLocaleString("en-AU")} m²`:""}</p></div>${pfMapBtn(S)}${propX()}</div>${altNote(S)}`;h+=pmBldLine(S)+pmTabs(S,"History");if(S.tab==="bud")return h+pmHomeBudget(S,p,unit,est,last,latest,sub)+"</div>";
  if(sub&&sub[0]==="p")h+=`<div class="est"><div class="l" style="font-size:12.5px;color:var(--slate)">This lot was subdivided</div><p style="margin:4px 0 0">Around ${sub[1]} it was redeveloped as ${esc(sub[3])}: ${sub[4].map(a=>`<a href="#" data-sub="${esc(JSON.stringify(a))}">${esc(sAddr(a))}</a>`).join(", ")}${sub[2]>sub[4].length?` and ${sub[2]-sub[4].length} more`:""}. The home that sold here no longer exists, so there's no value estimate.</p><p class="note" style="margin:4px 0 0">Worked out from the sales records: the old property stopped selling and new ones appeared at the same number. The type of home is a best guess from titles and lot sizes.</p></div>`;
  else if(sub&&sub[0]==="c")h+=`<p class="note" style="margin:0 0 10px">Built after the original lot, ${esc(sAddr(sub[2]))}, was subdivided around ${sub[1]}. <a href="#" data-sub="${esc(JSON.stringify(sub[2]))}">See its earlier sales</a>.</p>`;
  const skipped=latest!==last&&latest[3]<0?`The latest sale (${dollars(latest[2])}, ${new Date(SP_EP+latest[0]*864e5).getUTCFullYear()}) was unusual for the suburb, so it isn't used here. `:"";
@@ -6256,6 +6268,9 @@ async function ckToMap(L){showTab("map","init");const loc=ckLoc(L.suburb,L.pc);i
 // jumps) between and after them. A renovation or rebuild after the last known price is flagged until a value includes it.
 const PF_DEF={v:1,props:[]};
 let PF=store.get("hs_pf");if(!PF||!Array.isArray(PF.props))PF={...PF_DEF,props:[]};
+// Older saves had one "works" entry with a year only: now a list of renovations and rebuilds, each with a year and cost
+const pfMig=h=>{if(!Array.isArray(h.wk)){h.wk=h.works&&h.works.t?[{t:h.works.t,y:h.works.y||null,c:null}]:[];}delete h.works;h.buy=h.buy||{d:"",p:null};return h;};
+PF.props.forEach(pfMig);
 const pfSave=()=>store.set("hs_pf",PF);
 const PFV={range:"all",hide:{},open:null,tab:"value",add:null,menu:false};
 const PFS={};   // computed series per home id
@@ -6270,11 +6285,12 @@ const pfRg=h=>((byKey[h.loc+"|"+pfSeg(h)]||byKey[h.loc+"|house"]||byKey[h.loc+"|
 const pfPc=h=>((byKey[h.loc+"|"+pfSeg(h)]||byKey[h.loc+"|house"]||byKey[h.loc+"|unit"])||[])[C.postcode]||null;
 const pfNew=()=>{const used=new Set(PF.props.map(h=>h.c));let c=0;while(used.has(c)&&c<8)c++;
  return{id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),c:c%8,name:"",loc:"",st:"",num:"",unit:"",uflag:false,use:"home",
-  buy:{d:"",p:null},val:null,vmode:"est",works:{t:"",y:null},
+  buy:{d:"",p:null,unk:false},val:null,vmode:"est",wk:[],
   loan:{bal:null,rate:6.2,io:false,yrs:25,off:null,rep:null},rent:{pw:null,fee:7,costs:null},det:{beds:null,baths:null,cars:null,land:null,view:"",beach:null}};};
 
 // ---------- data the estimates need ----------
 async function pfRecLoad(h){if(!h.st)return null;try{if(!(window.PR&&window.PR[h.loc]))await Promise.all([loadJS(`data/props/${pslug(h.loc)}.js`),mvGet(h.loc)]);else await mvGet(h.loc);}catch(e){return null;}
+ if(!pfRec(h)&&h.num&&typeof addrsGet==="function")await addrsGet(h.loc).catch(()=>0);   // no sale on record: the address file holds its model value
  return pfRec(h);}
 function pfRec(h){const R=window.PR&&window.PR[h.loc];if(!R||!h.st)return null;const nk=skey(h.st);
  const sis=new Set(R.st.map((x,i)=>skey(x)===nk?i:-1).filter(i=>i>=0));
@@ -6298,11 +6314,7 @@ function pfAnchors(h){const out=[],rec=pfRec(h);
  else if(bd!=null&&h.buy.p>0){const a=out.find(a=>Math.abs(a.d-bd)<45&&Math.abs(a.p-h.buy.p)<1);a.t="Your purchase (recorded sale)";}
  if(h.val&&h.val.p>0&&pfDay(h.val.d)!=null)out.push({k:"val",d:pfDay(h.val.d),p:h.val.p,t:"Your valuation"});
  return out.sort((a,b)=>a.d-b.d);}
-const pfWorksDay=h=>h.works&&h.works.t&&h.works.y>1900?pfDay(`${Math.round(h.works.y)}-07-01`):null;
-const PF_WORKS={reno:"renovation",rebuilt:"rebuild"},PF_PREM=.38;
-// Pins: the purchase, recorded single sales after it, and your own value when "My own value" is on (same month: the later wins).
-// Between two pins the path follows the index, bent evenly so it meets both; if works finished between them, it follows the
-// index from the first pin up to the works and from the second pin back to them (a step at completion). After the last pin: the index.
+const PF_WORKS={reno:"Renovation",rebuilt:"Rebuild"},PF_PREM=.38;
 // One home's value from one recorded sale: the method used everywhere a home's value shows (map panel, Portfolio with
 // no inputs, budget tab). Last single sale moved with the suburb's chained 12-month median (pfIndex: region where the
 // suburb jumps or is missing), the houses' above/below-median correction (PF_PREM), and the Portfolio range rule.
@@ -6339,42 +6351,66 @@ function homeAnchor(loc,unit,price,day,fade=PF_PREM){if(!MS||!MS.ad||!(price>0))
  if(!unit){const m=sv(loc+"|house",1,i0);if(m>0){prem=Math.max(-1.2,Math.min(1.2,Math.log(price/m)));v*=Math.exp(-fade*prem*Math.min(1,(TL-i0)/12));}}
  const yrs=Math.max(0,(MS.ad[TL]-day)/365.25),band=Math.min(.25,.06+.006*yrs+(share<.8?.04:0));
  return{v,ch:v/price-1,band,lo:v*(1-band),hi:v*(1+band),ev:band<.1?"Good evidence":band<.16?"Fair evidence":"Rough",src:share>=.8?"suburb":"region",prem,yrs};}
-function pfCalc(h){if(!MS)return null;const bd=pfDay(h.buy.d);if(bd==null||!(h.buy.p>0))return null;
- const ib=pfMi(bd),A=pfAnchors(h),{idx,share}=pfIndex(h,ib),wd=pfWorksDay(h),wi=wd!=null?pfMi(wd):null;
- let pins=[{d:bd,p:h.buy.p,t:"Your purchase"}];for(const a of A)if(a.k!=="buy"&&a.k!=="val"&&a.d>bd+45)pins.push(a);
- if(h.vmode==="own"&&h.val&&h.val.p>0&&pfDay(h.val.d)!=null)pins.push({d:Math.max(bd,pfDay(h.val.d)),p:h.val.p,t:"Your own value",own:true});
- pins.sort((a,b)=>a.d-b.d);pins=pins.map(x=>({...x,i:pfMi(x.d)}));pins=pins.filter((x,k)=>!(pins[k+1]&&pins[k+1].i===x.i));
+// Renovations and rebuilds, oldest first: year finished (taken as mid-year) and what they cost, if given
+const pfWk=h=>(h.wk||[]).filter(w=>w&&w.t&&w.y>=1900&&w.y<=new Date().getFullYear()).map(w=>({...w,d:pfDay(`${Math.round(w.y)}-07-01`),c:w.c>0?w.c:0})).sort((a,b)=>a.d-b.d);
+// Plotted's model value for this home: from its sales record, or from the address file when it has never sold since 1990
+function pfMv(h){const rec=pfRec(h);if(rec)return mvOf(h.loc,rec);const A=window.PA&&window.PA[h.loc];
+ return A&&h.st&&h.num&&typeof gaAt==="function"?mvOfAddr(h.loc,gaAt(A,h.st,h.num)):null;}
+// The rebuild premium (mvNew) is for homes that are new: in full for works finished in the last 10 years, fading to none
+// at 25 years (a home rebuilt in 1995 is a 30-year-old home today, valued as the model values the home that's there).
+const pfPremAt=yrs=>mvNew()*Math.max(0,Math.min(1,(25-yrs)/15));
+// Today's value, Plotted's estimate (Dan, 3 Dec): the same figure the map gives this home, from its last known price (the
+// latest recorded sale, or your purchase if it's later) blended with the model value (homeValue). Renovations or a rebuild
+// after that price: the model value with the rebuild premium for houses (works are rarely in the sales record); for units, or
+// with no model value, the last price moved to today plus what the works cost, moved with the market from when they finished.
+// Your purchase price only sets where the line starts, unless it's the latest price known for the home.
+function pfEst(h){const rec=pfRec(h),mv=pfMv(h),unit=!!h.uflag,sales=rec?rec[7].filter(x=>!x[3]):[],bd=pfDay(h.buy.d);
+ let last=sales.length?{d:sales[sales.length-1][0],p:sales[sales.length-1][2]}:null;
+ if(!h.buy.unk&&h.buy.p>0&&bd!=null&&(!last||bd>last.d+45))last={d:bd,p:h.buy.p};
+ const e=homeValue(h.loc,unit,last?last.p:0,last?last.d:null,mv),W=pfWk(h).filter(w=>!last||w.d>last.d);
+ if(!W.length)return e?{v:e.v,band:e.band,ev:e.band<.1?"good":e.band<.16?"fair":"rough",src:e.mv?(e.an?"blend":"model"):"sale",asis:e.v,last}:null;
+ const wl=W[W.length-1],yrs=Math.max(0,(MS.ad[TL]-wl.d)/365.25),m=mv?mvNow(h.loc,unit,mv):null;
+ if(m&&!unit){const prem=pfPremAt(yrs),v=Math.max(e?e.v:0,m.v*(1+prem));return{v,band:.15,ev:"fair",src:"works",prem,asis:m.v,last,wl};}
+ if(!e)return null;const{idx}=pfIndex(h,pfMi(W[0].d));let add=0;for(const w of W)add+=w.c*idx[TL]/idx[pfMi(w.d)];
+ return{v:e.v+add,band:Math.min(.25,e.band+.05),ev:"rough",src:"cost",asis:e.v,last,wl,noCost:W.some(w=>!w.c)};}
+// The line: from your purchase (or, price unknown, what the home was likely worth then: today's as-is estimate moved back with
+// the market) through each later recorded sale to today's estimate (or your own value). Between two prices it follows the
+// market's ups and downs, bent evenly so it meets both; works costs are added when they finish; renovations or a rebuild
+// between two prices make a step at completion instead of a bend. With no estimate for today, it follows the market.
+function pfCalc(h){if(!MS)return null;const bd=pfDay(h.buy.d);if(bd==null||!(h.buy.p>0||h.buy.unk))return null;
+ const ib=pfMi(bd),{idx,share}=pfIndex(h,ib),E=pfEst(h),rec=pfRec(h),sales=rec?rec[7].filter(x=>!x[3]):[],W=pfWk(h).map(w=>({...w,i:pfMi(w.d)})).filter(w=>w.i>ib);
+ let p0=h.buy.unk?null:h.buy.p,guess=false;
+ if(p0==null){const near=sales.find(x=>Math.abs(x[0]-bd)<=45);
+  if(near)p0=near[2];else{guess=true;
+   if(E)p0=E.asis*idx[ib]/idx[TL];   // the home as it was (before any works), moved back to then
+   else{const m=sv(h.loc+"|"+pfSeg(h),1,ib)||((MS.mkt[pfRg(h)]||MS.mkt.all)[pfSeg(h)]||[])[ib];p0=m>0?m:null;}}}
+ if(!(p0>0))return null;
+ let pins=[{d:bd,p:p0,i:ib,t:"Your purchase"}];for(const x of sales)if(x[0]>bd+45)pins.push({d:x[0],p:x[2],i:pfMi(x[0]),t:"Recorded sale"});
+ const own=h.vmode==="own"&&h.val&&h.val.p>0&&pfDay(h.val.d)!=null;
+ if(own)pins.push({d:Math.max(bd,pfDay(h.val.d)),p:h.val.p,t:"Your own value",own:true});else if(E)pins.push({d:MS.ad[TL],p:E.v,i:TL,t:"Plotted estimate",est:true});
+ pins=pins.map(x=>({...x,i:x.i!=null?x.i:pfMi(x.d)})).sort((a,b)=>a.i-b.i||(a.est?1:0)-(b.est?1:0));
+ if(own)pins=pins.filter(x=>!(x.t==="Recorded sale"&&x.i>=pins.find(z=>z.own).i));   // your value wins over older records after it
+ pins=pins.filter((x,k)=>!(pins[k+1]&&pins[k+1].i===x.i));
  const v=new Array(TL+1).fill(null);
  for(let k=0;k<pins.length;k++){const a=pins[k],b=pins[k+1],end=b?b.i:TL;
-  for(let i=a.i;i<=end;i++){if(!b){v[i]=a.p*idx[i]/idx[a.i];continue;}
-   if(wi!=null&&wi>a.i&&wi<=b.i)v[i]=i<wi?a.p*idx[i]/idx[a.i]:b.p*idx[i]/idx[b.i];
-   else{const kk=(b.p/idx[b.i])/(a.p/idx[a.i]),f=b.i>a.i?(i-a.i)/(b.i-a.i):1;v[i]=a.p*idx[i]/idx[a.i]*Math.pow(kk,f);}}}
- for(let i=ib;i<pins[0].i;i++)v[i]=pins[0].p*idx[i]/idx[pins[0].i];
- const last=pins[pins.length-1],miss=wd!=null&&wd>last.d;
- // Houses bought well above (below) their suburb's median typically lose (gain) part of that gap: on 2002-2026 repeat sales,
- // 38% of the log gap at purchase has gone by the next sale, most of it within the first year or two (tools/premium_test.py:
- // typical error 12.0% -> 10.9% on 2025-26 resales). Units showed no gain, so they're left alone; your own value is never adjusted.
- // With a model value to blend with, no fade: the model already pulls toward the suburb (resale test: 11.0% -> 10.4%).
- const mt=!last.own&&!miss?mvNow(h.loc,h.uflag,mvOf(h.loc,pfRec(h))):null;
- let prem=null;if(!last.own&&!h.uflag&&!mt){const m=sv(h.loc+"|house",1,last.i);if(m>0){prem=Math.max(-1.2,Math.min(1.2,Math.log(last.p/m)));
-  for(let i=last.i+1;i<=TL;i++)v[i]*=Math.exp(-PF_PREM*prem*Math.min(1,(i-last.i)/12));}}
- // Plotted's model value for the home (not with your own value, nor after works the records don't show yet): the path from
- // the last known price bends evenly to the blend of the two, as homeValue does.
- const yrs=Math.max(0,(MS.ad[TL]-last.d)/365.25);let blend=null;
- if(mt&&v[TL]>0){const w=mvW(h.uflag,yrs,mt.rough),tgt=Math.exp(w*Math.log(v[TL])+(1-w)*Math.log(mt.v)),k=tgt/v[TL],n=TL-last.i;
-  if(n>0)for(let i=last.i+1;i<=TL;i++)v[i]*=Math.pow(k,(i-last.i)/n);else v[TL]=tgt;blend={mv:mt.v,w};}
- // Works after the last known price: step up at completion to the model's value for a rebuilt or fully renovated home (mvNew()).
- let worksIn=null;const mw=miss&&!last.own&&wi!=null?mvNow(h.loc,h.uflag,mvOf(h.loc,pfRec(h))):null;
- if(mw&&v[TL]>0){const k=Math.max(1,mw.v*(1+mvNew())/v[TL]);for(let i=Math.max(wi,last.i+1);i<=TL;i++)v[i]*=k;worksIn={mv:mw.v};}
- const band=worksIn?.15:blend?Math.min(.2,.07+.003*yrs+(share<.8?.03:0)):Math.min(.25,(last.own?.04:.06)+.006*yrs+(share<.8?.04:0)+(miss?.06:0));
- const now=v[TL],ev=worksIn?"fair":miss?"rough":band<.1?"good":band<.16?"fair":"rough";
- return{v,now,lo:now*(1-band),hi:now*(1+band),band,ev,an:last,pins,anchors:A,share,ib,miss:miss&&!worksIn,worksIn,wd,prem,blend,early:bd<MS.ad[0]-200};}
+  const base=i=>{let x=a.p*idx[i]/idx[a.i];for(const w of W)if(w.i>a.i&&w.i<=i)x+=w.c*idx[i]/idx[w.i];return x;};
+  const wIn=b?W.filter(w=>w.i>a.i&&w.i<=b.i):[],wl=wIn[wIn.length-1];
+  for(let i=a.i;i<=end;i++){if(!b){v[i]=base(i);continue;}
+   if(wl)v[i]=i<wl.i?base(i):b.p*idx[i]/idx[b.i];
+   else{const kk=b.p/base(b.i),f=b.i>a.i?(i-a.i)/(b.i-a.i):1;v[i]=base(i)*Math.pow(kk,f);}}}
+ const last=pins[pins.length-1],yrs=Math.max(0,(MS.ad[TL]-last.d)/365.25);
+ const band=own?Math.min(.2,.04+.006*yrs+(share<.8?.04:0)):E?E.band:Math.min(.25,.06+.006*yrs+(share<.8?.04:0)),now=v[TL];
+ const ev=own?"own":E?E.ev:"rough";
+ return{v,now,lo:now*(1-band),hi:now*(1+band),band,ev,an:last,pins,anchors:pfAnchors(h),share,ib,E,own,p0,guess,W,early:bd<MS.ad[0]-200};}
+// What you've put in: the purchase (when known) and the works' costs
+const pfWkAny=()=>PF.props.some(h=>pfWk(h).some(w=>w.c>0));
+const pfPaid=h=>h.buy.unk||!(h.buy.p>0)?null:h.buy.p+pfWk(h).reduce((a,w)=>a+w.c,0);
 function pfMoney(h,val){const L=h.loan,bal=L.bal||0,off=Math.min(L.off||0,bal),r=(L.rate||0)/100,net=Math.max(0,bal-off);
  const rep=L.rep>0?L.rep:bal<=0?0:L.io?net*r/12:bal*pmt(r,Math.max(1,L.yrs||25)),int=net*r;
  const inv=h.use==="inv",rentY=inv?(h.rent.pw||0)*52:0,fee=inv?rentY*(h.rent.fee||0)/100:0,costs=h.rent.costs||0;
  const cash=(rentY-fee-costs)/12-rep;
  return{bal,off,rep,int,rentY,netY:rentY-fee-costs,cash,gross:val&&rentY?rentY/val:null,net:val&&rentY?(rentY-fee-costs)/val:null,lvr:val?bal/val:null,eq:val!=null?val-bal:null};}
-function pfCgt(h,val){if(h.use!=="inv"||!(val>0))return null;const cb=h.buy.p+dutyFull(h.buy.p)+2000,sell=val*.022,gain=val-sell-cb,held=(MS.ad[TL]-pfDay(h.buy.d))>=365;
+function pfCgt(h,val,s){const pr=h.buy.unk?s&&s.p0:h.buy.p;if(h.use!=="inv"||!(val>0)||!(pr>0))return null;const cb=pr+dutyFull(pr)+2000+pfWk(h).reduce((a,w)=>a+w.c,0),sell=val*.022,gain=val-sell-cb,held=(MS.ad[TL]-pfDay(h.buy.d))>=365;
  const rate=B.inc1?marginal(B.inc1):.39,tax=Math.max(0,gain)*(held?.5:1)*rate;return{cb,sell,gain,held,rate,tax,own:!!B.inc1};}
 
 // ---------- rendering ----------
@@ -6393,17 +6429,17 @@ function pfEmpty(){return`<div class="pf-wrap"><div class="pf-empty">
  <div><b>Equity and loans</b><p>Loan balance, rate and repayments give equity, LVR and what you could borrow against.</p></div>
  <div><b>Investments</b><p>Rent, costs, yield, monthly cash flow and a rough capital gains figure.</p></div></div>
  <p class="pf-priv">Saved in this browser only. Nothing is sent to Plotted. Export a file to keep a copy or move it to another device.</p></div></div>`;}
-function pfTotals(list){const t={val:0,lo:0,hi:0,paid:0,bal:0,off:0,rentY:0,netY:0,cash:0,inv:0,invVal:0,n:0};
- for(const h of list){const s=PFS[h.id];if(!s)continue;const m=pfMoney(h,s.now);t.n++;t.val+=s.now;t.lo+=s.lo;t.hi+=s.hi;t.paid+=h.buy.p;t.bal+=m.bal;t.off+=m.off;t.cash+=m.cash;
+function pfTotals(list){const t={val:0,lo:0,hi:0,paid:0,valK:0,unk:0,bal:0,off:0,rentY:0,netY:0,cash:0,inv:0,invVal:0,n:0};
+ for(const h of list){const s=PFS[h.id];if(!s)continue;const m=pfMoney(h,s.now);t.n++;t.val+=s.now;t.lo+=s.lo;t.hi+=s.hi;const pd=pfPaid(h);if(pd!=null){t.paid+=pd;t.valK+=s.now;}else t.unk++;t.bal+=m.bal;t.off+=m.off;t.cash+=m.cash;
   if(h.use==="inv"){t.inv++;t.invVal+=s.now;t.rentY+=m.rentY;t.netY+=m.netY;}}
  t.eq=t.val-t.bal;t.lvr=t.val?t.bal/t.val:null;t.use=Math.max(0,t.val*.8-t.bal);return t;}
-function pfRender(){const el=$("pf");if(!el||view!=="portfolio")return;const L=PF.props,t=pfTotals(L),gain=t.val-t.paid;
+function pfRender(){const el=$("pf");if(!el||view!=="portfolio")return;const L=PF.props,t=pfTotals(L),gain=t.valK-t.paid;
  const demo=L.some(h=>h.demo);
  const tile=(l,v,s,c="")=>`<div class="pf-tile"><span class="l">${l}</span><b class="v num ${c}">${v}</b>${s?`<span class="s">${s}</span>`:""}</div>`;
  el.innerHTML=`<div class="pf-wrap">${pfHead()}
  ${demo?`<div class="pf-demo"><span>This is an example portfolio with made-up purchases.</span><button class="pf-lk" data-pf="clear">Clear it and add your own</button></div>`:""}
  <section class="pf-top"><div class="pf-hero"><span class="l">Estimated value, ${L.length} ${L.length===1?"home":"homes"}</span><b class="num">${money(t.val)}</b>
-  <span class="s">Likely ${money(t.lo)} to ${money(t.hi)} · ${gain>=0?"up":"down"} <b class="${gain>=0?"pos":"neg"}">${dollars(Math.abs(gain))}</b> on the ${money(t.paid)} you paid</span></div>
+  <span class="s">Likely ${money(t.lo)} to ${money(t.hi)}${t.paid?` · ${gain>=0?"up":"down"} <b class="${gain>=0?"pos":"neg"}">${dollars(Math.abs(gain))}</b> on the ${money(t.paid)} you paid${t.unk?` (${t.unk} with the price unknown left out)`:""}${pfWkAny()?", works included":""}`:""}</span></div>
  <div class="pf-tiles">${tile("Equity",money(t.eq),t.bal?`After ${money(t.bal)} of loans`:"No loans entered")}
   ${tile("Loan to value",t.bal?pct(t.lvr,0):"–",t.bal?(t.lvr>.8?"Above 80%":"Usable equity "+money(t.use)):"Add a loan to see it")}
   ${t.inv?tile("Rent a year",money(t.rentY),t.invVal?`Gross yield ${pct(t.rentY/t.invVal,1)}`:""):tile("Change since bought",signed(t.paid?gain/t.paid:null,0),"Across all homes",gain>=0?"pos":"neg")}
@@ -6414,11 +6450,11 @@ function pfRender(){const el=$("pf");if(!el||view!=="portfolio")return;const L=P
  <section class="pf-list"><h3 class="pf-t">Your properties</h3>${L.map(pfCard).join("")}</section>
  <p class="pf-priv">Saved in this browser only, nothing is sent to Plotted. Export a file to keep a copy. A rough guide from public sales records, not a valuation or financial advice.</p></div>`;
  pfChart();pfModal();}
-function pfCard(h){const s=PFS[h.id],m=s?pfMoney(h,s.now):null,g=s?s.now-h.buy.p:null,yrs=s?(MS.ad[TL]-pfDay(h.buy.d))/365.25:0,pa=s&&yrs>=1&&h.buy.p>0?Math.pow(s.now/h.buy.p,1/yrs)-1:null;
- const sub=[title(h.loc),h.uflag?"Unit":"House",h.use==="inv"?"Investment":"Home"].join(" · ")+(s&&s.miss?" · "+(h.works.t==="rebuilt"?"Rebuild":"Renovation")+" not in estimate":"");
+function pfCard(h){const s=PFS[h.id],m=s?pfMoney(h,s.now):null,pd=pfPaid(h),g=s&&pd!=null?s.now-pd:null,yrs=s?(MS.ad[TL]-pfDay(h.buy.d))/365.25:0,pa=g!=null&&yrs>=1&&pd>0&&!pfWk(h).length?Math.pow(s.now/pd,1/yrs)-1:null;
+ const sub=h.chk?"Added from the map · check the purchase details":[title(h.loc),h.uflag?"Unit":"House",h.use==="inv"?"Investment":"Home"].join(" · ");
  const kv=(l,v,c="")=>`<div><span>${l}</span><b class="num ${c}">${v}</b></div>`;
  return`<button class="pf-card" data-open="${h.id}"><i class="pf-bar" style="background:var(--pf${h.c+1})"></i><div class="pf-cm"><b class="pf-cn">${esc(pfName(h))}</b><span class="pf-cs">${esc(sub)}</span></div>
- ${s?`<div class="pf-cv"><b class="num">${money(s.now)}</b><span class="num ${g>=0?"pos":"neg"}">${g>=0?"+":"−"}${money(Math.abs(g)).slice(0)}${pa!=null?` · ${signed(pa,1)} a yr`:""}</span></div>
+ ${s?`<div class="pf-cv"><b class="num">${money(s.now)}</b>${g!=null?`<span class="num ${g>=0?"pos":"neg"}">${g>=0?"+":"−"}${money(Math.abs(g))}${pa!=null?` · ${signed(pa,1)} a yr`:""}</span>`:`<span class="pf-miss">Price paid unknown</span>`}</div>
  <div class="pf-ck">${kv("Loan",m.bal?money(m.bal):"–")}${kv("Equity",money(m.eq))}${kv("LVR",m.bal?pct(m.lvr,0):"–")}${h.use==="inv"?kv("Yield",m.gross?pct(m.gross,1):"–"):kv("Bought",dday(pfDay(h.buy.d)).replace(/^\d+ /,""))}</div>`
  :`<div class="pf-cv"><span class="pf-miss">Add the purchase date and price</span></div>`}<span class="pf-go" aria-hidden="true">›</span></button>`;}
 
@@ -6429,7 +6465,7 @@ function pfChart(){const box=$("pfChart");if(!box)return;const L=PF.props.filter
  let i0=Math.min(...all.map(h=>PFS[h.id].ib));if(PFV.range==="1")i0=Math.max(i0,TL-12);else if(PFV.range==="5")i0=Math.max(i0,TL-60);if(TL-i0<2)i0=Math.max(0,TL-2);
  const W=Math.max(300,box.clientWidth||800),H=W<560?230:300,l=W<560?44:58,r=12,t=14,b=26,cum=[],paid=[];
  for(let i=i0;i<=TL;i++){let c=0;const row=[];for(const h of L){const v=PFS[h.id].v[i]||0;row.push([c,c+v]);c+=v;}cum.push(row);
-  let p=0;for(const h of L)if(PFS[h.id].v[i]!=null)p+=h.buy.p;paid.push(p);}
+  let p=0;for(const h of L)if(PFS[h.id].v[i]!=null&&pfPaid(h)!=null){p+=h.buy.p;for(const w of PFS[h.id].W)if(w.i<=i)p+=w.c;}paid.push(p);}
  const top=Math.max(1,...cum.map(rw=>rw.length?rw[rw.length-1][1]:0),...paid);
  const step=(()=>{const raw=top/4,mg=Math.pow(10,Math.floor(Math.log10(raw)));for(const m of[1,2,2.5,5,10])if(raw<=m*mg)return m*mg;return 10*mg;})(),ymax=Math.ceil(top*1.06/step)*step;
  const N=TL-i0,x=i=>l+(i-i0)/N*(W-l-r),y=v=>t+(1-v/ymax)*(H-t-b);
@@ -6467,44 +6503,70 @@ function pfDrawer(){let d=$("pfDr");const h=PF.props.find(x=>x.id===PFV.open);
  <div class="pf-pf"><button class="pf-lk neg" data-pf="del">Remove this home</button></div></aside>`;
  d.classList.add("on");document.body.classList.add("pf-lock");
  if(T==="value"&&s)pfMini(h,s);}
-const pfF=(lab,f,v,o={})=>`<label class="pf-f${o.w?" w":""}"><span>${lab}</span><input data-f="${f}" ${o.type==="date"?`type="date"`:`type="text" inputmode="decimal"`} value="${v==null?"":esc(o.type==="date"?v:o.money?Number(v).toLocaleString("en-AU"):v)}" placeholder="${o.ph||""}">${o.suf?`<em>${o.suf}</em>`:""}${o.hint?`<small>${o.hint}</small>`:""}</label>`;
-function pfValTab(h,s){if(!s)return`<p class="pf-empty2">Add the purchase date and price under Details to see an estimate.</p>${pfDetTab(h,s)}`;
- const own=h.vmode==="own",later=s.pins.filter(x=>x.t==="Recorded sale").length,w=h.works&&h.works.t?PF_WORKS[h.works.t]:"";
- const how=own&&s.an.own?`Your value of ${dollars(s.an.p)} at ${dday(s.an.d).replace(/^\d+ /,"")}${s.an.i<TL?`, moved with the ${esc(title(h.loc))} median ${pfSeg(h)} price since`:""}. From your purchase to then, the line follows the market's ups and downs and meets your figure.`
-  :`Your purchase of ${dollars(h.buy.p)}${later?` and ${later} later recorded ${later===1?"sale":"sales"}`:""}, moved with the ${esc(title(h.loc))} ${pfSeg(h)} market${s.blend?", blended with Plotted's model value for this home":""}.${s.worksIn?` Includes your ${w}: rebuilt or fully renovated homes typically sell about ${pct(mvNew(),0)} above the model value for the location.`:""}`;
- return`<div class="seg pf-vm" role="group" aria-label="Value from"><button data-vmode="est" aria-pressed="${!own}">Plotted estimate</button><button data-vmode="own" aria-pressed="${own}">My own value</button></div>
- ${own?`<div class="pf-row">${pfF("Your value","val.p",h.val&&h.val.p,{money:1,ph:"e.g. a bank or agent figure"})}${pfF("As at","val.d",h.val&&h.val.d||pfToday(),{type:"date"})}</div>`:""}
- ${s.miss?`<div class="pf-warn"><b>Your ${w} in ${Math.round(h.works.y)} isn't in this figure yet.</b> No sale or value since then includes it, so this is the home as it was. ${own?"Set your value above (as at after the works) to include it.":`<button class="pf-lk" data-vmode="own">Add your own value</button> to include it.`}</div>`:""}
- <div class="pf-est"><span class="l">${own&&s.an.own?"Your value, moved to today":"Estimated value"}</span><b class="num">${money(s.now)}</b><span class="s">Likely ${money(s.lo)} to ${money(s.hi)} · <span class="pf-ev ${s.an.own?"own":s.ev}">${s.an.own?"Your figure":{good:"Good evidence",fair:"Fair evidence",rough:"Rough"}[s.ev]}</span></span>
+const pfF=(lab,f,v,o={})=>`<label class="pf-f${o.w?" w":""}"><span>${lab}</span><input data-f="${f}" type="text" inputmode="${o.int?"numeric":"decimal"}" value="${v==null?"":esc(o.money?Number(v).toLocaleString("en-AU"):v)}" placeholder="${o.ph||""}"${o.int?` maxlength="4"`:""}>${o.suf?`<em>${o.suf}</em>`:""}${o.hint?`<small>${o.hint}</small>`:""}</label>`;
+// A date as a month list and a 4-digit year box (Dan, 3 Dec: the browser's date box took "2022" a digit at a time, settled
+// on the year 22 and rebuilt the form under you). The date is set only once the year is complete and not in the future;
+// no month = the middle of the year.
+const PF_MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const pfDateF=(lab,f,iso,o={})=>{const m=/^(\d{4})-(\d\d)/.exec(iso||""),y=m?m[1]:"",mo=m?+m[2]:0;
+ return`<div class="pf-f${o.w?" w":""}"><span>${lab}</span><div class="pf-dt" data-dt="${f}"><select aria-label="${esc(lab)}: month"><option value="">Month</option>${PF_MON.map((n,i)=>`<option value="${i+1}"${o.nomon||!m||mo!==i+1?"":" selected"}>${n}</option>`).join("")}</select><input type="text" inputmode="numeric" maxlength="4" placeholder="Year" aria-label="${esc(lab)}: year" value="${y}"></div><small class="pf-dth" hidden>Type the full year, like 2022.</small>${o.hint?`<small>${o.hint}</small>`:""}</div>`;};
+// the value a date control holds: an ISO date, null while incomplete
+function pfDtVal(box,prev){const sel=box.querySelector("select"),yi=box.querySelector("input"),y=yi.value.trim(),mo=+sel.value||0,now=new Date();
+ if(!/^\d{4}$/.test(y)||+y<1900||+y>now.getFullYear()||(+y===now.getFullYear()&&mo>now.getMonth()+1))return null;
+ const p=/^(\d{4})-(\d\d)-(\d\d)/.exec(prev||"");if(p&&+p[1]===+y&&(+p[2]===mo||(!mo&&p[3]==="01"&&p[2]==="07")))return prev;   // same month: keep the day from the record
+ return`${y}-${String(mo||7).padStart(2,"0")}-${mo?"15":"01"}`;}
+const pfEvL=s=>`<span class="pf-ev ${s.ev}">${{good:"Good evidence",fair:"Fair evidence",rough:"Rough",own:"Your figure"}[s.ev]}</span>`;
+function pfValTab(h,s){if(!s)return`<p class="pf-empty2">Add when you bought it and the price to see an estimate.</p>${pfDetTab(h,s)}`;
+ const own=s.own,E=s.E,later=s.pins.filter(x=>x.t==="Recorded sale").length,sub=esc(title(h.loc)),seg=pfSeg(h);
+ const start=h.buy.unk?(s.guess?`The line starts from what the home was likely worth when you bought it (about ${dollars(s.p0)}), as you didn't give the price.`:`The line starts from the recorded sale when you bought it.`):`The line starts at your ${dollars(h.buy.p)} purchase${s.W.some(w=>w.c>0)?", adds the works when they finished,":""} and follows the ${sub} ${seg} market to today's figure.`;
+ const how=own?`Your value of ${dollars(s.an.p)} at ${dday(s.an.d).replace(/^\d+ /,"")}${s.an.i<TL?`, moved with the ${sub} median ${seg} price since`:""}. Before that, the line follows the market's ups and downs and meets your figure.`
+  :!E?`No Plotted estimate for this home yet (no recent sale or model value), so this is your purchase${later?` and ${later} later recorded ${later===1?"sale":"sales"}`:""} moved with the ${sub} ${seg} market${s.W.some(w=>w.c>0)?", plus what the works cost":""}.`
+  :({blend:"Plotted's estimate for this home, the same as on the map: its last sale moved with the market, blended with Plotted's price model (land value, land size, building, zoning and location).",
+    model:"Plotted's estimate for this home, the same as on the map: Plotted's price model (land value, land size, building, zoning and location), as its last sale is too old to help.",
+    sale:"Plotted's estimate for this home: its last sale moved with the market.",
+    works:`Plotted's price model for this home${E.prem>.005?`, plus about ${pct(E.prem,0)} for your ${(E.wl.t==="rebuilt"?"rebuild":"renovation")} in ${Math.round(E.wl.y)}: new and fully renovated homes typically sell above the model's value for the location, less so as they age`:`. Your ${(E.wl.t==="rebuilt"?"rebuild":"renovation")} in ${Math.round(E.wl.y)} is old enough that the model's value for the home that's there now covers it`}.`,
+    cost:`This home's last price moved with the market, plus what your works cost${E.noCost?" (add a cost to each one under Details to include it)":""}.`}[E.src])+" "+start;
+ return`<div class="seg pf-vm" role="group" aria-label="Value from"><button data-vmode="est" aria-pressed="${!own}">Plotted estimate</button><button data-vmode="own" aria-pressed="${h.vmode==="own"}">My own value</button></div>
+ ${h.vmode==="own"?`<div class="pf-row">${pfF("Your value","val.p",h.val&&h.val.p,{money:1,ph:"e.g. a bank or agent figure"})}${pfDateF("As at","val.d",h.val&&h.val.d||pfToday())}</div>`:""}
+ <div class="pf-est"><span class="l">${own?"Your value, moved to today":"Estimated value today"}</span><b class="num">${money(s.now)}</b><span class="s">Likely ${money(s.lo)} to ${money(s.hi)} · ${pfEvL(s)}</span>
  <p class="pf-how">${how}</p></div>
  <div class="pf-mini" id="pfMini"></div>
- ${s.anchors.filter(a=>a.k.startsWith("sale")).length?`<h4 class="pf-t4">Recorded sales of this home</h4><div class="pf-anc">${s.anchors.filter(a=>a.k.startsWith("sale")).reverse().map(x=>`<div class="pf-ar2"><span><b>${x.t.replace("Recorded sale","Sold")}</b><small>${dday(x.d)}</small></span><b class="num">${dollars(x.p)}</b></div>`).join("")}</div>`:""}
- <h4 class="pf-t4">Since you bought</h4>${pfWorksF(h)}`;}
-const pfWorksF=h=>`<div class="pf-row"><div class="pf-f"><span>Works</span><div class="seg">${[["","Nothing major"],["reno","Renovated"],["rebuilt","Rebuilt"]].map(([k,l])=>`<button data-works="${k}" aria-pressed="${(h.works&&h.works.t||"")===k}">${l}</button>`).join("")}</div></div>${h.works&&h.works.t?pfF("Year finished","works.y",h.works.y,{ph:String(new Date().getFullYear())}):""}</div>`;
-function pfMoneyTab(h,s){const m=pfMoney(h,s&&s.now),inv=h.use==="inv",c=pfCgt(h,s&&s.now),L=h.loan;
+ ${s.anchors.filter(a=>a.k.startsWith("sale")).length?`<h4 class="pf-t4">Recorded sales of this home</h4><div class="pf-anc">${s.anchors.filter(a=>a.k.startsWith("sale")).reverse().map(x=>`<div class="pf-ar2"><span><b>${x.t.replace("Recorded sale","Sold")}</b><small>${dday(x.d)}</small></span><b class="num">${dollars(x.p)}</b></div>`).join("")}</div>`:""}`;}
+// Renovations and changes: a list, each a type, the year it finished and roughly what it cost
+const pfWkRow=(w,k)=>`<div class="pf-wk"><div class="pf-row"><div class="pf-f w"><span>What was done</span><div class="seg">${[["reno","Renovated"],["rebuilt","Rebuilt"]].map(([t,l])=>`<button data-wkt="${k}:${t}" aria-pressed="${w.t===t}">${l}</button>`).join("")}</div></div></div>
+ <div class="pf-row">${pfF("Year finished","wk."+k+".y",w.y,{int:1,ph:String(new Date().getFullYear()-2)})}${pfF("Roughly what it cost","wk."+k+".c",w.c,{money:1,ph:"Not sure? Leave it blank"})}</div>
+ <p class="pf-sm"><button class="pf-lk neg" data-wkdel="${k}">Remove</button></p></div>`;
+const pfWorksF=h=>`${(h.wk||[]).map(pfWkRow).join("")}<p class="pf-sm"><button class="pf-lk" data-pf="wkadd">+ Add a renovation or rebuild</button></p>`;
+const pfLoanX=L=>!(L.bal>0);
+function pfMoneyTab(h,s){const m=pfMoney(h,s&&s.now),inv=h.use==="inv",c=pfCgt(h,s&&s.now,s),L=h.loan;
  const sug=pfRentSug(h);
  return`<div class="seg pf-use" role="group" aria-label="Use"><button data-use="home" aria-pressed="${!inv}">Home I live in</button><button data-use="inv" aria-pressed="${inv}">Investment</button></div>
- <h4 class="pf-t4">Loan</h4><div class="pf-row">${pfF("Balance owing","loan.bal",L.bal,{money:1,ph:"0"})}${pfF("Interest rate","loan.rate",L.rate,{suf:"%"})}</div>
- <div class="pf-row"><div class="pf-f"><span>Repayments</span><div class="seg"><button data-io="0" aria-pressed="${!L.io}">P&amp;I</button><button data-io="1" aria-pressed="${!!L.io}">Interest only</button></div></div>${L.io?"":pfF("Years left","loan.yrs",L.yrs)}</div>
- <div class="pf-row">${pfF("Offset balance","loan.off",L.off,{money:1,ph:"0"})}${pfF("Repayment a month","loan.rep",L.rep,{money:1,ph:m.rep?Math.round(m.rep).toLocaleString("en-AU"):"",hint:L.rep?"Your figure":"Worked out; type your own to override"})}</div>
- ${inv?`<h4 class="pf-t4">Rent and costs</h4><div class="pf-row">${pfF("Rent a week","rent.pw",h.rent.pw,{money:1,ph:sug?String(sug.v):""})}${pfF("Agent fee","rent.fee",h.rent.fee,{suf:"%"})}</div>
- ${sug?`<p class="pf-sm">Typical new lease for ${sug.lab}: <b>${dollars(sug.v)} a week</b> (middle half ${dollars(sug.lo)} to ${dollars(sug.hi)}). ${h.rent.pw?"":`<button class="pf-lk" data-pf="usesug">Use it</button>`}</p>`:""}
- <div class="pf-row">${pfF("Other costs a year","rent.costs",h.rent.costs,{money:1,ph:"0",hint:"Strata, council rates, insurance, repairs"})}</div>`:""}
+ <h4 class="pf-t4">Loan</h4><div class="pf-row">${pfF("Loan still owing","loan.bal",L.bal,{money:1,ph:"0",hint:"Leave at 0 if it's paid off"})}</div>
+ <div class="pf-loanx"${pfLoanX(L)?" hidden":""}><div class="pf-row">${pfF("Interest rate","loan.rate",L.rate,{suf:"%"})}<div class="pf-f"><span>Repayments</span><div class="seg"><button data-io="0" aria-pressed="${!L.io}">Principal and interest</button><button data-io="1" aria-pressed="${!!L.io}">Interest only</button></div></div></div>
+ <div class="pf-row">${L.io?"":pfF("Years left","loan.yrs",L.yrs)}${pfF("Offset balance","loan.off",L.off,{money:1,ph:"0"})}</div>
+ <div class="pf-row">${pfF("Repayment a month","loan.rep",L.rep,{money:1,ph:m.rep?Math.round(m.rep).toLocaleString("en-AU"):"",hint:L.rep?"Your figure":"Worked out for you; type your own to change it"})}</div></div>
+ ${inv?`<h4 class="pf-t4">Rent and costs</h4>${pfRentF(h,sug)}
+ <div class="pf-row">${pfF("Agent fee","rent.fee",h.rent.fee,{suf:"%"})}${pfF("Other costs a year","rent.costs",h.rent.costs,{money:1,ph:"0",hint:"Strata, council rates, insurance, repairs"})}</div>`:""}
  <div class="pf-sum">${[["Equity",money(m.eq)],["Loan to value",m.bal?pct(m.lvr,0):"–"],["Interest a year",m.bal?dollars(m.int):"–"],
   ...(inv?[["Gross yield",m.gross?pct(m.gross,1):"–"],["Net yield",m.net!=null?pct(m.net,1):"–"]]:[]),["Cash flow a month",(m.cash>=0?"+":"−")+dollars(Math.abs(m.cash)).replace("−","")]].map(([l,v])=>`<div><span>${l}</span><b class="num">${v}</b></div>`).join("")}</div>
- ${inv&&c?`<div class="pf-cgt"><span class="l">Rough capital gains tax if sold today</span><b class="num">${dollars(c.tax)}</b><p class="pf-sm">${c.gain>0?`Gain of ${dollars(c.gain)} after selling costs (about ${dollars(c.sell)}) on a cost base of ${dollars(c.cb)} (price, stamp duty, legal costs)${c.held?", halved for holding over a year":""}, taxed at ${pct(c.rate,0)}${c.own?" from your income in Your budget":" (set your income in Your budget for your own rate)"}.`:`No gain once selling costs (about ${dollars(c.sell)}) and the cost base of ${dollars(c.cb)} (price, stamp duty, legal costs) are taken off: a loss of ${dollars(-c.gain)} you could carry forward against future gains.`} Current rules; the changes from 1 July 2027 aren't included. Not tax advice.</p></div>`:""}
+ ${inv&&c?`<div class="pf-cgt"><span class="l">Rough capital gains tax if sold today</span><b class="num">${dollars(c.tax)}</b><p class="pf-sm">${c.gain>0?`Gain of ${dollars(c.gain)} after selling costs (about ${dollars(c.sell)}) on a cost base of ${dollars(c.cb)} (price, stamp duty, legal costs${pfWk(h).some(w=>w.c)?", works":""})${c.held?", halved for holding over a year":""}, taxed at ${pct(c.rate,0)}${c.own?" from your income in Your budget":" (set your income in Your budget for your own rate)"}.`:`No gain once selling costs (about ${dollars(c.sell)}) and the cost base of ${dollars(c.cb)} (price, stamp duty, legal costs) are taken off: a loss of ${dollars(-c.gain)} you could carry forward against future gains.`}${h.buy.unk?" The price paid is Plotted's guess, as you didn't give it.":""} Current rules; the changes from 1 July 2027 aren't included. Not tax advice.</p></div>`:""}
  ${!inv?`<p class="pf-sm">A home you live in is usually free of capital gains tax.</p>`:""}`;}
+const pfRentF=(h,sug)=>`<div class="pf-row">${pfF("Rent a week","rent.pw",h.rent.pw,{money:1,ph:sug?String(sug.v):""})}</div>
+ ${sug?`<p class="pf-sm">Typical new lease for ${sug.lab}: <b>${dollars(sug.v)} a week</b> (middle half ${dollars(sug.lo)} to ${dollars(sug.hi)}). ${h.rent.pw?"":`<button class="pf-lk" data-pf="usesug">Use it</button>`}</p>`:""}`;
 function pfRentSug(h){const R=window.RB&&window.RB.r,pc=pfPc(h);if(!R||!pc)return null;const b=Math.min(4,h.det.beds||(h.uflag?2:3)),k=`${pc}|${pfSeg(h)}|${b}`,r=R[k];
  if(!r||r[0]<6)return null;return{v:r[2],lo:r[1],hi:r[3],lab:`${b}${b===4?"+":""} bedroom ${pfSeg(h)}s in postcode ${pc}${h.det.beds?"":" (set bedrooms under Details)"}`};}
+// the purchase: when, and the price or "I don't know"
+const pfBuyF=(h,last)=>`<div class="pf-row">${pfDateF("When you bought it","buy.d",h.buy.d)}${h.buy.unk?`<div class="pf-f"><span>Price paid</span><p class="pf-unk">Not known. Plotted will work out what it was likely worth then. <button class="pf-lk" data-unk="0">I know the price</button></p></div>`
+ :`<label class="pf-f"><span>Price paid</span><input data-f="buy.p" type="text" inputmode="decimal" value="${h.buy.p==null?"":Number(h.buy.p).toLocaleString("en-AU")}" placeholder="e.g. 850,000"><small><button class="pf-lk" data-unk="1">I don't know the price</button></small></label>`}</div>
+ ${last&&!(h.buy.p===last[2]&&pfDay(h.buy.d)===last[0])?`<p class="pf-sm">Last recorded sale: ${dollars(last[2])} in ${dday(last[0]).replace(/^\d+ /,"")}. <button class="pf-lk" data-pf="uselast">Use it</button></p>`:""}`;
 function pfDetTab(h,s){const d=h.det,rec=pfRec(h),last=rec?rec[7].filter(x=>!x[3]).slice(-1)[0]:null;
- return`<h4 class="pf-t4">Purchase</h4><div class="pf-row">${pfF("Bought on","buy.d",h.buy.d,{type:"date"})}${pfF("Price paid","buy.p",h.buy.p,{money:1})}</div>
- ${last&&!(h.buy.p>0)?`<p class="pf-sm">Last recorded sale: ${dollars(last[2])} on ${dday(last[0])}. <button class="pf-lk" data-pf="uselast">Use it</button></p>`:""}
+ return`<h4 class="pf-t4">Purchase</h4>${pfBuyF(h,last)}
  <div class="pf-row"><div class="pf-f"><span>Type</span><div class="seg"><button data-ut="0" aria-pressed="${!h.uflag}">House</button><button data-ut="1" aria-pressed="${h.uflag}">Unit or apartment</button></div></div></div>
- <h4 class="pf-t4">Since you bought</h4>${pfWorksF(h)}
+ <h4 class="pf-t4">Renovations and changes</h4>${pfWorksF(h)}
  <h4 class="pf-t4">The home</h4><div class="pf-row three">${pfF("Bedrooms","det.beds",d.beds)}${pfF("Bathrooms","det.baths",d.baths)}${pfF("Car spaces","det.cars",d.cars)}</div>
  <div class="pf-row">${pfF(h.uflag?"Lot size":"Land size","det.land",d.land!=null?d.land:rec&&rec[6]?rec[6]:"",{suf:"m²"})}${pfF("Distance to the beach or water","det.beach",d.beach,{suf:"m"})}</div>
  <div class="pf-row"><div class="pf-f w"><span>Views</span><div class="seg">${[["","None"],["part","Glimpse"],["water","Water view"],["elev","Elevated, district"]].map(([k,l])=>`<button data-view="${k}" aria-pressed="${d.view===k}">${l}</button>`).join("")}</div></div></div>
- <p class="pf-sm">The estimate starts from this home's own price, which already reflects its views, position and size. These details set the suggested rent and will feed a finer estimate later.</p>`;}
+ <p class="pf-sm">Bedrooms set the suggested rent. These details will feed a finer estimate later.</p>`;}
 // this home alone: value line from the purchase month, recorded sales as dots
 function pfMini(h,s){const box=$("pfMini");if(!box)return;const W=Math.max(280,box.clientWidth||440),H=150,l=8,r=8,t=12,b=20,i0=s.ib,N=Math.max(2,TL-i0);
  const vs=s.v.slice(i0).filter(v=>v!=null),rec=pfRec(h),dots=(rec?rec[7].filter(x=>!x[3]):[]).filter(x=>pfMi(x[0])>=i0),lo=Math.min(...vs,s.lo,...dots.map(x=>x[2]),...s.pins.map(z=>z.p))*.97,hi=Math.max(...vs,s.hi,...dots.map(x=>x[2]),...s.pins.map(z=>z.p))*1.03;
@@ -6512,7 +6574,7 @@ function pfMini(h,s){const box=$("pfMini");if(!box)return;const W=Math.max(280,b
  const yl=W-r-70;
  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><path d="${d}" fill="none" style="stroke:var(--pf${h.c+1})" stroke-width="2"/>
  ${dots.map(z=>`<circle cx="${x(pfMi(z[0]))}" cy="${y(z[2])}" r="4.5" class="pf-dot"><title>Sold ${dollars(z[2])}, ${dday(z[0])}</title></circle>`).join("")}
- ${s.wd!=null&&pfMi(s.wd)>=i0?`<line x1="${x(pfMi(s.wd))}" x2="${x(pfMi(s.wd))}" y1="${t}" y2="${H-b}" class="pf-wl"/><text x="${x(pfMi(s.wd))+4}" y="${t+9}" class="pf-ax">${h.works.t==="rebuilt"?"Rebuilt":"Renovated"}</text>`:""}
+ ${s.W.filter(w=>w.i>=i0).map(w=>`<line x1="${x(w.i)}" x2="${x(w.i)}" y1="${t}" y2="${H-b}" class="pf-wl"/><text x="${x(w.i)+4}" y="${t+9}" class="pf-ax">${w.t==="rebuilt"?"Rebuilt":"Renovated"}</text>`).join("")}
  ${s.pins.filter(z=>z.own).map(z=>`<circle cx="${x(z.i)}" cy="${y(z.p)}" r="4.5" class="pf-dot own"><title>Your value ${dollars(z.p)}</title></circle>`).join("")}
  <line x1="${yl}" x2="${yl}" y1="${y(s.hi)}" y2="${y(s.lo)}" style="stroke:var(--pf${h.c+1})" stroke-width="6" stroke-linecap="round" opacity=".25"/><circle cx="${yl}" cy="${y(s.now)}" r="4.5" style="fill:var(--pf${h.c+1})" class="pf-end"/>
  <text x="${yl+12}" y="${y(s.now)+4}" class="pf-ax pf-ink">${money(s.now)}</text>${y(s.now)-y(s.hi)>=12?`<text x="${yl+12}" y="${y(s.hi)+4}" class="pf-ax">${money(s.hi)}</text><text x="${yl+12}" y="${y(s.lo)+4}" class="pf-ax">${money(s.lo)}</text>`:""}
@@ -6524,16 +6586,22 @@ function pfModal(){let m=$("pfAdd");const A=PFV.add;if(!A){if(m)m.remove();retur
  const step1=`<label class="pf-f w"><span>Address or suburb</span><input id="pfQ" autocomplete="off" placeholder="e.g. 12 Smith St, Newtown" value="${esc(A.q||"")}"></label><ul class="pf-sug" id="pfSug">${(A.sugg||[]).map((x,i)=>`<li><button data-sg="${i}">${x.type==="sub"?`${esc(title(x.loc))}<span>suburb</span>`:`${x.unit?esc(x.unit)+"/":""}${x.num?esc(x.num)+" ":""}${esc(x.st)}, ${esc(title(x.loc))}${x.num?"":"<span>add the number</span>"}`}</button></li>`).join("")}</ul>
   ${A.pick?`<div class="pf-pick"><p class="pf-sm">${A.pick.length} homes at this number. Which one?</p>${A.pick.slice(0,80).map((p,i)=>`<button data-pk="${i}">${p[2]?esc(p[2])+"/":""}${esc(p[1])} ${esc(A.R.st[p[0]])}<span>${p[5]===1?"unit":"house"} · ${p[7].length} ${p[7].length===1?"sale":"sales"}, last ${money(p[7][p[7].length-1][2])} in ${dday(p[7][p[7].length-1][0]).slice(-4)}</span></button>`).join("")}</div>`:""}
   <p class="pf-sm">Pick a suburb if the home has no recorded sale (a new build) or you'd rather not give the street.</p>`;
- const h=A.h,step2=h?`<div class="pf-found"><b>${esc(pfName(h))}</b><span>${esc(title(h.loc))}${A.rec?` · ${A.rec[7].length} recorded ${A.rec[7].length===1?"sale":"sales"}`:h.st?" · no recorded sale at this address":" · suburb only"}</span><button class="pf-lk" data-pf="back">Change</button></div>
-  <div class="pf-row"><div class="pf-f"><span>Type</span><div class="seg"><button data-ut="0" aria-pressed="${!h.uflag}">House</button><button data-ut="1" aria-pressed="${h.uflag}">Unit</button></div></div>
-  <div class="pf-f"><span>Use</span><div class="seg"><button data-use="home" aria-pressed="${h.use==="home"}">Home I live in</button><button data-use="inv" aria-pressed="${h.use==="inv"}">Investment</button></div></div></div>
-  <div class="pf-row">${pfF("Bought on","buy.d",h.buy.d,{type:"date"})}${pfF("Price paid","buy.p",h.buy.p,{money:1})}</div>
-  ${A.rec&&A.last?`<p class="pf-sm">Last recorded sale: ${dollars(A.last[2])} on ${dday(A.last[0])}. ${h.buy.p===A.last[2]?"Filled in above.":`<button class="pf-lk" data-pf="uselast">Use it</button>`}</p>`:""}
-  ${pfWorksF(h)}
-  <div class="pf-row">${pfF("Loan remaining","loan.bal",h.loan.bal,{money:1,ph:"0"})}${pfF("Interest rate","loan.rate",h.loan.rate,{suf:"%"})}</div>
-  <div class="pf-row">${pfF("Name (optional)","name",h.name,{ph:"e.g. The flat"})}</div>
-  <p class="pf-ctas"><button class="pf-btn pri" data-pf="save" ${pfDay(h.buy.d)!=null&&h.buy.p>0?"":"disabled"}>Add to portfolio</button><button class="pf-btn" data-pf="cancel">Cancel</button></p>`:"";
- m.innerHTML=`<div class="pf-scrim" data-pf="cancel"></div><div class="pf-modal" role="dialog" aria-label="Add a property"><div class="pf-ph"><div><p class="pf-kick">Add a property</p><h3>${h?"The purchase":"Where is it?"}</h3></div><button class="pf-x" data-pf="cancel" aria-label="Close">×</button></div>${h?step2:step1}</div>`;
+ const h=A.h,st=A.step||1,inv=h&&h.use==="inv",okBuy=h&&pfDay(h.buy.d)!=null&&(h.buy.p>0||h.buy.unk);
+ const found=h?`<div class="pf-found"><b>${esc(pfName(h))}</b><span>${esc(title(h.loc))}${A.rec?` · ${A.rec[7].length} recorded ${A.rec[7].length===1?"sale":"sales"}`:h.st?" · no recorded sale since 1990":" · suburb only"}</span><button class="pf-lk" data-pf="back">Change</button></div>`:"";
+ const nav=(next,lab,ok=true)=>`<p class="pf-ctas"><button class="pf-btn pri" data-pf="${next}"${ok?"":" disabled"}>${lab}</button>${st>1?`<button class="pf-btn" data-pf="prev">Back</button>`:`<button class="pf-btn" data-pf="cancel">Cancel</button>`}</p>`;
+ // Three short steps (Dan, 3 Dec): the purchase; renovations or a rebuild; loan, and rent if it's an investment
+ const step2=!h?"":st===1?`${found}${A.rec?"":`<div class="pf-row"><div class="pf-f"><span>Type</span><div class="seg"><button data-ut="0" aria-pressed="${!h.uflag}">House</button><button data-ut="1" aria-pressed="${h.uflag}">Unit</button></div></div></div>`}
+  ${A.last&&!(h.buy.p===A.last[2]&&pfDay(h.buy.d)===A.last[0])?`<div class="pf-q"><span>Did you buy it in ${dday(A.last[0]).replace(/^\d+ /,"")} for ${dollars(A.last[2])}?</span><button class="pf-btn" data-pf="uselast">Yes, that's it</button></div>`:""}
+  ${pfBuyF(h,null)}${nav("next","Next",okBuy)}`
+ :st===2?`<p class="pf-sm pf-lead">Have you renovated or rebuilt since you bought it? It's fine to skip this.</p>
+  ${(h.wk||[]).length?pfWorksF(h):`<div class="seg pf-wq">${[["","No"],["reno","Renovated"],["rebuilt","Rebuilt"]].map(([k,l])=>`<button data-wkfirst="${k}" aria-pressed="${!k}">${l}</button>`).join("")}</div>`}${nav("next","Next")}`
+ :`<div class="pf-row"><div class="pf-f w"><span>Is it your home or an investment?</span><div class="seg"><button data-use="home" aria-pressed="${!inv}">Home I live in</button><button data-use="inv" aria-pressed="${inv}">Investment</button></div></div></div>
+  <div class="pf-row">${pfF("Loan still owing","loan.bal",h.loan.bal,{money:1,ph:"0",hint:"Leave at 0 if there's no loan"})}</div>
+  <div class="pf-loanx"${pfLoanX(h.loan)?" hidden":""}><div class="pf-row">${pfF("Interest rate","loan.rate",h.loan.rate,{suf:"%"})}${pfF("Years left","loan.yrs",h.loan.yrs)}</div></div>
+  ${inv?pfRentF(h,pfRentSug(h)):""}
+  <p class="pf-sm">You can add an offset, repayments and costs later.</p>${nav("save","Add to portfolio")}`;
+ const heads=["Where is it?","When did you buy it?","Renovations or rebuild","Loan"+(inv?" and rent":"")];
+ m.innerHTML=`<div class="pf-scrim" data-pf="cancel"></div><div class="pf-modal" role="dialog" aria-label="Add a property"><div class="pf-ph"><div><p class="pf-kick">Add a property${h?` · step ${st} of 3`:""}</p><h3>${heads[h?st:0]}</h3></div><button class="pf-x" data-pf="cancel" aria-label="Close">×</button></div>${h?step2:step1}</div>`;
  document.body.classList.add("pf-lock");
  if(!h){const q=$("pfQ");q.focus();q.setSelectionRange(q.value.length,q.value.length);}}
 async function pfPickSugg(x){const A=PFV.add,h=pfNew();h.loc=x.loc;
@@ -6543,9 +6611,9 @@ async function pfPickSugg(x){const A=PFV.add,h=pfNew();h.loc=x.loc;
    let c=R.p.filter(p=>sis.has(p[0])&&String(p[1]).toUpperCase()===String(x.num).toUpperCase());if(x.unit)c=c.filter(p=>uNorm(p[2])===uNorm(x.unit));
    if(c.length>1){A.pick=c;A.R=R;A.base=h;pfModal();return;}if(c.length===1)return pfPickRec(h,c[0],R);}
   else if(!x.num){A.q=`${x.st}, ${title(x.loc)}`;A.sugg=[];pfModal();const q=$("pfQ");q.value="";q.placeholder=`Add the number: e.g. 12 ${x.st}`;return;}}
- h.uflag=false;A.h=h;A.rec=null;pfModal();}
+ h.uflag=false;A.h=h;A.step=1;A.rec=null;A.last=null;pfModal();}
 function pfPickRec(h,p,R){const A=PFV.add;h.st=R.st[p[0]];h.num=p[1];h.unit=p[2]||"";h.uflag=p[5]===1;if(p[6])h.det.land=p[6];
- const last=p[7].filter(x=>!x[3]).slice(-1)[0]||null;A.rec=p;A.last=last;const lx=p[7][p[7].length-1];h.rk=[lx[0],lx[2]];if(last){h.buy.d=pfIso(last[0]);h.buy.p=last[2];}A.h=h;A.pick=null;pfModal();}
+ const last=p[7].filter(x=>!x[3]).slice(-1)[0]||null;A.rec=p;A.last=last;const lx=p[7][p[7].length-1];h.rk=[lx[0],lx[2]];A.h=h;A.step=1;A.pick=null;pfModal();}
 function pfDemo(){const mk=(loc,uflag,use,d,p,o={})=>{const h=pfNew();Object.assign(h,{loc,uflag,use,demo:true,buy:{d,p},...o});PF.props.push(h);return h;};
  const okL=l=>byKey[l+"|house"]||byKey[l+"|unit"];const a=okL("NEWTOWN")?"NEWTOWN":Object.keys(bbox)[0],b=okL("BONDI")?"BONDI":a,c=okL("WOLLONGONG")?"WOLLONGONG":a;
  mk(a,false,"home","2016-03-12",1150000,{name:"Our place",loan:{bal:620000,rate:6.1,io:false,yrs:19,off:45000,rep:null}});
@@ -6554,12 +6622,17 @@ function pfDemo(){const mk=(loc,uflag,use,d,p,o={})=>{const h=pfNew();Object.ass
  pfSave();pfUI();}
 
 // ---------- events ----------
-const pfSet=(h,f,raw)=>{const[a,b]=f.split(".");const isD=/\.d$/.test(f);let v=isD?raw:f==="name"?raw.trim():pfNum(raw);
- if(a==="val"){h.val=h.val||{d:"",p:null};h.val[b]=v;if(!(h.val.p>0)&&!h.val.d)h.val=null;}else if(a==="works"){h.works=h.works||{t:"",y:null};h.works[b]=v;}else if(b)h[a][b]=v;else h[a]=v;
-};
+const pfSet=(h,f,raw)=>{const[a,b,c]=f.split(".");let v=f==="name"?raw.trim():pfNum(raw);
+ if(a==="wk"){const w=h.wk[+b];if(w)w[c]=c==="y"?(v>=1900&&v<=new Date().getFullYear()?Math.round(v):null):v;return;}
+ if(a==="buy")h.chk=false;
+ if(a==="val"){h.val=h.val||{d:"",p:null};h.val[b]=v;if(!(h.val.p>0)&&!h.val.d)h.val=null;}else if(b)h[a][b]=v;else h[a]=v;};
+const pfSetD=(h,f,v)=>{const[a,b]=f.split(".");if(a==="val"){h.val=h.val||{d:"",p:null};h.val.d=v;}else{h[a][b]=v;h.chk=false;}};
 function pfRefresh(h,soft){PFS[h.id]=pfCalc(h);pfSave();if(soft)return;const scroll=document.querySelector(".pf-body")&&document.querySelector(".pf-body").scrollTop;pfDrawer();const b=document.querySelector(".pf-body");if(b&&scroll)b.scrollTop=scroll;pfRender();}
+const pfReAdd=()=>{const b=document.querySelector("#pfAdd .pf-modal"),y=b&&b.scrollTop;pfModal();const n=document.querySelector("#pfAdd .pf-modal");if(n&&y)n.scrollTop=y;};
+const pfOkBuy=h=>pfDay(h.buy.d)!=null&&(h.buy.p>0||h.buy.unk);
 document.addEventListener("click",e=>{if(view!=="portfolio")return;const t=e.target.closest("button,[data-pf],input[type=radio]");if(!t)return;
  const H=()=>PF.props.find(x=>x.id===PFV.open),A=PFV.add,ah=A&&A.h,cur=ah||H();const k=t.dataset.pf;
+ const redo=()=>{if(ah)pfReAdd();else pfRefresh(cur);};
  if(k==="add"){PFV.add={q:"",sugg:[]};PFV.menu=false;pfModal();return;}
  if(k==="demo"){pfDemo();return;}
  if(k==="menu"){PFV.menu=!PFV.menu;pfUI();return;}
@@ -6568,37 +6641,53 @@ document.addEventListener("click",e=>{if(view!=="portfolio")return;const t=e.tar
  if(k==="close"){PFV.open=null;pfDrawer();return;}
  if(k==="cancel"){PFV.add=null;document.body.classList.remove("pf-lock");pfModal();return;}
  if(k==="back"){PFV.add={q:"",sugg:[]};pfModal();return;}
- if(k==="save"&&ah){PF.props.push(ah);pfSave();PFV.add=null;document.body.classList.remove("pf-lock");pfModal();pfUI();return;}
+ if(k==="next"&&ah){if(A.step===1&&!pfOkBuy(ah))return;A.step=(A.step||1)+1;if(A.step===3&&ah.use==="inv")ckRents().then(()=>PFV.add===A&&pfReAdd());pfModal();return;}
+ if(k==="prev"&&ah){A.step=Math.max(1,(A.step||1)-1);pfModal();return;}
+ if(k==="save"&&ah){ah.wk=(ah.wk||[]).filter(w=>w.t);PF.props.push(ah);pfSave();PFV.add=null;document.body.classList.remove("pf-lock");pfModal();pfUI();return;}
  if(k==="del"){const h=H();if(h&&confirm(`Remove ${pfName(h)} from your portfolio?`)){PF.props=PF.props.filter(x=>x!==h);pfSave();PFV.open=null;pfDrawer();pfUI();}return;}
- if(k==="uselast"&&cur){const rec=A&&A.rec||pfRec(cur),last=rec&&rec[7].filter(x=>!x[3]).slice(-1)[0];if(last){cur.buy.d=pfIso(last[0]);cur.buy.p=last[2];}if(ah)pfModal();else pfRefresh(cur);return;}
- if(k==="usesug"&&cur){const s=pfRentSug(cur);if(s){cur.rent.pw=s.v;pfRefresh(cur);}return;}
+ if(k==="uselast"&&cur){const rec=A&&A.rec||pfRec(cur),last=rec&&rec[7].filter(x=>!x[3]).slice(-1)[0];if(last){cur.buy.d=pfIso(last[0]);cur.buy.p=last[2];cur.buy.unk=false;cur.chk=false;}redo();return;}
+ if(k==="usesug"&&cur){const s=pfRentSug(cur);if(s){cur.rent.pw=s.v;redo();}return;}
+ if(k==="wkadd"&&cur){cur.wk=cur.wk||[];cur.wk.push({t:"reno",y:null,c:null});redo();return;}
  if(t.dataset.sg!=null&&A){pfPickSugg(A.sugg[+t.dataset.sg]);return;}
  if(t.dataset.pk!=null&&A){pfPickRec(A.base,A.pick[+t.dataset.pk],A.R);return;}
- if(t.dataset.open){PFV.open=t.dataset.open;PFV.tab=PFS[t.dataset.open]?"value":"det";pfDrawer();return;}
+ if(t.dataset.open){const h=PF.props.find(x=>x.id===t.dataset.open);PFV.open=t.dataset.open;PFV.tab=PFS[t.dataset.open]&&!(h&&h.chk)?"value":"det";pfDrawer();return;}
  if(t.dataset.tab2){PFV.tab=t.dataset.tab2;pfDrawer();return;}
  if(t.dataset.hide){PFV.hide[t.dataset.hide]=!PFV.hide[t.dataset.hide];pfRender();return;}
  if(t.dataset.rng){PFV.range=t.dataset.rng;pfRender();return;}
  if(!cur)return;
- if(t.dataset.ut!=null){cur.uflag=t.dataset.ut==="1";if(ah)pfModal();else pfRefresh(cur);return;}
- if(t.dataset.use){cur.use=t.dataset.use;if(ah)pfModal();else{pfRefresh(cur);if(cur.use==="inv")ckRents().then(()=>pfDrawer());}return;}
+ if(t.dataset.unk!=null){cur.buy.unk=t.dataset.unk==="1";if(cur.buy.unk)cur.buy.p=null;cur.chk=false;redo();if(!cur.buy.unk)setTimeout(()=>{const i=document.querySelector('[data-f="buy.p"]');i&&i.focus();},30);return;}
+ if(t.dataset.wkfirst!=null){cur.wk=t.dataset.wkfirst?[{t:t.dataset.wkfirst,y:null,c:null}]:[];if(!t.dataset.wkfirst){A.step=3;pfModal();}else pfReAdd();return;}
+ if(t.dataset.wkt){const[i,ty]=t.dataset.wkt.split(":");if(cur.wk[+i])cur.wk[+i].t=ty;redo();return;}
+ if(t.dataset.wkdel!=null){cur.wk.splice(+t.dataset.wkdel,1);redo();return;}
+ if(t.dataset.ut!=null){cur.uflag=t.dataset.ut==="1";redo();return;}
+ if(t.dataset.use){cur.use=t.dataset.use;if(ah){pfReAdd();if(cur.use==="inv")ckRents().then(()=>PFV.add===A&&pfReAdd());}else{pfRefresh(cur);if(cur.use==="inv")ckRents().then(()=>pfDrawer());}return;}
  if(t.dataset.io!=null){cur.loan.io=t.dataset.io==="1";pfRefresh(cur);return;}
  if(t.dataset.view!=null){cur.det.view=t.dataset.view;pfRefresh(cur);return;}
- if(t.dataset.works!=null){cur.works=cur.works||{t:"",y:null};cur.works.t=t.dataset.works;if(ah)pfModal();else pfRefresh(cur);return;}
  if(t.dataset.vmode){cur.vmode=t.dataset.vmode;if(cur.vmode==="own"){cur.val=cur.val||{d:pfToday(),p:null};if(!cur.val.d)cur.val.d=pfToday();}pfRefresh(cur);if(cur.vmode==="own")setTimeout(()=>{const i=document.querySelector('[data-f="val.p"]');i&&i.focus();},30);return;}});
 let pfQT=0,pfQS=0;
+// a month or year typed in a date control: set the date once the year is whole, never rebuild the form while typing
+function pfDtInput(box,final){const A=PFV.add,cur=A&&A.h||PF.props.find(x=>x.id===PFV.open);if(!cur)return;const f=box.dataset.dt,[a,b]=f.split(".");
+ const prev=a==="val"?cur.val&&cur.val.d:cur[a][b],v=pfDtVal(box,prev),yi=box.querySelector("input"),hint=box.parentNode.querySelector(".pf-dth");
+ if(hint)hint.hidden=v!=null||!yi.value||(!final&&yi.value.length<4);
+ if(v==null)return;pfSetD(cur,f,v);
+ if(A&&A.h){const nx=document.querySelector('#pfAdd [data-pf="next"]');if(nx&&A.step===1)nx.disabled=!pfOkBuy(cur);return;}
+ if(final)pfRefresh(cur);else{clearTimeout(box._pf);box._pf=setTimeout(()=>{pfRefresh(cur,true);pfLive(cur);},250);}}
 document.addEventListener("input",e=>{const t=e.target;if(view!=="portfolio")return;
  if(t.id==="pfQ"){const A=PFV.add;A.q=t.value;clearTimeout(pfQT);pfQT=setTimeout(async()=>{const my=++pfQS,r=await suggest(t.value,{loose:true});if(my!==pfQS||!PFV.add)return;A.sugg=r;A.pick=null;
   const ul=$("pfSug");if(ul)ul.innerHTML=r.map((x,i)=>`<li><button data-sg="${i}">${x.type==="sub"?`${esc(title(x.loc))}<span>suburb</span>`:`${x.unit?esc(x.unit)+"/":""}${x.num?esc(x.num)+" ":""}${esc(x.st)}, ${esc(title(x.loc))}${x.num?"":"<span>add the number</span>"}`}</button></li>`).join("");},140);return;}
+ const dt=t.closest("[data-dt]");if(dt){if(t.tagName==="INPUT"){const c=t.value.replace(/\D/g,"").slice(0,4);if(c!==t.value)t.value=c;}pfDtInput(dt,false);return;}
  const f=t.dataset.f;if(!f)return;const A=PFV.add,cur=A&&A.h||PF.props.find(x=>x.id===PFV.open);if(!cur)return;
- if(t.type!=="date"&&/\.(p|bal|off|rep|pw|costs)$/.test(f))liveFmt(t);
+ if(/\.(p|bal|off|rep|pw|costs|c)$/.test(f))liveFmt(t);
  pfSet(cur,f,t.value);
- if(A&&A.h){const sv2=document.querySelector('[data-pf="save"]');if(sv2)sv2.disabled=!(pfDay(cur.buy.d)!=null&&cur.buy.p>0);return;}
+ if(f==="loan.bal")document.querySelectorAll(".pf-loanx").forEach(x=>x.hidden=pfLoanX(cur.loan));   // no loan: no rate, term or repayments
+ if(A&&A.h){const nx=document.querySelector('#pfAdd [data-pf="next"]');if(nx&&A.step===1)nx.disabled=!pfOkBuy(cur);return;}
  clearTimeout(t._pf);t._pf=setTimeout(()=>{pfRefresh(cur,true);pfLive(cur);},250);});
 document.addEventListener("change",e=>{const t=e.target;if(view!=="portfolio")return;
  if(t.id==="pfImp"&&t.files&&t.files[0]){const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result);if(!Array.isArray(o.props))throw 0;
-  const ok=o.props.filter(h=>h&&h.loc&&h.buy);for(const h of ok){const base=pfNew();for(const k of["buy","works","loan","rent","det"])h[k]={...base[k],...(h[k]||{})};h.vmode=h.vmode||"est";h.id=h.id||base.id;}
+  const ok=o.props.filter(h=>h&&h.loc&&h.buy);for(const h of ok){const base=pfNew();pfMig(h);for(const k of["buy","loan","rent","det"])h[k]={...base[k],...(h[k]||{})};h.vmode=h.vmode||"est";h.id=h.id||base.id;}
   if(PF.props.length&&!confirm(`Replace your ${PF.props.length} saved ${PF.props.length===1?"home":"homes"} with the ${ok.length} in this file?`))return;
   PF={v:1,props:ok};pfSave();PFV.menu=false;pfUI();}catch(err){alert("That file isn't a Plotted portfolio export.");}};rd.readAsText(t.files[0]);return;}
+ const dt=t.closest("[data-dt]");if(dt){pfDtInput(dt,true);return;}
  const f=t.dataset.f;if(!f)return;const cur=PF.props.find(x=>x.id===PFV.open);if(cur&&!(PFV.add&&PFV.add.h))pfRefresh(cur);});
 // while typing: refresh the figures in place, rebuild only on blur (change) so the field keeps focus
 function pfLive(h){const s=PFS[h.id],est=document.querySelector(".pf-est b");if(est&&s)est.textContent=money(s.now);
@@ -6606,6 +6695,22 @@ function pfLive(h){const s=PFS[h.id],est=document.querySelector(".pf-est b");if(
 addEventListener("keydown",e=>{if(e.key!=="Escape"||view!=="portfolio")return;if(PFV.add){PFV.add=null;document.body.classList.remove("pf-lock");pfModal();}else if(PFV.open){PFV.open=null;pfDrawer();}});
 let pfRT=0;addEventListener("resize",()=>{if(view!=="portfolio")return;clearTimeout(pfRT);pfRT=setTimeout(()=>{pfChart();const h=PF.props.find(x=>x.id===PFV.open);if(h&&PFS[h.id]&&PFV.tab==="value")pfMini(h,PFS[h.id]);},150);});
 {const st=showTab;showTab=function(t,how){if(t!=="portfolio"){PFV.open=null;PFV.add=null;const d=$("pfDr");if(d)d.classList.remove("on");const m=$("pfAdd");if(m)m.remove();document.body.classList.remove("pf-lock");}st(t,how);};}
+
+// ---------- add from the map (Dan, 3 Dec) ----------
+// The home panel's "Add to portfolio" button saves the home here quietly (no jump to Portfolio). Its purchase is left for you to
+// fill in on the Portfolio page: the card says to check the details and opens on them.
+const pfKey=(loc,st,num,unit)=>[loc,skey(st||""),String(num||"").toUpperCase(),uNorm(unit||"")].join("|");
+const pfHas=(loc,st,num,unit)=>PF.props.find(h=>pfKey(h.loc,h.st,h.num,h.unit)===pfKey(loc,st,num,unit));
+function pfMapBtn(S){if(!S||!S.st||!(S.p||S.ga))return"";const u=S.p?S.p[2]||"":"",on=!!pfHas(S.loc,S.st,S.p?S.p[1]:S.num,u);
+ return`<button type="button" class="fav${on?" on":""}" data-pfadd title="${on?"Open it in Portfolio":"Save this home to your Portfolio"}">${on?"✓":"+"}<span>${on?"In portfolio":"Add to portfolio"}</span></button>`;}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pfadd]");if(!b||!P_SEL)return;e.preventDefault();const S=P_SEL,p=S.p,num=p?p[1]:S.num,u=p?p[2]||"":"";
+ const had=pfHas(S.loc,S.st,num,u);if(had){PFV.open=had.id;PFV.tab=had.chk?"det":"value";showTab("portfolio");setTimeout(pfDrawer,60);return;}
+ const h=pfNew();Object.assign(h,{loc:S.loc,st:S.st,num:String(num),unit:u,uflag:p?p[5]===1:false,chk:true});
+ if(p){if(p[6])h.det.land=p[6];const lx=p[7][p[7].length-1];h.rk=[lx[0],lx[2]];}
+ if(!p&&S.ga&&typeof mvOfAddr==="function"&&S.A){const mx=mvOfAddr(S.loc,gaAt(S.A,S.st,S.num));if(mx&&mx.unit)h.uflag=true;}
+ PF.props=PF.props.filter(x=>!x.demo);PF.props.push(h);pfSave();
+ b.classList.add("on");b.title="Open it in Portfolio";b.innerHTML=`✓<span>In portfolio</span>`;
+ const t=document.createElement("div");t.className="fav-toast";t.textContent="Added to your Portfolio. Open Portfolio to fill in the purchase.";document.body.appendChild(t);setTimeout(()=>t.remove(),2600);});
 /* ---------- Charts v2 (30 Nov): canvas charts on monthly series, with chart maths ----------
    The Charts tab since 30 Nov (#analysis; #charts2 still works). The old workspace (12a-analysis.js, #tabAnalysis) is no longer shown.
    - Data: every series is a Float64Array over the months in MS.m (NaN = no figure), built once and kept. Suburb figures
