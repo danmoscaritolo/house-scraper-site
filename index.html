@@ -1631,8 +1631,22 @@ path.ln-draw.ln-go{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s cubic-b
  .pl-chips button:hover,.bcard:hover,.wk-pick:hover{transform:none!important}}
 
 /* Places toggles (06b-places.js): six buttons wrap inside the More panel */
-.lpanel .plseg{flex-wrap:wrap;gap:2px;max-width:100%}
 .lpanel .lrow:has(.plseg){flex-wrap:wrap;align-items:flex-start;gap:6px}
+/* each place is its own chip with a + / tick, so they read as things to switch on (Dan, 3 Dec) */
+.lpanel .plseg{display:flex;flex-wrap:wrap;gap:6px;max-width:100%;padding:0;border:0;background:none;box-shadow:none}
+.lpanel .plseg button{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--hair);border-radius:999px;padding:5px 11px 5px 9px;background:var(--sheet);color:var(--ink);font:500 12.5px var(--sans)}
+.lpanel .plseg button::before{content:"+";width:12px;text-align:center;font-weight:600;color:var(--slate)}
+.lpanel .plseg button:hover{border-color:var(--ink)}
+.lpanel .plseg button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lpanel .plseg button[aria-pressed=true]::before{content:"✓";color:inherit}
+[data-theme=dark] .lpanel .plseg button[aria-pressed=true]{background:var(--ink);color:var(--sheet)}
+
+/* the sales list on a street or building page: sort and how far back (Dan, 3 Dec) */
+#detail .slctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0 6px}
+#detail .slsort{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--slate)}
+#detail .slsort select{font:500 13px var(--sans);border:1px solid var(--hair);border-radius:6px;padding:4px 8px;background:var(--sheet);color:var(--ink)}
+#detail .slper{flex-wrap:wrap}#detail .slper button{padding:4px 9px;font-size:12.5px}
+#detail .slcount{margin:2px 0 4px}
 
 /* Budget step 4: future / today's dollars (Dan, 25 Nov) */
 .bx-dol{margin-top:14px;display:inline-flex}
@@ -2377,12 +2391,12 @@ html:not([data-theme=dark]) .tb .t tbody tr.sel,html:not([data-theme=dark]) .tb 
   <optgroup label="Rental return"><option value="yield">Rental yield (yearly rent as % of price)</option></optgroup>
   <optgroup label="My budget"><option value="afford">Where I can afford to buy</option><option value="rent">Where I can afford to rent</option></optgroup></select></label>
  <div class="mbud" id="mbud" hidden></div>
-<div class="mf"><button type="button" class="mf-btn" id="mfBtn" aria-expanded="false" aria-controls="mfPop"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12l-4.6 5.4V13l-2.8 1.3V8.4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span>Filters</span><b id="mfOn" hidden></b></button>
-<div class="mf-pop" id="mfPop" hidden role="dialog" aria-label="Map filters">
+<div class="mf"><button type="button" class="mf-btn" id="mfBtn" aria-expanded="false" aria-controls="mfPop"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.6 8 2.5l6 5.1M3.8 6.3V13.5h8.4V6.3M6.6 13.5V9.8h2.8v3.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Sales</span><b id="mfOn" hidden></b></button>
+<div class="mf-pop" id="mfPop" hidden role="dialog" aria-label="Sales on the map">
  <div class="mf-sec spbar"><p class="mf-h">Sales on the map</p>
   <label class="mf-f"><span>Show sales from</span><select id="spsw" aria-label="Individual sales: period"><option value="off">Off</option><option value="week">Past week</option><option value="month">Past month</option><option value="year">Past year</option></select></label>
   <label class="mf-f"><span>Which sales</span><select id="spfilt" hidden aria-label="Which sales to show"><option value="all">All sales</option><option value="loss">Sold at a loss</option><option value="odd">Unusual prices</option></select></label>
-  <span id="spopt" hidden><label class="mf-f"><span>Colour dots by</span><select id="spcol" aria-label="Colour individual sales by"><option value="rel" selected>Price vs suburb median</option><option value="size">Price vs similar-size homes</option><option value="abs">Price</option></select></label></span>
+  <span id="spopt" hidden></span><select id="spcol" hidden aria-label="Colour individual sales by"><option value="rel" selected>Price vs suburb median</option><option value="size">Price vs similar-size homes</option><option value="abs">Price</option><option value="chg">Gain or loss on its last sale</option></select>
   <b id="spinfo" hidden></b></div>
  <div class="mf-sec"><p class="mf-h">Price</p><div class="mf-two"><input id="mfPmin" inputmode="numeric" placeholder="Min, e.g. 800k" aria-label="Minimum price"><span>to</span><input id="mfPmax" inputmode="numeric" placeholder="Max, e.g. 1.5m" aria-label="Maximum price"></div></div>
  <div class="mf-sec"><p class="mf-h" id="mfAh">Land size (m²)</p><div class="mf-two"><input id="mfAmin" inputmode="numeric" placeholder="Min" aria-label="Minimum land size"><span>to</span><input id="mfAmax" inputmode="numeric" placeholder="Max" aria-label="Maximum land size"></div></div>
@@ -2412,7 +2426,6 @@ html:not([data-theme=dark]) .tb .t tbody tr.sel,html:not([data-theme=dark]) .tb 
    <button class="lbtn" id="layersBtn" aria-expanded="false" aria-controls="lpanel"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 1 4.5 8 8l7-3.5L8 1Zm-5.6 6.3L1 8l7 3.5L15 8l-1.4-.7L8 10.1 2.4 7.3Zm0 3.5L1 11.5 8 15l7-3.5-1.4-.7L8 13.6l-5.6-2.8Z" fill="currentColor"/></svg>More</button></div>
    <div class="spnote" id="spnote" hidden></div>
    <div class="lpanel" id="lpanel" hidden>
-    <div class="lrow" id="palrow"><span>Price colours</span><div class="pals" id="pals" role="group" aria-label="Colours for price maps"></div></div>
     <div class="lrow"><span>Base map</span><div class="seg" role="group" aria-label="Base map"><button data-base="map" aria-pressed="true">Map</button><button data-base="sat" aria-pressed="false">Satellite</button></div></div>
     <div class="lrow"><span>Places</span><div class="seg plseg" role="group" aria-label="Places on the map"><button data-pl="st" aria-pressed="false" type="button">Stations</button><button data-pl="bus" aria-pressed="false" type="button">Bus stops</button><button data-pl="sc" aria-pressed="false" type="button">Schools</button><button data-pl="zP" aria-pressed="false" type="button" title="Primary school intake zones: living inside one gives a right to enrol">Primary zones</button><button data-pl="zS" aria-pressed="false" type="button" title="High school intake zones: living inside one gives a right to enrol">High school zones</button><button data-pl="ho" aria-pressed="false" type="button">Hospitals</button></div></div>
     <div class="lrow"><span>Suburb shading</span><input id="opac" type="range" min="0" max="100" value="72" aria-label="Suburb shading opacity"></div>
@@ -2925,17 +2938,22 @@ const csKey=f=>f==="PRICE"?pal:(CS[f]||CSF[f].def);
 const csCustom=f=>{const c=CS["c"+f];if(!c)return null;return c.length===2?[c[0],"#"+lerp(hex(c[0]),hex(c[1]),.5).map(x=>x.toString(16).padStart(2,"0")).join(""),c[1]]:c;};
 const stopsOf=M=>{const f=csFam(M);if(!f)return M.stops;const k=csKey(f);if(k==="custom")return csCustom(f)||CSF[f].opts[CSF[f].def][1];return(CSF[f].opts[k]||CSF[f].opts[CSF[f].def])[1];};
 function csSet(f,k){if(f==="PRICE"){pal=k;try{localStorage.setItem("hs_pal2",k);}catch(e){}try{palUI();}catch(e){}}else CS[f]=k;try{localStorage.setItem("hs_cs",JSON.stringify(CS));}catch(e){}paintMap();legend();}
-function csPop(){let P=$("lgpop");const lg=$("legend"),M=METRICS[metric],f=csFam(M);if(!f){if(P)P.hidden=true;return;}
- if(!P){P=document.createElement("div");P.id="lgpop";P.className="lgpop";lg.parentElement.appendChild(P);
-  P.addEventListener("click",e=>{const b=e.target.closest("[data-cs]");if(b)csSet(P._f,b.dataset.cs);else if(e.target.closest(".lgpop-x"))P.hidden=true;if(b)csPop();});
+// the colour key's popover: the map's colours (csPop) or the sale icons' colours (spcPop, 06-sales-points)
+function lgPopEl(kind){let P=$("lgpop");
+ if(!P){P=document.createElement("div");P.id="lgpop";P.className="lgpop";$("legend").parentElement.appendChild(P);
+  P.addEventListener("click",e=>{if(e.target.closest(".lgpop-x")){P.hidden=true;return;}const b=e.target.closest("[data-cs]"),c=e.target.closest("[data-spc]"),f=e.target.closest("[data-spf]");
+   if(b){csSet(P._f,b.dataset.cs);csPop();}else if(c){spColSet(c.dataset.spc);spcPop();}else if(f){spFlipSet(f.dataset.spf==="1");spcPop();}});
   P.addEventListener("input",e=>{const i=e.target.closest("[data-cc]");if(!i)return;const F=CSF[P._f],cur=CS["c"+P._f]||(F.k===3?["#C2410C","#F4F3EC","#1D4E89"]:["#F3F1E2","#07402F"]);cur[+i.dataset.cc]=i.value;CS["c"+P._f]=cur;csSet(P._f,"custom");});
   document.addEventListener("pointerdown",e=>{if(!P.hidden&&!e.target.closest("#lgpop,#legend"))P.hidden=true;});}
- P._f=f;const F=CSF[f],k=csKey(f),cu=CS["c"+f]||(F.k===3?["#C2410C","#F4F3EC","#1D4E89"]:["#F3F1E2","#07402F"]),cs=csCustom(f)||cu;
+ P._kind=kind;return P;}
+function lgPopAt(P){const lg=$("legend");P.hidden=false;const pr=lg.parentElement.getBoundingClientRect(),r=lg.getBoundingClientRect();P.style.left=Math.max(6,r.left-pr.left)+"px";
+ if(r.top-pr.top>P.offsetHeight+16){P.style.top="";P.style.bottom=(pr.bottom-r.top+8)+"px";}else{P.style.bottom="";P.style.top=(r.bottom-pr.top+8)+"px";}}
+function csPop(){let P=$("lgpop");const M=METRICS[metric],f=csFam(M);if(!f){if(P)P.hidden=true;return;}
+ P=lgPopEl("cs");P._f=f;const F=CSF[f],k=csKey(f),cu=CS["c"+f]||(F.k===3?["#C2410C","#F4F3EC","#1D4E89"]:["#F3F1E2","#07402F"]),cs=csCustom(f)||cu;
  P.innerHTML=`<button class="lgpop-x" aria-label="Close">×</button><div class="t">Colours for ${F.n}</div><div class="lgopts">${Object.entries(F.opts).map(([key,[nm,st]])=>`<button data-cs="${key}" aria-pressed="${key===k}"><i style="background:linear-gradient(90deg,${st.join(",")})"></i>${nm}${key===F.def?" <small>(default)</small>":""}</button>`).join("")}
   <button data-cs="custom" aria-pressed="${k==="custom"}"><i style="background:linear-gradient(90deg,${cs.join(",")})"></i>Your own</button></div>
   <div class="lgcust">${(F.k===3?["Falls","No change","Rises"]:["Low","High"]).map((l,i)=>`<label><input type="color" data-cc="${i}" value="${cu[i]}">${l}</label>`).join("")}</div>`;
- P.hidden=false;const pr=lg.parentElement.getBoundingClientRect(),r=lg.getBoundingClientRect();P.style.left=Math.max(6,r.left-pr.left)+"px";
- if(r.top-pr.top>P.offsetHeight+16){P.style.top="";P.style.bottom=(pr.bottom-r.top+8)+"px";}else{P.style.bottom="";P.style.top=(r.bottom-pr.top+8)+"px";}}
+ lgPopAt(P);}
 // Budget bands from the spread of prices: below the cheapest quarter = out of budget; up to the median = a stretch;
 // median to upper quarter = within budget; above the upper quarter = comfortably within. Same for rents.
 const BL=["Out of budget","A stretch","Within budget","Comfortably within budget"];
@@ -2976,12 +2994,12 @@ let lgMin=(()=>{const v=store.get("hs_lg");return v==null?innerWidth<=720:!!v;})
 function legend(){const el=document.getElementById("legend");legend0();el.classList.toggle("min",lgMin);
  if(lgMin){el.innerHTML='<button class="lbtn lg-open" aria-expanded="false">Colour key</button>';return;}
  if(spMode!=="off")el.insertAdjacentHTML("beforeend",spLegend());el.insertAdjacentHTML("beforeend",'<button class="lg-x" aria-label="Hide the colour key" title="Hide">×</button>');}
-function legend0(){const M=METRICS[metric],el=document.getElementById("legend");{const pr=$("palrow");if(pr)pr.hidden=M.stops!=="PRICE";}
+function legend0(){const M=METRICS[metric],el=document.getElementById("legend");
  const na=`<div class="na"><i class="hatch"></i>${M.cat?"No sales, or no limit set":metric==="g5"&&ti<60?"Needs 5 years of history before this date":metric==="yield"&&!isLatest()?"Not enough sales or rent data (rents start 2021)":"Not enough sales or rent data"}</div>`;
  if(M.cat){const has=M.rent?!!rb:!!buyLim();el.innerHTML=`<div class="t">${M.label}${M.rent&&rb?`: $${Math.round(rb.pw)} a week`:""}</div>`+(has?`<div class="cats">${CAT[metric].map(([l,c])=>`<div><i style="background:${c}"></i>${l}</div>`).join("")}</div>`:`<div>${M.rent?"Enter your rent above the map.":B.map_src==="own"?"Enter a price limit above the map.":"Set a price in Your budget, or choose My own above the map."}</div>`)+na;return;}
  const ticks=M.ticks||(M.tickv?M.tickv.map(money):[M.fmt(M.dom[0]),M.fmt((M.dom[0]+M.dom[1])/2),M.fmt(M.dom[1])]);
  el.innerHTML=`<div class="t">${M.label}${MS&&!isLatest()?`<br><span style="color:var(--focus);font-weight:400">${RNG?`${mlabel(RNG.a)} to ${mlabel(RNG.b)}`:`Sales ${mshift(ti,-12)} to ${mlabel()}`}</span>`:""}</div><div class="ramp${csFam(M)?" lg-cs":""}" style="background:linear-gradient(90deg,${stopsOf(M).join(",")})"${csFam(M)?' title="Click to change these colours" role="button" tabindex="0"':""}></div><div class="ticks">${ticks.map(t=>`<span>${t}</span>`).join("")}</div>${csFam(M)?'<button class="lg-csb lg-cs" type="button">Change colours</button>':""}${na}`;
- const P=$("lgpop");if(P&&!P.hidden){if(csFam(M))setTimeout(csPop,0);else P.hidden=true;}}
+ const P=$("lgpop");if(P&&!P.hidden&&P._kind!=="sp"){if(csFam(M))setTimeout(csPop,0);else P.hidden=true;}}
 
 /* ---------- map ---------- */
 const nameToId={},bbox={};
@@ -3055,7 +3073,13 @@ function spLoad(key){if(spLoaded[key]||spLoading[key])return;spLoading[key]=1;sp
  el.onload=()=>{spLoading[key]=0;spAdd(key);};el.onerror=()=>{spLoading[key]=0;spErr=true;spStatus();};document.head.appendChild(el);}
 // little house and apartment icons (06c-props-map), sized like the old dots; the past week's are bigger
 const spRad=()=>spMode==="week"?["interpolate",["linear"],["zoom"],9,.34,12,.52,15,.8,17,1.05]:["interpolate",["linear"],["zoom"],9,.2,12,.32,15,.62,17,.92];
-function spPaint(){const mode=document.getElementById("spcol").value,rk=mode==="size"?"ra":"r";return{"icon-color":spFilt==="loss"?"#B23A48":spFilt==="odd"?"#5E4B8B":mode==="abs"
+// Gain or loss on the home's previous sale (Dan, 3 Dec): red for losses, green for gains, or flipped; grey with no earlier sale.
+let spFlip=!!store.get("hs_spflip");
+const GL0=["#D11F2E","#F2766B","#D9D6CC","#3CCB85","#0B9150"],GLC=()=>spFlip?GL0.slice().reverse():GL0,GL_NONE="#9AA0A8";
+const spColMode=()=>document.getElementById("spcol").value;
+function spPaint(){const mode=spColMode(),rk=mode==="size"?"ra":"r",gl=GLC();return{"icon-color":spFilt==="loss"?"#B23A48":spFilt==="odd"?"#5E4B8B":mode==="chg"
+  ?["case",[">",["get","pp"],0],["interpolate",["linear"],["/",["get","p"],["get","pp"]],.75,gl[0],.92,gl[1],1,gl[2],1.12,gl[3],1.4,gl[4]],GL_NONE]
+  :mode==="abs"
   ?["interpolate",["linear"],["ln",["get","p"]],Math.log(6e5),HEX[0],Math.log(1.1e6),HEX[1],Math.log(1.8e6),HEX[2],Math.log(3e6),HEX[3],Math.log(5.5e6),HEX[4]]
   :["interpolate",["linear"],["get",rk],.7,HREL[0],.87,HREL[1],1,HREL[2],1.18,HREL[3],1.45,HREL[4]],
  "icon-opacity":.95,"icon-halo-color":spDk()?"#ECEAE3":"#0E1A16","icon-halo-width":["interpolate",["linear"],["zoom"],10,.4,13,1.1,16,1.7]};}
@@ -3090,10 +3114,19 @@ function spStatus0(){const el=document.getElementById("spinfo");if(!el)return;if
  const[lo,hi]=spWindow(),u=seg==="unit"?1:0,ok=spFiltFn(),bd=map.getBounds(),x0=(bd.getWest()-150)*1e5,x1=(bd.getEast()-150)*1e5,y0=(bd.getSouth()+34)*1e5,y1=(bd.getNorth()+34)*1e5;let n=0;
  for(const y of spKeys()){const P=window.SP&&window.SP[y];if(!P)continue;for(let i=0;i<P.d.length;i++){const X=P.x[i],Y=P.y[i];if(X>=x0&&X<=x1&&Y>=y0&&Y<=y1&&P.d[i]>lo&&P.d[i]<=hi&&P.u[i]===u&&ok(P,i)&&sfOk(P.p[i],P.a[i]||0))n++;}}
  el.textContent=` · ${n.toLocaleString("en-AU")} ${spFilt==="loss"?(n===1?"sale at a loss":"sales at a loss"):spFilt==="odd"?(n===1?"unusual sale":"unusual sales"):(seg==="unit"?"unit":"house")+(n===1?" sale":" sales")} shown${sfOn()?" (filtered)":""}`;}
-function spLegend(){const abs=document.getElementById("spcol").value==="abs",st=abs?HEX:HREL;
+function spLegend(){const md=spColMode(),abs=md==="abs",chg=md==="chg",st=chg?GLC():abs?HEX:HREL;
  if(spFilt!=="all")return`<div class="t" style="margin-top:10px"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${spFilt==="loss"?"#B23A48":"#5E4B8B"};margin-right:6px"></i>Each dot is ${spFilt==="loss"?"a sale for less than the home last sold for":"an unusual sale (several homes at one price, or far from the suburb's typical price), left out of medians"}, settled ${RNG?`from ${mlabel(RNG.a)} to ${mlabel(RNG.b)}`:spMode==="year"?`from ${mshift(ti,-12)} to ${mlabel()}`:spMode==="week"?`in the week to ${dday(MS.ad[ti])}`:`in the month to ${mlabel()}`}. Click one for details.</div>`;
- return`<div class="t" style="margin-top:10px">Each dot is ${spFilt==="loss"?"a sale for less than the home last sold for":spFilt==="odd"?"an unusual sale (several homes at one price, or far from the suburb's typical price), left out of medians":"a sale"}, settled ${RNG?`from ${mlabel(RNG.a)} to ${mlabel(RNG.b)}`:spMode==="year"?`from ${mshift(ti,-12)} to ${mlabel()}`:spMode==="week"?`in the week to ${dday(MS.ad[ti])}`:`in the month to ${mlabel()}`}</div><div class="ramp" style="background:linear-gradient(90deg,${st.join(",")})"></div>
- <div class="ticks">${(abs?["$600k","$1.8m","$5.5m"]:document.getElementById("spcol").value==="size"?["30% under","Typical for its size","45% over"]:["30% under","Suburb median","45% over"]).map(t=>`<span>${t}</span>`).join("")}</div>`;}
+ return`<div class="t" style="margin-top:10px">Each dot is ${spFilt==="loss"?"a sale for less than the home last sold for":spFilt==="odd"?"an unusual sale (several homes at one price, or far from the suburb's typical price), left out of medians":"a sale"}, settled ${RNG?`from ${mlabel(RNG.a)} to ${mlabel(RNG.b)}`:spMode==="year"?`from ${mshift(ti,-12)} to ${mlabel()}`:spMode==="week"?`in the week to ${dday(MS.ad[ti])}`:`in the month to ${mlabel()}`}</div><div class="ramp lg-sp" style="background:linear-gradient(90deg,${st.join(",")})" title="Click to change how sales are coloured" role="button" tabindex="0"></div>
+ <div class="ticks">${(chg?["Down 25%+","Same price","Up 40%+"]:abs?["$600k","$1.8m","$5.5m"]:md==="size"?["30% under","Typical for its size","45% over"]:["30% under","Suburb median","45% over"]).map(t=>`<span>${t}</span>`).join("")}</div>
+ ${chg?`<div class="na"><i style="background:${GL_NONE};border-radius:50%"></i>No earlier sale on record</div>`:""}<button class="lg-csb lg-sp" type="button">Change sale colours</button>`;}
+const SPC=[["rel","Price against the suburb median"],["size","Price against similar-size homes"],["abs","Price"],["chg","Gain or loss on its last sale"]];
+function spColSet(v){const s=document.getElementById("spcol");s.value=v;s.dispatchEvent(new Event("change"));}
+function spFlipSet(v){spFlip=v;store.set("hs_spflip",v);const pt=spPaint();for(const y in spLoaded)try{map.setPaintProperty(spId(y),"icon-color",pt["icon-color"]);}catch(e){}legend();}
+// the sale colours popover, opened from the sales part of the colour key (it replaces "Colour dots by" under Filters)
+function spcPop(){const P=lgPopEl("sp"),md=spColMode(),gl=GL0,fl=GL0.slice().reverse();
+ P.innerHTML=`<button class="lgpop-x" aria-label="Close">×</button><div class="t">Colour sales by</div><div class="lgopts">${SPC.map(([k,l])=>`<button data-spc="${k}" aria-pressed="${k===md}"><i style="background:linear-gradient(90deg,${(k==="chg"?GLC():k==="abs"?HEX:HREL).join(",")})"></i>${l}</button>`).join("")}</div>
+  ${md==="chg"?`<div class="t" style="margin-top:10px">Gain or loss colours</div><div class="lgopts"><button data-spf="0" aria-pressed="${!spFlip}"><i style="background:linear-gradient(90deg,${gl.join(",")})"></i>Red for losses, green for gains</button><button data-spf="1" aria-pressed="${spFlip}"><i style="background:linear-gradient(90deg,${fl.join(",")})"></i>Flipped: green for losses, red for gains</button></div>`:""}`;
+ lgPopAt(P);}
 function spAt(e){const L=spLayers();if(!L.length)return null;const b=4;return map.queryRenderedFeatures([[e.point.x-b,e.point.y-b],[e.point.x+b,e.point.y+b]],{layers:L})[0]||null;}
 function spAddr(P,i){const st=P.st[P.s[i]]||"",n=P.n[i],un=P.un[i];return`${un?un.replace(/\s+/g,"")+"/":""}${n?n+" ":""}${st}`.trim();}
 function spHover(e){const f=spAt(e);if(!f)return false;const y=LID[f.layer.id],P=window.SP[y],i=f.properties.i;map.getCanvas().style.cursor="pointer";
@@ -3228,7 +3261,7 @@ function pmTheme(){if(!ready)return;for(const l of["pm-h","pm-u"])if(map.getLaye
  try{for(const y in spLoaded)map.setPaintProperty(spId(y),"icon-halo-color",spRing(y));}catch(e){}}
 // Units are grouped into a building by street (any spelling) and the number's leading digits (300A and 300B are one complex).
 const pmNum=x=>{const s=String(x||"").toUpperCase().replace(/\s+/g,"");return(s.match(/^\d+/)||[s])[0];};
-function pmSk(R){return R._sk||(R._sk=R.st.map(x=>norm(x).join(" ")));}
+function pmSk(R){return R._sk||(R._sk=R.st.map(x=>skey(x)));}
 const pmBKey=(R,p)=>pmSk(R)[p[0]]+"|"+pmNum(p[1]);
 function pmGroups(R){if(R._bg)return R._bg;const g={};R.p.forEach((p,i)=>{if(p[5]===1)(g[pmBKey(R,p)]||(g[pmBKey(R,p)]=[])).push(i);});return R._bg=g;}
 const pmMid=v=>{const s=v.slice().sort((a,b)=>a-b);return s[s.length>>1];};
@@ -3261,7 +3294,7 @@ function pmOpenBld(loc,k){const R=window.PR[loc],ix=pmGroups(R)[k];if(!ix)return
  if(xy.length)pmPin([150+pmMid(xy.map(p=>p[3]))/1e5,-34+pmMid(xy.map(p=>p[4]))/1e5]);pmShow(loc);return true;}
 // from a sale card: the building of a unit sale (street and number as recorded)
 async function pmOpenBldBy(loc,st,num){try{if(!(window.PR&&window.PR[loc]))await loadJS(`data/props/${pslug(loc)}.js`);}catch(e){return;}
- const R=window.PR[loc];pmOpenBld(loc,norm(st).join(" ")+"|"+pmNum(num));}
+ const R=window.PR[loc];pmOpenBld(loc,skey(st)+"|"+pmNum(num));}
 // Every home drawn at the clicked spot: the top icon plus any others within 2 px of it (a house and a building at
 // the same number, or two records geocoded to one point), so nothing hides under another icon.
 function pmAll(e){const f0=pmAt(e);if(!f0)return[];const b=5,p0=map.project(f0.geometry.coordinates),seen=new Set(),out=[];
@@ -3310,44 +3343,17 @@ function pmBlank(e){if(!ready||map.getZoom()<PM_Z)return;const b=5,L=map.getStyl
 function pmBldInfo(R,k){const ix=pmGroups(R)[k]||[],ps=ix.map(i=>R.p[i]),sales=[];
  ps.forEach((p,pi)=>p[7].forEach((x,j)=>sales.push({p,k:ix[pi],x,pv:j?p[7][j-1]:null})));sales.sort((a,b)=>b.x[0]-a.x[0]);
  return{ix,ps,sales,single:sales.filter(s=>!s.x[3])};}
-// "nice" axis steps
-function pmTicks(lo,hi,n){const raw=(hi-lo)/n,m=Math.pow(10,Math.floor(Math.log10(raw))),st=[1,2,2.5,5,10].map(f=>f*m).find(s=>s>=raw)||raw,out=[];for(let v=Math.ceil(lo/st)*st;v<=hi+1e-9;v+=st)out.push(v);return out;}
-const pmK=v=>v>=1e6?"$"+(v/1e6).toFixed(v>=1e7?0:1).replace(/\.0$/,"")+"m":v>=1e3?"$"+Math.round(v/1e3)+"k":"$"+Math.round(v);
-function pmChart(loc,B,mode){const now=MS&&MS.ad?MS.ad[TL]:B.single[0].x[0],pts=B.single.map(s=>({s,v:mode==="m2"?(s.p[6]>0?s.x[2]/s.p[6]:null):s.x[2]})).filter(o=>o.v>0&&!(o.s.x[3]<0));
- if(pts.length<2)return`<p class="note">Too few single sales to draw a trend.</p>`;
- const W=pwW(560),H=pwH(230),L=52,Rm=10,T=10,Bm=24,x0=Math.min(...pts.map(o=>o.s.x[0]))-60,x1=Math.max(now,...pts.map(o=>o.s.x[0]))+30;
- // yearly median (years with 2+ sales), and the suburb's 12-month unit median for comparison (price mode)
- const by={};for(const o of pts){const y=new Date(SP_EP+o.s.x[0]*864e5).getUTCFullYear();(by[y]||(by[y]=[])).push(o.v);}
- const med=Object.entries(by).filter(([,v])=>v.length>=2).map(([y,v])=>{const s=v.slice().sort((a,b)=>a-b),m=s.length%2?s[s.length>>1]:(s[s.length/2-1]+s[s.length/2])/2;return[Date.UTC(+y,6,1)/864e5-SP_EP/864e5,m,v.length];}).filter(r=>r[0]<=now).sort((a,b)=>a[0]-b[0]);
- const sub=[];if(mode!=="m2"&&MS&&MS.ad)for(let i=0;i<=TL;i+=3){const d=MS.ad[i];if(d<x0)continue;const v=sv(loc+"|unit",1,i);if(v)sub.push([d,v]);}
- const vs=pts.map(o=>o.v).concat(med.map(r=>r[1]),sub.map(r=>r[1])).sort((a,b)=>a-b),lo0=vs[Math.floor(vs.length*.02)],hi0=vs[Math.ceil(vs.length*.98)-1];
- const yt=pmTicks(lo0*.9,hi0*1.05,4),ylo=Math.min(yt[0],lo0*.9),yhi=Math.max(yt[yt.length-1],hi0*1.05);
- const X=d=>L+(d-x0)/(x1-x0)*(W-L-Rm),Y=v=>T+(1-(Math.min(Math.max(v,ylo),yhi)-ylo)/(yhi-ylo))*(H-T-Bm);
- const y0=new Date(SP_EP+x0*864e5).getUTCFullYear()+1,y1=new Date(SP_EP+x1*864e5).getUTCFullYear(),ystep=Math.max(1,Math.ceil((y1-y0+1)/6));
- let g="";for(const v of yt)g+=`<line class="gl" x1="${L}" x2="${W-Rm}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L-6}" y="${Y(v)+3.5}" text-anchor="end">${pmK(v)}</text>`;
- for(let y=y0;y<=y1;y+=ystep){const d=Date.UTC(y,0,1)/864e5-SP_EP/864e5;g+=`<text x="${X(d)}" y="${H-6}" text-anchor="middle">${y}</text>`;}
- const path=a=>a.map((r,j)=>`${j?"L":"M"}${X(r[0]).toFixed(1)},${Y(r[1]).toFixed(1)}`).join("");
- if(sub.length>1)g+=`<path class="sb" d="${path(sub)}"/>`;
- for(const o of pts){const u=o.s.p[2]?"Unit "+String(o.s.p[2]).replace(/\s+/g,""):"Unit";g+=`<circle class="dt" data-k="${o.s.k}" cx="${X(o.s.x[0]).toFixed(1)}" cy="${Y(o.v).toFixed(1)}" r="3.6"><title>${esc(u)} · ${dollars(o.s.x[2])}${mode==="m2"?` (${dollars(o.v)} a m²)`:""} · ${dday(o.s.x[0])}</title></circle>`;}
- if(med.length>1)g+=`<path class="md" d="${path(med)}"/>`;for(const r of med)g+=`<circle class="mdp" cx="${X(r[0]).toFixed(1)}" cy="${Y(r[1]).toFixed(1)}" r="3"><title>${new Date(SP_EP+r[0]*864e5).getUTCFullYear()}: median ${mode==="m2"?dollars(r[1])+" a m²":dollars(r[1])} from ${r[2]} sales</title></circle>`;
- return`<div class="bch"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sale prices in this building over time">${g}</svg>
-  <div class="bkey"><span><i class="k-dt"></i>One sale</span>${med.length>1?`<span><i class="k-md"></i>Median each year</span>`:""}${sub.length>1?`<span><i class="k-sb"></i>${esc(title(loc))} units (12-month median)</span>`:""}</div></div>`;}
+// (the building's price chart was removed, Dan 3 Dec: a few sales a year made it jagged)
 function pmBldHtml(S){const R=S.R,loc=S.loc,B=pmBldInfo(R,S.bk);if(!B.ps.length)return`<p class="empty">No units found.</p>`;
- const back=`<p style="margin:0 0 10px">${S.street&&S.street.length>B.ps.length?`<button class="linkbtn" id="propStreet" style="margin-right:18px">Sales on ${esc(S.st)} (${S.street.length} homes) →</button>`:""}<button class="linkbtn" id="propBack">${esc(title(loc))} overview →</button></p>`;
  const now=MS&&MS.ad?MS.ad[TL]:B.sales[0].x[0],rec=B.single.filter(s=>s.x[0]>=now-3*365.25&&!(s.x[3]<0)).map(s=>s.x[2]);
  const rs=B.single.filter(s=>s.pv&&!s.pv[3]&&s.x[0]-s.pv[0]>=365).map(s=>Math.pow(s.x[2]/s.pv[2],365.25/(s.x[0]-s.pv[0]))-1);
  const ur=byKey[loc+"|unit"],sg=ur?ur[C.cagr_10y]:null,first=B.sales.length?new Date(SP_EP+B.sales[B.sales.length-1].x[0]*864e5).getUTCFullYear():null;
- const hasA=B.single.filter(s=>s.p[6]>0).length>=B.single.length*.6,mode=hasA&&S.bm==="m2"?"m2":"p";
- let h=back+`<div class="prop"><h2>${esc(pmBName(R,B.ix))}</h2><p class="sub">${esc(title(loc))} · ${new Set(B.ps.map(p=>String(p[1]).toUpperCase().replace(/\s+/g,""))).size>1?"Complex":"Apartment building"} · ${B.ps.length} ${B.ps.length===1?"unit":"units"} on record</p>
-  ${pmTabs(S,"Sales")}${S.tab==="bud"?pmBldBudget(loc,B)+"</div>":`<div class="stats num"><div class="stat"><div class="v">${B.sales.length}</div><div class="l">Sales since ${first}</div></div>
+ let h=`<div class="prop"><div class="dhead"><div><h2>${esc(pmBName(R,B.ix))}</h2><p class="sub">${esc(title(loc))} · ${new Set(B.ps.map(p=>String(p[1]).toUpperCase().replace(/\s+/g,""))).size>1?"Complex":"Apartment building"} · ${B.ps.length} ${B.ps.length===1?"unit":"units"} on record</p></div>${propX()}</div>
+  ${S.note?`<p class="note">${esc(S.note)}</p>`:""}${altNote(S)}${pmTabs(S,"Sales")}${S.tab==="bud"?pmBldBudget(loc,B)+"</div>":`<div class="stats num"><div class="stat"><div class="v">${B.sales.length}</div><div class="l">Sales since ${first}</div></div>
   <div class="stat"><div class="v">${rec.length?money(pmMid(rec)):"–"}</div><div class="l">Median sale, last 3 years${rec.length?` (${rec.length})`:""}</div></div>
   <div class="stat"><div class="v ${rs.length>=3?cls(pmMid(rs)):""}">${rs.length>=3?signed(pmMid(rs),1):"–"}</div><div class="l">Resales, a year${rs.length?` (${rs.length})`:""}</div></div></div>
   ${rs.length>=3?`<p class="note">When a unit here sold again, the typical change was <b>${signed(pmMid(rs),1)} a year</b> over ${rs.length} resales${sg!=null?`, against ${pct(sg)} a year for the median ${esc(title(loc))} unit over 10 years`:""}. Resales compare the same unit, so they're the steadier read on this building.</p>`:""}
-  <h3 class="tl-t">Sale prices over time</h3>${hasA?`<div class="seg bseg" role="group" aria-label="Chart measure"><button data-bm="p" aria-pressed="${mode==="p"}">Price</button><button data-bm="m2" aria-pressed="${mode==="m2"}">Price a m²</button></div>`:""}
-  ${pmChart(loc,B,mode)}<p class="note">The yearly median moves with which units happened to sell (a penthouse year looks like a jump).${mode==="m2"?" Price a m² uses the strata lot area, which can include parking and storage.":""} Click a dot for that unit.</p>
-  <h3 class="tl-t">Every sale, newest first</h3><div class="bsl">${B.sales.slice(0,400).map(s=>{const ok=s.pv&&!s.x[3]&&!s.pv[3],ch=ok?s.x[2]/s.pv[2]-1:null;
-   return`<button data-k="${s.k}">${esc(s.p[2]?"Unit "+String(s.p[2]).replace(/\s+/g,""):pmAddr(R,s.p))}<span>${dollars(s.x[2])}${s.x[3]>1?` (${s.x[3]} homes)`:""}${ch!=null?` <b class="${ch<0?"neg":"pos"}">${signed(ch,0)}</b>`:""} · ${dday(s.x[0]).replace(/^\d+ /,"")}</span></button>`;}).join("")}</div>
-  ${B.sales.length>400?`<p class="note">Showing the latest 400 of ${B.sales.length} sales.</p>`:""}
+  <h3 class="tl-t">Every sale</h3>${slHtml(slRows(B.ps,R),"bsl",p=>p[2]?"Unit "+String(p[2]).replace(/\s+/g,""):pmAddr(R,p))}
   <p class="note">NSW Valuer General records from 1990. Units are grouped by street and number, so a complex with several street numbers (300A, 300B) shows as one.</p></div>`}`;
  return h;}
 // History / Your budget tabs on a home's or building's page (budget lines live on their own tab)
@@ -3374,16 +3380,24 @@ function pmWire(el){const S=P_SEL;if(!S)return;
  el.querySelectorAll("[data-gobud]").forEach(b=>b.addEventListener("click",()=>showTab("budget")));
  const ob=$("propBld");ob&&ob.addEventListener("click",()=>pmOpenBld(S.loc,ob.dataset.bk));
  el.querySelectorAll("[data-bm]").forEach(b=>b.addEventListener("click",()=>{S.bm=b.dataset.bm;detail();}));
- if(S.bld)el.querySelectorAll(".bsl button[data-k],.bch .dt[data-k]").forEach(b=>b.addEventListener("click",ev=>{ev.stopPropagation();pmOpenProp(S.loc,S.R.p[+b.dataset.k]);}));}
+ if(S.bld)el.querySelectorAll(".bsl button[data-k]").forEach(b=>b.addEventListener("click",ev=>{ev.stopPropagation();pmOpenProp(S.loc,S.R.p[+b.dataset.k]);}));}
 /* ---------- address search ---------- */
 // data/props/streets.js lists every street with a recorded sale; data/props/<SUBURB>.js holds each property and its sales.
 const loadJS=src=>new Promise((res,rej)=>{const e=document.createElement("script");e.src=src;e.onload=res;e.onerror=rej;document.head.appendChild(e);});
 const pslug=l=>String(l).toUpperCase().replace(/[^A-Z0-9]/g,"_");
 const ABBR={avenue:"ave",street:"st",road:"rd",drive:"dr",place:"pl",crescent:"cres",close:"cl",court:"ct",parade:"pde",highway:"hwy",terrace:"tce",circuit:"cct",boulevard:"bvd",boulevarde:"bvd",grove:"gr",square:"sq",esplanade:"esp",lane:"la",parkway:"pwy",way:"way",mount:"mt",saint:"st"};
 const norm=x=>String(x).toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(Boolean).map(w=>ABBR[w]||w);
+// One key per street, whatever the spelling (Dan, 3 Dec): "Alfred Street North" = "Alfred St North" = "Alfred St N"; Av/Ave,
+// Cr/Cres, Ln/La and the like; a direction after the name (N, Nth, North) in one form. A leading "North" ("North Rd") is part
+// of the name and stays as it is.
+const SK_T={av:"ave",cr:"cres",crs:"cres",ln:"la",pd:"pde",crt:"ct",blvd:"bvd",bvde:"bvd",wy:"way",gdn:"gdns",gardens:"gdns",heights:"hts",promenade:"prom",pkwy:"pwy"},
+ SK_D={north:"n",nth:"n",south:"s",sth:"s",east:"e",west:"w"},skW=(t,i)=>i?(SK_D[t]||SK_T[t]||t):t;
+const skey=x=>{const w=norm(x).map(skW);while(w.length>2&&w[w.length-1]===w[w.length-2])w.pop();return w.join(" ");};
 let PSI=null,P_SEL=null,pMarker=null,suggI=-1,suggs=[];
 async function streetIndex(){if(PSI)return PSI;try{if(!window.PS)await loadJS("data/props/streets.js");}catch(e){return PSI=[];}
- return PSI=window.PS.map(([st,loc])=>({st,loc,s:norm(st),l:norm(loc),k:norm(st+" "+loc),m:/^[0-9'"]|\b(off|unit|lot)\b/i.test(st)}));}
+ return PSI=window.PS.map(([st,loc])=>{const c=skey(st);return{st,loc,s:norm(st),c,cw:c.split(" "),l:norm(loc),m:/^[0-9'"]|\b(off|unit|lot)\b/i.test(st)};});}
+// a suburb's property file, loaded once (the search checks typed numbers against it)
+const PRL={};const propsGet=loc=>window.PR&&window.PR[loc]?Promise.resolve(window.PR[loc]):PRL[loc]||(PRL[loc]=loadJS(`data/props/${pslug(loc)}.js`).then(()=>window.PR&&window.PR[loc]||null,()=>{delete PRL[loc];return null;}));
 // "502/86 Smith St", "Unit 502, 86 Smith St", "506-86 Smith St", "86/506 Smith St" (the wrong way round), "84-88 Smith St", "2/118-122 Smith St":
 // the numbers are kept as typed and openAddress tries each reading (1 Dec)
 function parseQ(q){const t=q.trim().replace(/\s+/g," ");let m=t.match(/^(?:unit|u|apt|apartment|flat|shop|suite|villa|townhouse)\.?\s*([0-9]+[a-z]?)\s*[,/ ]\s*([0-9]+[a-z]?)(?:\s*-\s*([0-9]+[a-z]?))?,?\s+(.+)$/i);
@@ -3391,25 +3405,42 @@ function parseQ(q){const t=q.trim().replace(/\s+/g," ");let m=t.match(/^(?:unit|
  m=t.match(/^(?:([0-9]+[a-z]?)\s*\/\s*)?([0-9]+[a-z]?)(?:\s*-\s*([0-9]+[a-z]?))?,?\s+(.+)$/i);
  return m?{unit:m[1]||"",num:m[2],num2:m[3]||"",rest:m[4]}:{unit:"",num:"",num2:"",rest:t};}
 const qNum=x=>`${x.unit?x.unit+"/":""}${x.num||""}${x.num2?"-"+x.num2:""}`;
-async function suggest(q){const out=[];if(q.trim().length<2)return out;const{unit,num,num2,rest}=parseQ(q),toks=norm(rest);
+// o.loose (Portfolio's add flow): any number on any matching street, since a new build may have no sale on record.
+// The map search only offers addresses that are on record (Dan, 3 Dec): the home, else its building, else the street.
+async function suggest(q,o={}){const out=[];if(q.trim().length<2)return out;const{unit,num,num2,rest}=parseQ(q),toks=norm(rest);
  if(!num){const Q=q.trim().toUpperCase();for(const n of Object.keys(bbox).sort())if(n.startsWith(Q)&&out.length<5)out.push({type:"sub",loc:n});}
  if(!toks.length)return out;const idx=await streetIndex();
  // Rank every match rather than taking the first ten in A-Z order: a word matched in the street name beats one matched only
  // by the suburb (so "pyrmont st" finds Pyrmont St, Pyrmont, not ten other streets in Pyrmont); whole words beat prefixes;
  // streets that start with the first word, or are fully named, rise; messy records ("Off ...", "12-14 ...", "'Name'") sink.
  const hit=[];for(const r of idx){let sc=0,ok=true,used=0;
-  for(const t of toks){let v=0;if(r.s.includes(t)){v=3;used++;}else if(r.s.some(w=>w.startsWith(t))){v=2;used++;}else if(r.l.includes(t))v=1.5;else if(r.l.some(w=>w.startsWith(t)))v=1;
+  for(const t of toks){let v=0;if(r.s.includes(t)||r.cw.includes(skW(t,1))){v=3;used++;}else if(r.s.some(w=>w.startsWith(t))){v=2;used++;}else if(r.l.includes(t))v=1.5;else if(r.l.some(w=>w.startsWith(t)))v=1;
    if(!v){ok=false;break;}sc+=v;}
   if(!ok)continue;if(!used)continue;   // the suburb name alone isn't a street match
   if(r.s[0]&&r.s[0].startsWith(toks[0]))sc+=2;if(r.s.every(w=>toks.some(t=>w.startsWith(t))))sc+=2;if(r.l.every(w=>toks.some(t=>w.startsWith(t))))sc+=1.5;if(r.m)sc-=3;sc-=Math.max(0,r.s.length-3)*.2;hit.push([sc,r]);}
  hit.sort((a,b)=>b[0]-a[0]||(a[1].st<b[1].st?-1:1));
- const seen=new Set();for(const[,r]of hit){const key=r.s.join(" ")+"|"+r.loc;if(seen.has(key))continue;seen.add(key);   // "Allen St" and "Allen Street" are one street
-  out.push({type:"addr",st:r.st,loc:r.loc,num,unit,num2});if(out.length>=10)break;}
- return out;}
+ const strict=num&&!o.loose,seen=new Set(),sts=[];for(const[,r]of hit){const key=r.c+"|"+r.loc;if(seen.has(key))continue;seen.add(key);   // "Alfred St N" and "Alfred Street North" are one street
+  sts.push(r);if(sts.length>=(strict?6:10))break;}
+ if(!strict){for(const r of sts)out.push({type:"addr",st:r.st,loc:r.loc,num,unit,num2});return out;}
+ // A number was typed: look it up in each street's property file. Never offer an address that isn't on record.
+ const res=await Promise.all(sts.map(async r=>{const R=await propsGet(r.loc);if(!R)return null;const on=onStreet(R,r.st);return on.length?{r,R,on,m:homesAt(R,on,num,unit,num2,false)}:null;}));
+ const found=[],street=[];
+ for(const z of res){if(!z)continue;const{r,R,on,m}=z,st=stName(R,on),base={type:"addr",st,loc:r.loc,num,unit,num2,ck:r.c};
+  if(m.c.length&&m.lvl==="exact"){if(m.c.length===1){const p=m.c[0],a=pA(R)[R.p.indexOf(p)];found.push({...base,lbl:`${a.u?a.u+"/":""}${a.n} ${st}`,tag:p[5]===1?"unit":"house",xy:p[3]});}
+   else{const u=m.c.every(p=>p[5]===1);found.push({...base,lbl:`${qNum({num,num2})} ${st}`,tag:u?`building · ${m.c.length} units`:`${m.c.length} homes`,xy:m.c[0][3],n:m.c.length});}}
+  else if(m.c.length)found.push({...base,nou:1,lbl:`${nN(pA(R)[R.p.indexOf(m.c[0])].n)} ${st}`,tag:`building · no unit ${nN(unit)} on record`,xy:m.c[0][3],n:m.c.length});
+  else street.push({...base,lbl:st,tag:`street · no ${qNum({unit,num,num2})} on record`});}
+ // The same home recorded under two neighbouring suburbs (a boundary street) is offered once; a building with no such unit
+ // is dropped when the unit itself was found on the same street next door.
+ const keep=[];for(const x of found){if(x.nou&&found.some(y=>!y.nou&&y.ck===x.ck&&y.tag!=="street"&&/unit|house/.test(y.tag)))continue;const d=keep.find(y=>y.lbl===x.lbl&&y.loc!==x.loc&&(y.xy==null||x.xy==null||Math.abs(y.xy-x.xy)<600));
+  if(!d)keep.push(x);else{const[a,b]=(x.n||1)>(d.n||1)?[x,d]:[d,x];if(a===x)keep[keep.indexOf(d)]=x;a.alt=[...(a.alt||[]),{loc:b.loc,n:b.n||1},...(b.alt||[])];}}
+ return out.concat(keep.length?keep:street.slice(0,5));}
+const nN=x=>String(x||"").toUpperCase().replace(/\s+/g,"");
+const sgLbl=x=>x.lbl||`${x.num?qNum(x)+" ":""}${x.st}`;
 function renderSugg(){const ul=$("sugg");ul.hidden=!suggs.length;$("find").setAttribute("aria-expanded",!!suggs.length);
- ul.innerHTML=suggs.map((x,i)=>`<li role="option" data-i="${i}" aria-selected="${i===suggI}">${x.type==="sub"?`${esc(title(x.loc))}<span>suburb</span>`:`${x.num?esc(qNum(x))+" ":""}${esc(x.st)}, ${esc(title(x.loc))}${x.num?"":"<span>street</span>"}`}</li>`).join("");}
-function pickSugg(x){suggs=[];renderSugg();if(!x)return;$("find").value=x.type==="sub"?title(x.loc):`${x.num?qNum(x)+" ":""}${x.st}, ${title(x.loc)}`;
- if(x.type==="sub"){P_SEL=null;select(x.loc);}else openAddress(x.loc,x.st,x.num,x.unit,false,x.num2);}
+ ul.innerHTML=suggs.map((x,i)=>`<li role="option" data-i="${i}" aria-selected="${i===suggI}">${x.type==="sub"?`${esc(title(x.loc))}<span>suburb</span>`:`${esc(sgLbl(x))}, ${esc(title(x.loc))}${x.tag?`<span>${esc(x.tag)}</span>`:x.num?"":"<span>street</span>"}`}</li>`).join("");}
+function pickSugg(x){suggs=[];renderSugg();if(!x)return;$("find").value=x.type==="sub"?title(x.loc):`${sgLbl(x)}, ${title(x.loc)}`;
+ if(x.type==="sub"){P_SEL=null;select(x.loc);}else openAddress(x.loc,x.st,x.num,x.unit,false,x.num2,x.alt);}
 function searchWire(){const f=$("find");let t=0,seq=0;
  f.addEventListener("input",()=>{clearTimeout(t);t=setTimeout(async()=>{const my=++seq,r=await suggest(f.value);if(my!==seq)return;suggs=r;suggI=r.length?0:-1;renderSugg();},120);});
  f.addEventListener("focus",()=>{streetIndex();});
@@ -3421,33 +3452,44 @@ const uNorm=u=>String(u||"").toUpperCase().replace(/\s+/g,"");
 // each home's number as written in the records, read once per suburb: a unit typed into the number ("2/118-122") and ranges ("21 - 19")
 const pA=R=>R._pa||(R._pa=R.p.map(p=>{let n=String(p[1]||"").toUpperCase().replace(/\s+/g,""),u=uNorm(p[2]);const m=n.match(/^([0-9A-Z]+)\/(.+)$/);if(m){if(!u)u=m[1];n=m[2];}
  const r=n.match(/^(\d+)[A-Z]?-(\d+)[A-Z]?$/);return{n,u,lo:r?Math.min(+r[1],+r[2]):null,hi:r?Math.max(+r[1],+r[2]):null};}));
-async function openAddress(loc,st,num,unit,exact,num2){try{if(!(window.PR&&window.PR[loc]))await loadJS(`data/props/${pslug(loc)}.js`);}catch(e){P_SEL={loc,err:true};detail();return;}
- const R=window.PR[loc],nk=norm(st).join(" "),sis=new Set(R.st.map((x,i)=>norm(x).join(" ")===nk?i:-1).filter(i=>i>=0)),onSt=R.p.filter(p=>sis.has(p[0]));   // every spelling of the street
- let c=num2&&!exact?[]:onSt.filter(p=>!num||p[1].toUpperCase()===String(num).toUpperCase());if(unit||exact)c=c.filter(p=>uNorm(p[2])===uNorm(unit));   // "1-18": read as unit 1 of 18 or a range before house 1
- if(!c.length&&num&&!exact){const A=pA(R),ix=new Map(R.p.map((p,i)=>[p,i])),N=uNorm,at=p=>A[ix.get(p)],iv=n=>parseInt(n),
-  isN=(a,n)=>!!n&&(a.n===N(n)||(a.lo!=null&&iv(n)>=a.lo&&iv(n)<=a.hi)),q=[];
+// Every home at a number, trying each way the records and the typed address can be written. lvl "exact": the home (or
+// every home at the number when no unit was typed); "bld": the unit isn't on record, so every home at its number.
+function homesAt(R,on,num,unit,num2,exact){if(!num)return{c:on,lvl:""};const A=pA(R),ix=R._ix||(R._ix=new Map(R.p.map((p,i)=>[p,i]))),N=uNorm,at=p=>A[ix.get(p)],iv=n=>parseInt(n),
+ isN=(a,n)=>!!n&&(a.n===N(n)||(a.lo!=null&&iv(n)>=a.lo&&iv(n)<=a.hi)),q=[];
+ if(!num2||exact)q.push(p=>{const a=at(p);return a.n===N(num)&&(!(unit||exact)||a.u===N(unit));});   // "1-18": read as unit 1 of 18 or a range before house 1
+ if(!exact){
   if(unit)q.push(p=>{const a=at(p);return isN(a,num)&&a.u===N(unit);});                 // the unit is written into the number in the records
   if(unit)q.push(p=>{const a=at(p);return isN(a,unit)&&a.u===N(num);});                 // 86/506: number and unit the wrong way round
   if(num2){q.push(p=>{const a=at(p);return isN(a,num2)&&a.u===N(num);});                // 506-86: unit, dash, number
    q.push(p=>{const a=at(p);return isN(a,num)&&a.u===N(num2);});
    q.push(p=>{const a=at(p);return a.lo!=null&&a.lo===Math.min(iv(num),iv(num2))&&(!unit||a.u===N(unit));});}   // a range: 84-88 or 88-84
-  q.push(p=>{const a=at(p);return isN(a,num)&&(!unit||a.u===N(unit));});               // 86 inside a recorded 84-88
-  if(unit)q.push(p=>isN(at(p),num));                                                   // that unit isn't on record: every home at the number
-  for(const f of q){const cc=onSt.filter(f);if(cc.length){c=cc;break;}}}
- P_SEL={loc,st,num,unit,R,street:onSt,list:c.length===1?null:(c.length?c:onSt),p:c.length===1?c[0]:null,miss:!c.length};
- const pr=P_SEL.p||P_SEL.list.find(p=>p[3]!=null);
- if(pr&&pr[3]!=null&&map){const ll=[150+pr[3]/1e5,-34+pr[4]/1e5];if(!pMarker)pMarker=new maplibregl.Marker({color:hiC()});pMarker.setLngLat(ll).addTo(map);map.flyTo({center:ll,zoom:P_SEL.p?16:15,duration:800});}
+  q.push(p=>{const a=at(p);return isN(a,num)&&(!unit||a.u===N(unit));});}              // 86 inside a recorded 84-88
+ for(const f of q){const c=on.filter(f);if(c.length)return{c,lvl:"exact"};}
+ if(unit&&!exact){const c=on.filter(p=>isN(at(p),num));if(c.length)return{c,lvl:"bld"};}   // that unit isn't on record: every home at the number
+ return{c:[],lvl:""};}
+const onStreet=(R,st)=>{const k=skey(st),sk=pmSk(R);return R.p.filter(p=>sk[p[0]]===k);};   // every spelling of the street
+// the street's name as most of its records spell it
+const stName=(R,on)=>{const n={};let b=null;for(const p of on){n[p[0]]=(n[p[0]]||0)+1;if(b==null||n[p[0]]>n[b])b=p[0];}return b==null?"":R.st[b];};
+// alt: the same address recorded under a neighbouring suburb as well (a boundary street), linked from the page
+async function openAddress(loc,st,num,unit,exact,num2,alt){const R=await propsGet(loc);if(!R){P_SEL={loc,err:true};detail();return;}
+ const onSt=onStreet(R,st),{c,lvl}=homesAt(R,onSt,num,unit,num2,exact),stN=stName(R,onSt)||st;
+ // several units at one number in one building: the building's page (a unit that isn't on record lands here too)
+ let bk=null;if(num&&c.length>1&&c.every(p=>p[5]===1)){const ks=new Set(c.map(p=>pmBKey(R,p)));if(ks.size===1&&pmGroups(R)[[...ks][0]])bk=[...ks][0];}
+ const note=lvl==="bld"?`There's no sale on record for unit ${nN(unit)} here, so this is every sale at ${nN(num)} ${stN}.`:"";
+ P_SEL=bk?{loc,st:stN,num:pmNum(c[0][1]),unit:"",R,street:onSt,list:null,p:null,miss:false,bk,bld:true,bm:"p",note,alt,q:[num,unit,num2]}
+  :{loc,st:stN,num,unit,num2,R,street:onSt,list:c.length===1?null:(c.length?c:onSt),p:c.length===1?c[0]:null,miss:!!num&&!c.length,note,alt,q:[num,unit,num2]};
+ // The map: a home, building or number gets the pin; a street gets no pin (no home on it is "the" one), just framed and
+ // its road lit up (Dan, 3 Dec: searching a street used to pin a random house).
+ if(map){const pts=(P_SEL.p?[P_SEL.p]:c.length?c:onSt).filter(p=>p[3]!=null);
+  if(num&&c.length&&pts.length){const ll=[150+pmMid(pts.map(p=>p[3]))/1e5,-34+pmMid(pts.map(p=>p[4]))/1e5];pmPin(ll);map.flyTo({center:ll,zoom:16.3,duration:800});}
+  else{if(pMarker)pMarker.remove();if(pts.length){const xs=pts.map(p=>150+p[3]/1e5),ys=pts.map(p=>-34+p[4]/1e5);
+   map.fitBounds([[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]],{padding:80,maxZoom:16.5,duration:800});}}}
  sel=loc;paintMap();detail();if(window.innerWidth<1000)$("detail").scrollIntoView({behavior:"smooth"});}
 function propEstimate(loc,unit,price,day){const rg=((byKey[loc+"|house"]||byKey[loc+"|unit"])||[])[C.region]||"all";if(!MS||!MS.ad)return null;const k=loc+"|"+(unit?"unit":"house");let i=MS.ad.findIndex(a=>a>=day);
  const early=i<0?false:i===0&&day<MS.ad[0]-200;if(i<0)i=TL;let a=sv(k,1,i),b=sv(k,1,TL),src="suburb";
  if(a==null||b==null){const m=(MS.mkt[rg]||MS.mkt.all)[unit?"unit":"house"];a=m[i]*1000;b=m[TL]*1000;src="sydney";}
  if(!a||!b)return null;return{v:price*b/a,ch:b/a-1,src,early};}
 const sAddr=a=>`${a[0]?a[0]+"/":""}${a[1]} ${a[2]}`;
-// links out to the big listing sites for one address (1 Dec): a search scoped to each site, which lands on the property's page
-// there without guessing their URL formats
-function extLinks(ad,loc){const r=byKey&&(byKey[loc+"|house"]||byKey[loc+"|unit"]),pc=r?r[C.postcode]:"",q=`${ad} ${title(loc.replace(/ \d{4}$/,""))} NSW ${pc}`.trim(),
- g=site=>`https://duckduckgo.com/?q=${encodeURIComponent("\\"+q+" site:"+site)}`;
- return`<p class="extl"><a href="${g("realestate.com.au")}" target="_blank" rel="noopener">realestate.com.au ↗</a><a href="${g("domain.com.au")}" target="_blank" rel="noopener">Domain ↗</a></p>`;}
 // the street you searched or opened, picked out on the map (1 Dec): the base map's own road lines by name, every spelling
 const RDFULL={st:"street",rd:"road",ave:"avenue",av:"avenue",dr:"drive",pl:"place",cres:"crescent",cr:"crescent",cl:"close",ct:"court",pde:"parade",pd:"parade",hwy:"highway",tce:"terrace",cct:"circuit",bvd:"boulevard",blvd:"boulevard",gr:"grove",sq:"square",esp:"esplanade",la:"lane",ln:"lane",pwy:"parkway",wy:"way",cir:"circle",gdns:"gardens",gld:"glade",hts:"heights",mews:"mews",row:"row",rise:"rise",vw:"view",wk:"walk",ch:"chase",cnr:"corner",prom:"promenade",tr:"trail",pkwy:"parkway"};
 let roadK=null;
@@ -3457,15 +3499,36 @@ function roadHi(st){if(typeof map==="undefined"||!map||!ready||!map.getSource("o
    paint:{"line-color":"#F5C542","line-opacity":.6,"line-width":["interpolate",["linear"],["zoom"],11,3,14,6,16,10,18,16]}},before);}
  if(!st){map.setFilter("roadhi",["==",["get","name"],"\u0000"]);return;}
  let w=String(st).toLowerCase().replace(/[^a-z0-9' ]/g," ").split(/\s+/).filter(Boolean);while(w.length>2&&w[w.length-1]===w[w.length-2])w.pop();   // "Nancarrow Ave Ave"
- const last=w[w.length-1],full=RDFULL[last]||last,base=w.slice(0,-1).join(" "),cap=s=>s.replace(/\b[a-z]/g,c=>c.toUpperCase()),V=[...new Set([w.join(" "),base+" "+full,base+" "+last].map(cap))];
+ const DF={n:"north",nth:"north",north:"north",s:"south",sth:"south",south:"south",e:"east",east:"east",w:"west",west:"west"};
+ const dir=w.length>2&&DF[w[w.length-1]]?DF[w.pop()]:"",ds=dir?["",dir,dir[0]]:[""];   // "Alfred St N" = "Alfred Street North" on the base map
+ const last=w[w.length-1],full=RDFULL[last]||last,base=w.slice(0,-1).join(" "),cap=s=>s.trim().replace(/\b[a-z]/g,c=>c.toUpperCase()),V=[...new Set([w.join(" "),base+" "+full,base+" "+last].flatMap(x=>ds.map(d=>x+" "+d)).map(cap))];
  map.setFilter("roadhi",["in",["get","name"],["literal",V]]);}
-function propHtml(){const S=P_SEL,loc=S.loc;if(S.bld&&S.R)return pmBldHtml(S);const stBack=S.p&&S.street&&S.street.length>1?`<button class="linkbtn" id="propStreet" style="margin-right:18px">Sales on ${esc(S.st)} (${S.street.length} homes) →</button>`:"";
- const back=`<p style="margin:0 0 10px">${stBack}<button class="linkbtn" id="propBack">${esc(title(loc))} overview →</button></p>`;
- if(S.err)return back+`<h2>Address search unavailable</h2><p class="empty">The property files are missing. Run <code>python tools/build_points.py</code>.</p>`;
+/* ---- the list of sales on a street or in a building (Dan, 3 Dec): sorted newest first, by number or by price, and cut off
+   a week, month, year, 5 or 10 years back (or every sale since 1990). One setting for every list, kept in this browser. ---- */
+let slSort=store.get("hs_slsort")||"date",slPer=store.get("hs_slper")||"all";
+const SL_P=[["w","Week",7],["m","Month",31],["y","Year",365.25],["5y","5 years",1826.25],["10y","10 years",3652.5],["all","All",0]];
+const slRows=(ps,R)=>{const ix=R._ix||(R._ix=new Map(R.p.map((p,i)=>[p,i]))),out=[];for(const p of ps){const k=ix.get(p);p[7].forEach((x,j)=>out.push({p,k,x,pv:j?p[7][j-1]:null}));}return out;};
+function slHtml(rows,cls,lab){const end=MS&&MS.ad?MS.ad[MS.ad.length-1]:Math.max(0,...rows.map(r=>r.x[0])),per=SL_P.find(a=>a[0]===slPer)||SL_P[5],L=rows.filter(r=>!per[2]||r.x[0]>end-per[2]),
+ nb=p=>parseInt(String(p[1]).replace(/^.*\//,""))||0,byN=(a,b)=>nb(a.p)-nb(b.p)||String(a.p[1]).localeCompare(String(b.p[1]),undefined,{numeric:true})||String(a.p[2]||"").localeCompare(String(b.p[2]||""),undefined,{numeric:true})||b.x[0]-a.x[0];
+ L.sort(slSort==="price"?(a,b)=>b.x[2]-a.x[2]||b.x[0]-a.x[0]:slSort==="num"?byN:(a,b)=>b.x[0]-a.x[0]);
+ const cap=400,ctl=`<div class="slctl"><label class="slsort"><span>Sort</span><select data-slsort aria-label="Sort the sales">${[["date","Newest first"],["num","Number"],["price","Price, highest first"]].map(([k,l])=>`<option value="${k}"${k===slSort?" selected":""}>${l}</option>`).join("")}</select></label>
+  <div class="seg slper" role="group" aria-label="How far back">${SL_P.map(([k,l])=>`<button type="button" data-slper="${k}" aria-pressed="${k===slPer}">${l}</button>`).join("")}</div></div>
+  <p class="note slcount">${L.length.toLocaleString("en-AU")} ${L.length===1?"sale":"sales"}${per[2]?` in the past ${per[1].toLowerCase()}`:" since 1990"}${L.length>cap?`, showing ${slSort==="date"?"the latest":"the first"} ${cap}`:""}</p>`;
+ return ctl+(L.length?`<div class="${cls}">${L.slice(0,cap).map(r=>{const ok=r.pv&&!r.x[3]&&!r.pv[3],ch=ok?r.x[2]/r.pv[2]-1:null;
+   return`<button data-k="${r.k}">${esc(lab(r.p))}<span>${dollars(r.x[2])}${r.x[3]>1?` (${r.x[3]} homes)`:""}${ch!=null?` <b class="${ch<0?"neg":"pos"}">${signed(ch,0)}</b>`:""} · ${dday(r.x[0]).replace(/^\d+ /,"")}</span></button>`;}).join("")}</div>`
+  :`<p class="empty">No sales in that time. <button type="button" class="linkbtn" data-slper="all">Show every sale</button></p>`);}
+function slWire(el){el.querySelectorAll("[data-alt]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const S=P_SEL,x=S.alt[+a.dataset.alt],[n,u,n2]=S.q||[];openAddress(x.loc,S.st,n,u,false,n2);}));
+ const s=el.querySelector("[data-slsort]");s&&s.addEventListener("change",()=>{slSort=s.value;store.set("hs_slsort",slSort);detail();});
+ el.querySelectorAll("[data-slper]").forEach(b=>b.addEventListener("click",()=>{slPer=b.dataset.slper;store.set("hs_slper",slPer);detail();}));}
+const altNote=S=>S.alt&&S.alt.length?`<p class="note">Also on record under ${S.alt.map((a,i)=>`<a href="#" data-alt="${i}">${esc(title(a.loc))}</a> (${a.n} ${a.n===1?"home":"homes"})`).join(", ")}: the street runs along the suburb boundary.</p>`:"";
+// The close button on an address, street or building page: back to the suburb (Dan, 3 Dec: no "forward" links up top)
+const propX=()=>`<button class="dclose" id="propX" aria-label="Close this address" title="Close">×</button>`;
+function propHtml(){const S=P_SEL,loc=S.loc;if(S.bld&&S.R)return pmBldHtml(S);
+ if(S.err)return`<div class="dhead"><h2>Address search unavailable</h2>${propX()}</div><p class="empty">The property files are missing. Run <code>python tools/build_points.py</code>.</p>`;
  const R=S.R,addr=p=>`${p[2]?p[2].replace(/\s+/g,"")+"/":""}${p[1]?p[1]+" ":""}${R.st[p[0]]}`;
- if(!S.p){const tn=parseInt(S.num)||0,L=S.list.slice().sort((a,b)=>(tn?Math.abs((parseInt(a[1])||0)-tn)-Math.abs((parseInt(b[1])||0)-tn):0)||(parseInt(a[1])||0)-(parseInt(b[1])||0)||String(a[2]).localeCompare(String(b[2]),undefined,{numeric:true}));
-  return back+`<h2>${esc(S.st)}</h2><p class="sub">${esc(title(loc))}</p><p class="note">${S.miss&&S.num?`No recorded sale at ${esc((S.unit?S.unit+"/":"")+S.num)} ${esc(S.st)} since 1990. `:""}${L.length} ${L.length===1?"property has":"properties have"} sold on this street${S.num&&!S.miss?" at that number":""}. Pick one:</p>
-  <div class="plist">${L.slice(0,300).map(p=>{const last=p[7][p[7].length-1];return`<button data-k="${R.p.indexOf(p)}">${esc(addr(p))}<span>${money(last[2])}${last[3]>1?` (${last[3]}-property sale)`:""}${p[8]&&p[8][0]==="p"?" (subdivided)":""} · ${dday(last[0]).replace(/^\d+ /,"")}</span></button>`;}).join("")}</div>`;}
+ if(!S.p){const whole=S.list===S.street,hd=whole?S.st:`${qNum({num:S.num,num2:S.num2})} ${S.st}`;
+  return`<div class="dhead"><div><h2>${esc(hd)}</h2><p class="sub" style="margin-bottom:0">${esc(title(loc))} · ${S.list.length} ${S.list.length===1?"home":"homes"} with a sale on record</p></div>${propX()}</div>
+  ${altNote(S)}${S.miss&&S.num?`<p class="note">No sale on record at ${esc(qNum(S))} ${esc(S.st)} since 1990, so here's every sale on the street.</p>`:""}${slHtml(slRows(S.list,R),"plist",addr)}`;}
  const p=S.p,unit=p[5]===1,sales=p[7],single=sales.filter(x=>!x[3]),latest=sales[sales.length-1],sub=p[8]||null,last=single.length?single[single.length-1]:latest,estAge=single.length?(MS&&MS.ad?(MS.ad[MS.ad.length-1]-last[0])/365.25:0):0,tooOld=estAge>20,est=!(latest[3]>1)&&single.length&&!(sub&&sub[0]==="p")&&!tooOld?homeValue(loc,unit,last[2],last[0]):null;   // the shared method (23-portfolio.js); over 20 years old, no estimate
  // Sale history as a timeline, newest first: a dated node per sale and a card with the price, change on the sale before, and dates.
  const MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"],L=sales.length;
@@ -3476,7 +3539,7 @@ function propHtml(){const S=P_SEL,loc=S.loc;if(S.bld&&S.R)return pmBldHtml(S);co
    <div class="tl-m">Settled ${dday(x[0])}${x[1]&&x[1]!==x[0]?` · contract ${dday(x[1])}`:""}</div>
    ${pv?`<div class="tl-m">${ok?`${ch<0?"Down":"Up"} ${dollars(Math.abs(x[2]-pv[2]))} on ${dollars(pv[2])}, held ${held}${pa!=null?` · <b class="${pa<0?"neg":"pos"}">${signed(pa,1)} a year</b>`:""}`:`Held ${held} since the sale before`}</div>`:`<div class="tl-m">First sale on record</div>`}
    ${x[3]>1?`<div class="tl-m">Total for ${x[3]} properties sold together, not this home alone.</div>`:x[3]<0?`<div class="tl-m">Unusual for the suburb that year (often a development site, part share or family transfer), so it's left out of medians and value estimates.</div>`:""}</div></li>`;});
- let h=back+`<div class="prop"><h2>${esc(addr(p))}</h2><p class="sub">${esc(title(loc))} · ${unit?"Unit (strata)":"House"}${p[6]?` · ${unit?"lot":"land"} ${p[6].toLocaleString("en-AU")} m²`:""}</p>${extLinks(addr(p),loc)}`;h+=pmBldLine(S)+pmTabs(S,"History");if(S.tab==="bud")return h+pmHomeBudget(S,p,unit,est,last,latest,sub)+"</div>";
+ let h=`<div class="prop"><div class="dhead"><div><h2>${esc(addr(p))}</h2><p class="sub">${esc(title(loc))} · ${unit?"Unit (strata)":"House"}${p[6]?` · ${unit?"lot":"land"} ${p[6].toLocaleString("en-AU")} m²`:""}</p></div>${propX()}</div>${altNote(S)}`;h+=pmBldLine(S)+pmTabs(S,"History");if(S.tab==="bud")return h+pmHomeBudget(S,p,unit,est,last,latest,sub)+"</div>";
  if(sub&&sub[0]==="p")h+=`<div class="est"><div class="l" style="font-size:12.5px;color:var(--slate)">This lot was subdivided</div><p style="margin:4px 0 0">Around ${sub[1]} it was redeveloped as ${esc(sub[3])}: ${sub[4].map(a=>`<a href="#" data-sub="${esc(JSON.stringify(a))}">${esc(sAddr(a))}</a>`).join(", ")}${sub[2]>sub[4].length?` and ${sub[2]-sub[4].length} more`:""}. The home that sold here no longer exists, so there's no value estimate.</p><p class="note" style="margin:4px 0 0">Worked out from the sales records: the old property stopped selling and new ones appeared at the same number. The type of home is a best guess from titles and lot sizes.</p></div>`;
  else if(sub&&sub[0]==="c")h+=`<p class="note" style="margin:0 0 10px">Built after the original lot, ${esc(sAddr(sub[2]))}, was subdivided around ${sub[1]}. <a href="#" data-sub="${esc(JSON.stringify(sub[2]))}">See its earlier sales</a>.</p>`;
  const skipped=latest!==last&&latest[3]<0?`The latest sale (${dollars(latest[2])}, ${new Date(SP_EP+latest[0]*864e5).getUTCFullYear()}) was unusual for the suburb, so it isn't used here. `:"";
@@ -4034,10 +4097,14 @@ function thenBox(k){if(!MS||isLatest())return"";if(RNG)return periodBox(k);const
   <div class="stat"><div class="v">${signed(tg(k,12))}</div><div class="l">On a year before</div></div></div>
   <p class="note">${sv(k,4)} sales in that year.${since!=null?` Since then the median has moved <b>${signed(since)}</b>${pa!=null?`, ${signed(pa)} a year`:""}.`:""} The dashed line on the charts marks this point.</p></div>`;}
 const dLoading={};function detLoad(L){if(dLoading[L])return;dLoading[L]=1;const el=document.createElement("script");el.src=`data/web/det_${L}.js`;el.onload=()=>detail();document.head.appendChild(el);}
-/* ---- the side panel's history (Dan, 1 Dec): Back always returns to the exact view you came from (suburb tab, sales
-   list, street, building, property) and where you'd scrolled to; streets and buildings are links forward. ---- */
-let NAV=[],navCur=null,navGo=false;
-const navKey=()=>{const P=P_SEL;return{sel,dtab,P:P?{loc:P.loc,p:P.p,list:P.list,st:P.st,bld:!!P.bld,bk:P.bk,tab:P.tab,num:P.num,unit:P.unit,miss:P.miss,R:P.R,street:P.street}:null};};
+/* ---- the side panel's history (Dan, 1 Dec; reworked 3 Dec): Back only appears when something clicked inside the panel
+   replaced the whole page (a home in a sales list, a suburb in "Suburbs in view", a building from one of its units), and
+   returns to that page where you'd scrolled to. Anything from the map or the search starts afresh with no Back, and
+   switching tabs within a page isn't a step. No forward links. ---- */
+let NAV=[],navCur=null,navGo=false,navIn=0;
+document.addEventListener("pointerdown",e=>{navIn=e.target.closest&&e.target.closest("#detail")?Date.now():0;},true);
+document.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")navIn=document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#detail")?Date.now():0;},true);
+const navKey=()=>{const P=P_SEL;return{sel,dtab,P:P?{loc:P.loc,p:P.p,list:P.list,st:P.st,bld:!!P.bld,bk:P.bk,tab:P.tab,num:P.num,unit:P.unit,num2:P.num2,miss:P.miss,R:P.R,street:P.street,note:P.note,alt:P.alt,q:P.q,bm:P.bm}:null};};
 const navSame=(a,b)=>a&&b&&a.sel===b.sel&&a.dtab===b.dtab&&!a.P===!b.P&&(!a.P||a.P.loc===b.P.loc&&a.P.p===b.P.p&&a.P.list===b.P.list&&a.P.bld===b.P.bld&&a.P.bk===b.P.bk&&a.P.st===b.P.st);
 function navLabel(s){const P=s.P;if(P){if(P.bld&&P.R){try{return pmBName(P.R,pmGroups(P.R)[P.bk]||[]);}catch(e){return"the building";}}if(P.p&&P.R)return`${P.p[2]?P.p[2].replace(/\s+/g,"")+"/":""}${P.p[1]?P.p[1]+" ":""}${P.R.st[P.p[0]]}`;return P.st||title(P.loc);}
  if(s.sel){const t={overview:"",trends:" · Trends",sales:" · Sales",rents:" · Rents",budget:" · Your budget"}[s.dtab]||"";return title(s.sel)+t;}return"the map view";}
@@ -4045,14 +4112,15 @@ function navBack(){const s=NAV.pop();if(!s)return;navGo=true;sel=s.sel;dtab=s.dt
  if(P_SEL&&P_SEL.p&&P_SEL.p[3]!=null)pmPin([150+P_SEL.p[3]/1e5,-34+P_SEL.p[4]/1e5]);else if(!P_SEL&&pMarker)pMarker.remove();
  try{paintMap();}catch(e){}detail();navGo=false;const el=$("detail");el.scrollTop=s.sc||0;if(s.sc)setTimeout(()=>{el.scrollTop=s.sc;},350);}
 function detail(){const el=document.getElementById("detail"),k=navKey();
- if(!navSame(k,navCur)){if(navCur&&!navGo){navCur.sc=el.scrollTop;NAV.push(navCur);if(NAV.length>40)NAV.shift();}navCur=k;}
+ if(!navSame(k,navCur)){const inP=navIn&&Date.now()-navIn<8000,tabOnly=navCur&&!k.P&&!navCur.P&&k.sel===navCur.sel;
+  if(!navGo){if(!inP)NAV=[];else if(navCur&&!tabOnly){navCur.sc=el.scrollTop;NAV.push(navCur);if(NAV.length>40)NAV.shift();}}navCur=k;}
  detailRender();try{roadHi(P_SEL&&P_SEL.st&&!P_SEL.err?P_SEL.st:null);}catch(e){}
  if(NAV.length){const last=NAV[NAV.length-1];el.insertAdjacentHTML("afterbegin",`<p class="navback"><button class="linkbtn" id="navBack">← Back to ${esc(navLabel(last))}</button></p>`);$("navBack").addEventListener("click",navBack);}}
 function detailRender(){const el=document.getElementById("detail");
- if(P_SEL){el.innerHTML=propHtml();const b=$("propBack");b&&b.addEventListener("click",()=>{P_SEL=null;if(pMarker)pMarker.remove();detail();});
+ if(P_SEL){el.innerHTML=propHtml();const b=$("propX");b&&b.addEventListener("click",()=>{navIn=0;NAV=[];P_SEL=null;if(pMarker)pMarker.remove();detail();});slWire(el);
   el.querySelectorAll("[data-sub]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const[u,n,st0]=JSON.parse(a.dataset.sub);
    const st=(P_SEL.R.st.find(x=>x.toUpperCase()===st0.toUpperCase()))||st0;openAddress(P_SEL.loc,st,n,u||"",true);}));
-  pmWire(el);const sb=$("propStreet");sb&&sb.addEventListener("click",()=>{P_SEL.bld=false;P_SEL.p=null;P_SEL.list=P_SEL.street;P_SEL.num=null;P_SEL.unit=null;P_SEL.miss=false;detail();});
+  pmWire(el);
   el.querySelectorAll(".plist button").forEach(x=>x.addEventListener("click",()=>{const p=P_SEL.R.p[+x.dataset.k];P_SEL.p=p;P_SEL.list=null;
    if(p[3]!=null&&map){const ll=[150+p[3]/1e5,-34+p[4]/1e5];if(!pMarker)pMarker=new maplibregl.Marker({color:hiC()});pMarker.setLngLat(ll).addTo(map);map.flyTo({center:ll,zoom:16,duration:600});}detail();}));return;}
  if(!sel){inViewPanel(el);return;}
@@ -4107,7 +4175,7 @@ const whenTxt=()=>RNG?`${mlabel(RNG.a)} to ${mlabel(RNG.b)}`:`sales ${mshift(ti,
 const dHead=(name,sub,loc)=>`<div class="dhead"><div><h2>${esc(name)}</h2><p class="sub" style="margin-bottom:0">${sub}</p></div>${loc?favBtn(loc,1):""}<button class="dclose" id="dClose" aria-label="Close this suburb">×</button></div>`;
 function bindPanel(el){const c=el.querySelector("#dClose");c&&c.addEventListener("click",closeSel);
  const z=el.querySelector("[data-zoomp]");z&&z.addEventListener("click",e=>{e.preventDefault();zoomP=!zoomP;detail();});}
-function closeSel(){sel=null;P_SEL=null;spUnpin();if(pMarker)pMarker.remove();paintMap();detail();table(false);}
+function closeSel(){navIn=0;NAV=[];sel=null;P_SEL=null;spUnpin();if(pMarker)pMarker.remove();paintMap();detail();table(false);}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&(sel||P_SEL)&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))closeSel();});
 // overview for a past month or a chosen period: figures then, plus how they compare with today
 function histOverview(k,r){const rk=r[C.postcode]+"|"+seg,now=sv(k,1,TL)||r[C.med_now],rNow=rv(rk,TL);
@@ -5407,7 +5475,7 @@ const TOURS={map:[
  ["#metric","Colour the map","Choose what the colours show: prices, price changes, rental yield, or what fits your budget once you've entered it."],
  ["#find","Search","Jump to a suburb or a street address and see its sales history."],
  ["#map|#detail","The map","Hover a suburb for its figure and click it for the full story in the panel on the right."],
- ["#mfBtn|#map","Every sale, on the map","Open Filters and pick a period to see every home sold as a dot, coloured by price. You can narrow them by price and land size there too. Click a dot for the address, the price and that home's earlier sales.",{enter(){tourMap=map?{sp:spMode,c:map.getCenter(),z:map.getZoom()}:{sp:spMode};if(map)map.jumpTo({center:[151.214,-33.886],zoom:13.6});setSp("year");},exit(){if(!tourMap)return;setSp(tourMap.sp);if(map&&tourMap.c)map.jumpTo({center:tourMap.c,zoom:tourMap.z});tourMap=null;}}],
+ ["#mfBtn|#map","Every sale, on the map","Open Sales and pick a period to see every home sold as a dot (click the colour key to change their colours). You can narrow them by price and land size there too. Click a dot for the address, the price and that home's earlier sales.",{enter(){tourMap=map?{sp:spMode,c:map.getCenter(),z:map.getZoom()}:{sp:spMode};if(map)map.jumpTo({center:[151.214,-33.886],zoom:13.6});setSp("year");},exit(){if(!tourMap)return;setSp(tourMap.sp);if(map&&tourMap.c)map.jumpTo({center:tourMap.c,zoom:tourMap.z});tourMap=null;}}],
  ["#legend","Colour key","What each colour means. Hatched means too few sales to say. Hide it with the × and bring it back with the Colour key button.",{enter(){window._lg=lgMin;lgMin=false;legend();},exit(){lgMin=!!window._lg;legend();}}],
  ["#timebar","Travel in time","Press play to watch prices since 1990, or drag to any month. Press, hold and drag to pick a period and colour the map by growth across it."],
  ["#layersBtn","More","Individual sales, colour schemes, aerial photos and arranging the map."],
@@ -5452,8 +5520,7 @@ document.querySelectorAll(".seg button[data-base]").forEach(b=>b.addEventListene
  if(ready){const sat=b.dataset.base==="sat";map.setLayoutProperty("sat","visibility",sat?"visible":"none");
   const o=document.getElementById("opac");if(sat&&+o.value>45){o.value=40;setOpacity(.4);}else if(!sat&&+o.value<60){o.value=72;setOpacity(.72);}}}));
 document.getElementById("opac").addEventListener("input",e=>setOpacity(+e.target.value/100));
-function palUI(){$("pals").innerHTML=Object.entries(PALS).map(([k,s])=>`<button data-pal="${k}" aria-pressed="${k===pal}" title="${k}" style="background:linear-gradient(90deg,${s.join(",")})"></button>`).join("");}
-palUI();$("pals").addEventListener("click",e=>{const b=e.target.closest("[data-pal]");if(!b)return;pal=b.dataset.pal;try{localStorage.setItem("hs_pal2",pal);}catch(x){}palUI();paintMap();});
+function palUI(){}   // price colours are picked from the colour key now (Dan, 3 Dec), not under More
 document.getElementById("metric").addEventListener("change",e=>{metric=e.target.value;autoFrom=null;paintMap();planChip();detail();if(METRICS[metric].needs&&!(METRICS[metric].rent?rb:buyLim())){const i=$("mbudIn");i&&i.focus();}});
 ["minn","fAfford"].forEach(id=>document.getElementById(id).addEventListener("input",()=>table()));
 searchWire();
@@ -5618,7 +5685,8 @@ rFillAll();
  if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&!store.get("hs_alive_seen")){const els=[...$("ptStats").querySelectorAll("b")],t0=performance.now();els.forEach(e=>{const m=e.textContent.match(/^([\d.,]+)(.*)$/);e._v=m?parseFloat(m[1].replace(/,/g,"")):null;e._s=m?m[2]:"";e._d=m&&m[1].includes(".")?1:0;e._c=m&&m[1].includes(",");e._t=e.textContent;});
   const step=t=>{const k=Math.min(1,(t-t0)/900),q=1-Math.pow(1-k,3);els.forEach(e=>{if(e._v==null)return;const v=e._v*q;e.textContent=k===1?e._t:(e._c?Math.round(v).toLocaleString("en-AU"):v.toFixed(e._d))+e._s;});if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);}
  let rzT,rzW=innerWidth;addEventListener("resize",()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(SIM&&!$("tabBudget").hidden)bxChart();if(innerWidth!==rzW){rzW=innerWidth;headline();}},200);});
- $("legend").addEventListener("click",e=>{if(e.target.closest(".lg-x,.lg-open")){lgMin=!lgMin;store.set("hs_lg",lgMin);legend();return;}if(e.target.closest(".lg-cs")){const P=$("lgpop");if(P&&!P.hidden)P.hidden=true;else csPop();}});
+ $("legend").addEventListener("click",e=>{if(e.target.closest(".lg-x,.lg-open")){lgMin=!lgMin;store.set("hs_lg",lgMin);legend();return;}if(e.target.closest(".lg-cs")){const P=$("lgpop");if(P&&!P.hidden&&P._kind==="cs")P.hidden=true;else csPop();}
+  else if(e.target.closest(".lg-sp")){const P=$("lgpop");if(P&&!P.hidden&&P._kind==="sp")P.hidden=true;else spcPop();}});
  $("detail").addEventListener("click",e=>{const svg=e.target.closest&&e.target.closest(".chart svg[data-hov]");if(!svg||!MS)return;const hov=JSON.parse(svg.dataset.hov);if(!hov.q)return;
   const r=svg.getBoundingClientRect(),vx=(e.clientX-r.left)/r.width*hov.vw;let k=0;hov.xs.forEach((x,i)=>{if(Math.abs(x-vx)<Math.abs(hov.xs[k]-vx))k=i;});const i=qMonth(hov.q[k]);if(i==null)return;stopPlay();setTime(i);});
  $("ptFresh").addEventListener("click",()=>{showTab("map");if(isLatest&&!isLatest())setTime(TL);setSp("week");toMap();});
@@ -5860,7 +5928,7 @@ function ckLoc(sub,pc){if(!sub)return null;const n=String(sub).toUpperCase().tri
 
 const ckUnitType=t=>/apartment|unit|flat|studio/i.test(t||"");
 // The home itself: same street (any spelling), number and unit; else the nearest record to the listing's map point.
-function ckFind(R,L){const nk=L.street?norm(L.street).join(" "):"",sis=new Set(R.st.map((x,i)=>nk&&norm(x).join(" ")===nk?i:-1).filter(i=>i>=0));
+function ckFind(R,L){const nk=L.street?skey(L.street):"",sis=new Set(R.st.map((x,i)=>nk&&skey(x)===nk?i:-1).filter(i=>i>=0));
  // "74-76" is recorded as 74, "300A" sometimes as "300 A"; a complex is every number sharing the same leading digits (300A, 300B)
  const nK=x=>String(x||"").toUpperCase().replace(/\s+/g,""),num=nK(L.num),first=num.split("-")[0],base=(first.match(/^\d+/)||[""])[0],un=uNorm(L.unit);
  const onSt=R.p.filter(p=>sis.has(p[0]));let atNum=onSt.filter(p=>nK(p[1])===num);if(!atNum.length&&first!==num)atNum=onSt.filter(p=>nK(p[1])===first);
@@ -6080,8 +6148,8 @@ const pfNew=()=>{const used=new Set(PF.props.map(h=>h.c));let c=0;while(used.has
 // ---------- data the estimates need ----------
 async function pfRecLoad(h){if(!h.st)return null;try{if(!(window.PR&&window.PR[h.loc]))await loadJS(`data/props/${pslug(h.loc)}.js`);}catch(e){return null;}
  return pfRec(h);}
-function pfRec(h){const R=window.PR&&window.PR[h.loc];if(!R||!h.st)return null;const nk=norm(h.st).join(" ");
- const sis=new Set(R.st.map((x,i)=>norm(x).join(" ")===nk?i:-1).filter(i=>i>=0));
+function pfRec(h){const R=window.PR&&window.PR[h.loc];if(!R||!h.st)return null;const nk=skey(h.st);
+ const sis=new Set(R.st.map((x,i)=>skey(x)===nk?i:-1).filter(i=>i>=0));
  const c=R.p.filter(p=>sis.has(p[0])&&String(p[1]).toUpperCase()===String(h.num).toUpperCase()&&uNorm(p[2])===uNorm(h.unit));
  if(c.length<2)return c[0]||null;   // two records at one number (street spelt two ways): the one picked holds sale h.rk
  return c.find(p=>h.rk&&p[7].some(x=>x[0]===h.rk[0]&&x[2]===h.rk[1]))||c.sort((a,b)=>b[7].length-a[7].length)[0];}
@@ -6305,7 +6373,7 @@ function pfModal(){let m=$("pfAdd");const A=PFV.add;if(!A){if(m)m.remove();retur
 async function pfPickSugg(x){const A=PFV.add,h=pfNew();h.loc=x.loc;
  if(x.type==="addr"){h.st=x.st;h.num=x.num||"";h.unit=x.unit||"";
   try{if(!(window.PR&&window.PR[x.loc]))await loadJS(`data/props/${pslug(x.loc)}.js`);}catch(e){}
-  const R=window.PR&&window.PR[x.loc];if(R&&x.num){const nk=norm(x.st).join(" "),sis=new Set(R.st.map((s,i)=>norm(s).join(" ")===nk?i:-1).filter(i=>i>=0));
+  const R=window.PR&&window.PR[x.loc];if(R&&x.num){const nk=skey(x.st),sis=new Set(R.st.map((s,i)=>skey(s)===nk?i:-1).filter(i=>i>=0));
    let c=R.p.filter(p=>sis.has(p[0])&&String(p[1]).toUpperCase()===String(x.num).toUpperCase());if(x.unit)c=c.filter(p=>uNorm(p[2])===uNorm(x.unit));
    if(c.length>1){A.pick=c;A.R=R;A.base=h;pfModal();return;}if(c.length===1)return pfPickRec(h,c[0],R);}
   else if(!x.num){A.q=`${x.st}, ${title(x.loc)}`;A.sugg=[];pfModal();const q=$("pfQ");q.value="";q.placeholder=`Add the number: e.g. 12 ${x.st}`;return;}}
@@ -6353,7 +6421,7 @@ document.addEventListener("click",e=>{if(view!=="portfolio")return;const t=e.tar
  if(t.dataset.vmode){cur.vmode=t.dataset.vmode;if(cur.vmode==="own"){cur.val=cur.val||{d:pfToday(),p:null};if(!cur.val.d)cur.val.d=pfToday();}pfRefresh(cur);if(cur.vmode==="own")setTimeout(()=>{const i=document.querySelector('[data-f="val.p"]');i&&i.focus();},30);return;}});
 let pfQT=0,pfQS=0;
 document.addEventListener("input",e=>{const t=e.target;if(view!=="portfolio")return;
- if(t.id==="pfQ"){const A=PFV.add;A.q=t.value;clearTimeout(pfQT);pfQT=setTimeout(async()=>{const my=++pfQS,r=await suggest(t.value);if(my!==pfQS||!PFV.add)return;A.sugg=r;A.pick=null;
+ if(t.id==="pfQ"){const A=PFV.add;A.q=t.value;clearTimeout(pfQT);pfQT=setTimeout(async()=>{const my=++pfQS,r=await suggest(t.value,{loose:true});if(my!==pfQS||!PFV.add)return;A.sugg=r;A.pick=null;
   const ul=$("pfSug");if(ul)ul.innerHTML=r.map((x,i)=>`<li><button data-sg="${i}">${x.type==="sub"?`${esc(title(x.loc))}<span>suburb</span>`:`${x.unit?esc(x.unit)+"/":""}${x.num?esc(x.num)+" ":""}${esc(x.st)}, ${esc(title(x.loc))}${x.num?"":"<span>add the number</span>"}`}</button></li>`).join("");},140);return;}
  const f=t.dataset.f;if(!f)return;const A=PFV.add,cur=A&&A.h||PF.props.find(x=>x.id===PFV.open);if(!cur)return;
  if(t.type!=="date"&&/\.(p|bal|off|rep|pw|costs)$/.test(f))liveFmt(t);
