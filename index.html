@@ -2946,8 +2946,10 @@ function lgPopEl(kind){let P=$("lgpop");
   P.addEventListener("input",e=>{const i=e.target.closest("[data-cc]");if(!i)return;const F=CSF[P._f],cur=CS["c"+P._f]||(F.k===3?["#C2410C","#F4F3EC","#1D4E89"]:["#F3F1E2","#07402F"]);cur[+i.dataset.cc]=i.value;CS["c"+P._f]=cur;csSet(P._f,"custom");});
   document.addEventListener("pointerdown",e=>{if(!P.hidden&&!e.target.closest("#lgpop,#legend"))P.hidden=true;});}
  P._kind=kind;return P;}
-function lgPopAt(P){const lg=$("legend");P.hidden=false;const pr=lg.parentElement.getBoundingClientRect(),r=lg.getBoundingClientRect();P.style.left=Math.max(6,r.left-pr.left)+"px";
- if(r.top-pr.top>P.offsetHeight+16){P.style.top="";P.style.bottom=(pr.bottom-r.top+8)+"px";}else{P.style.bottom="";P.style.top=(r.bottom-pr.top+8)+"px";}}
+function lgPopAt(P){const lg=$("legend");P.hidden=false;const pr=lg.parentElement.getBoundingClientRect(),r=lg.getBoundingClientRect(),h=P.offsetHeight+16;P.style.left=Math.max(6,r.left-pr.left)+"px";
+ if(r.top-pr.top>h){P.style.top="";P.style.bottom=(pr.bottom-r.top+8)+"px";}
+ else if(pr.bottom-r.bottom>h){P.style.bottom="";P.style.top=(r.bottom-pr.top+8)+"px";}
+ else{P.style.top="";P.style.bottom=Math.max(6,pr.bottom-r.bottom)+"px";P.style.left=(r.right-pr.left+8)+"px";}}   // a short window: beside the key
 function csPop(){let P=$("lgpop");const M=METRICS[metric],f=csFam(M);if(!f){if(P)P.hidden=true;return;}
  P=lgPopEl("cs");P._f=f;const F=CSF[f],k=csKey(f),cu=CS["c"+f]||(F.k===3?["#C2410C","#F4F3EC","#1D4E89"]:["#F3F1E2","#07402F"]),cs=csCustom(f)||cu;
  P.innerHTML=`<button class="lgpop-x" aria-label="Close">×</button><div class="t">Colours for ${F.n}</div><div class="lgopts">${Object.entries(F.opts).map(([key,[nm,st]])=>`<button data-cs="${key}" aria-pressed="${key===k}"><i style="background:linear-gradient(90deg,${st.join(",")})"></i>${nm}${key===F.def?" <small>(default)</small>":""}</button>`).join("")}
