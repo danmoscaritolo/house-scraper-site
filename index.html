@@ -3435,7 +3435,7 @@ const PAL={};const addrsGet=loc=>window.PA&&window.PA[loc]?Promise.resolve(windo
 const bkey=st=>{const w=skey(st).split(" ");if(w.length>2&&/^[nsew]$/.test(w[w.length-1]))w.pop();return w.join(" ");};
 const gaSt=(A,st)=>{const k=bkey(st);A._bk=A._bk||A.st.map(bkey);return new Set(A._bk.map((x,i)=>x===k?i:-1).filter(i=>i>=0));};
 const gaAt=(A,st,num)=>{if(!A||!num)return null;const n=parseInt(num),S=gaSt(A,st);return A.a.find(a=>S.has(a[0])&&a[1]===n)||null;};
-const PRL={};const propsGet=loc=>window.PR&&window.PR[loc]?Promise.resolve(window.PR[loc]):PRL[loc]||(PRL[loc]=loadJS(`data/props/${pslug(loc)}.js`).then(()=>window.PR&&window.PR[loc]||null,()=>{delete PRL[loc];return null;}));
+const PRL={};const propsGet=loc=>window.PR&&window.PR[loc]?Promise.resolve(window.PR[loc]):PRL[loc]||(PRL[loc]=Promise.all([loadJS(`data/props/${pslug(loc)}.js`),typeof mvGet==="function"?mvGet(loc):0]).then(()=>window.PR&&window.PR[loc]||null,()=>{delete PRL[loc];return null;}));
 // "502/86 Smith St", "Unit 502, 86 Smith St", "506-86 Smith St", "86/506 Smith St" (the wrong way round), "84-88 Smith St", "2/118-122 Smith St":
 // the numbers are kept as typed and openAddress tries each reading (1 Dec)
 function parseQ(q){const t=q.trim().replace(/\s+/g," ");let m=t.match(/^(?:unit|u|apt|apartment|flat|shop|suite|villa|townhouse)\.?\s*([0-9]+[a-z]?)\s*[,/ ]\s*([0-9]+[a-z]?)(?:\s*-\s*([0-9]+[a-z]?))?,?\s+(.+)$/i);
@@ -3593,7 +3593,7 @@ function propHtml(){const S=P_SEL,loc=S.loc;if(S.bld&&S.R)return pmBldHtml(S);if
  if(!S.p){const whole=S.list===S.street,hd=whole?S.st:`${qNum({num:S.num,num2:S.num2})} ${S.st}`;
   return`<div class="dhead"><div><h2>${esc(hd)}</h2><p class="sub" style="margin-bottom:0">${esc(title(loc))} · ${S.list.length} ${S.list.length===1?"home":"homes"} with a sale on record</p></div>${propX()}</div>${whole?gaList(S):""}
   ${altNote(S)}${S.miss&&S.num?`<p class="note">No sale on record at ${esc(qNum(S))} ${esc(S.st)} since 1990, so here's every sale on the street.</p>`:""}${S.list.length?slHtml(slRows(S.list,R),"plist",addr):""}`;}
- const p=S.p,unit=p[5]===1,sales=p[7],single=sales.filter(x=>!x[3]),latest=sales[sales.length-1],sub=p[8]||null,last=single.length?single[single.length-1]:latest,estAge=single.length?(MS&&MS.ad?(MS.ad[MS.ad.length-1]-last[0])/365.25:0):0,tooOld=estAge>20,est=!(latest[3]>1)&&single.length&&!(sub&&sub[0]==="p")&&!tooOld?homeValue(loc,unit,last[2],last[0]):null;   // the shared method (23-portfolio.js); over 20 years old, no estimate
+ const p=S.p,unit=p[5]===1,sales=p[7],single=sales.filter(x=>!x[3]),latest=sales[sales.length-1],sub=p[8]||null,last=single.length?single[single.length-1]:latest,estAge=single.length?(MS&&MS.ad?(MS.ad[MS.ad.length-1]-last[0])/365.25:0):0,tooOld=estAge>20,mvx=typeof mvOf==="function"?mvOf(loc,p):null,est=!(latest[3]>1)&&!(sub&&sub[0]==="p")&&(single.length||mvx)?homeValue(loc,unit,single.length?last[2]:0,single.length?last[0]:null,mvx):null;   // the shared method (23-portfolio.js); last sale over 20 years old: the model alone, else no estimate
  // Sale history as a timeline, newest first: a dated node per sale and a card with the price, change on the sale before, and dates.
  const MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"],L=sales.length;
  let rows="";sales.slice().reverse().forEach((x,k)=>{const j=L-1-k,pv=sales[j-1],ok=pv&&!x[3]&&!pv[3],yrs=pv?(x[0]-pv[0])/365.25:0,ch=ok?x[2]/pv[2]-1:null,pa=ok&&yrs>=1?Math.pow(x[2]/pv[2],1/yrs)-1:null;
@@ -3607,8 +3607,8 @@ function propHtml(){const S=P_SEL,loc=S.loc;if(S.bld&&S.R)return pmBldHtml(S);if
  if(sub&&sub[0]==="p")h+=`<div class="est"><div class="l" style="font-size:12.5px;color:var(--slate)">This lot was subdivided</div><p style="margin:4px 0 0">Around ${sub[1]} it was redeveloped as ${esc(sub[3])}: ${sub[4].map(a=>`<a href="#" data-sub="${esc(JSON.stringify(a))}">${esc(sAddr(a))}</a>`).join(", ")}${sub[2]>sub[4].length?` and ${sub[2]-sub[4].length} more`:""}. The home that sold here no longer exists, so there's no value estimate.</p><p class="note" style="margin:4px 0 0">Worked out from the sales records: the old property stopped selling and new ones appeared at the same number. The type of home is a best guess from titles and lot sizes.</p></div>`;
  else if(sub&&sub[0]==="c")h+=`<p class="note" style="margin:0 0 10px">Built after the original lot, ${esc(sAddr(sub[2]))}, was subdivided around ${sub[1]}. <a href="#" data-sub="${esc(JSON.stringify(sub[2]))}">See its earlier sales</a>.</p>`;
  const skipped=latest!==last&&latest[3]<0?`The latest sale (${dollars(latest[2])}, ${new Date(SP_EP+latest[0]*864e5).getUTCFullYear()}) was unusual for the suburb, so it isn't used here. `:"";
- if(tooOld&&!(latest[3]>1)&&!(sub&&sub[0]==="p"))h+=`<div class="est"><div class="l" style="font-size:12.5px;color:var(--slate)">No value estimate</div><p class="note" style="margin:4px 0 0">${skipped}The last usable sale was in ${new Date(SP_EP+last[0]*864e5).getUTCFullYear()}, too long ago for a useful estimate: the home may have been renovated or rebuilt since.</p></div>`;
- if(est)h+=`<div class="est"><div class="l" style="font-size:12.5px;color:var(--slate)">Rough value today</div><div class="v num">${money(est.v)}</div><div class="note num" style="margin:2px 0 0">Likely ${money(est.v*(1-est.band))} to ${money(est.v*(1+est.band))} · ${est.ev}</div><p class="note" style="margin:4px 0 0">${skipped}The last sale of ${dollars(last[2])} moved with ${est.src==="suburb"?esc(title(loc))+"'s median "+(unit?"unit":"house"):"the suburb's and region's median"} price since then${est.prem!=null&&Math.abs(est.prem)>=.1?`, allowing for part of its ${est.prem>0?"premium over":"discount to"} the suburb median fading, as it usually does`:""} (${signed(est.ch,0)}). Same method as Portfolio. Renovations, condition and the particular home can move it a long way either side.</p></div>`;
+ if(tooOld&&!est&&!(latest[3]>1)&&!(sub&&sub[0]==="p"))h+=`<div class="est"><div class="l" style="font-size:12.5px;color:var(--slate)">No value estimate</div><p class="note" style="margin:4px 0 0">${skipped}The last usable sale was in ${new Date(SP_EP+last[0]*864e5).getUTCFullYear()}, too long ago for a useful estimate: the home may have been renovated or rebuilt since.</p></div>`;
+ if(est)h+=`<div class="est"><div class="l" style="font-size:12.5px;color:var(--slate)">Rough value today</div><div class="v num">${money(est.v)}</div><div class="note num" style="margin:2px 0 0">Likely ${money(est.v*(1-est.band))} to ${money(est.v*(1+est.band))} · ${est.ev}</div><p class="note" style="margin:4px 0 0">${skipped}${est.src==="model"?`From Plotted's price model for homes like this: land value, land size, building, zoning and location, compared with sales in the suburb and street.${single.length?` The last sale, in ${new Date(SP_EP+last[0]*864e5).getUTCFullYear()}, is too long ago to lean on.`:""}`:`The last sale of ${dollars(last[2])} moved with ${est.src==="suburb"?esc(title(loc))+"'s median "+(unit?"unit":"house"):"the suburb's and region's median"} price since then${est.prem!=null&&Math.abs(est.prem)>=.1?`, allowing for part of its ${est.prem>0?"premium over":"discount to"} the suburb median fading, as it usually does`:""}${est.mv?` (${money(est.an)}), blended with Plotted's price model for this home (land value, land size, building, zoning and location: ${money(est.mv)})`:""}: ${signed(est.ch,0)} on the sale.`} Same method as Portfolio. Renovations, condition and the particular home can move it a long way either side.</p></div>`;
  
  h+=`<h3 class="tl-t">Sale history</h3><ol class="tl">${rows}</ol>
   <p class="note">${latest[3]>1?`Last sold ${dday(latest[0]).replace(/^\d+ /,"")} as one of ${latest[3]} properties in a single sale (often a developer buying a site), so there's no estimate: the home may since have been redeveloped. `:`Contract signed ${dday(latest[1])} for the latest sale. `} NSW Valuer General records from 1990. Sales before 2001 have estimated settlement dates (contract + 6 weeks).</p></div>`;
@@ -6210,7 +6210,7 @@ const pfNew=()=>{const used=new Set(PF.props.map(h=>h.c));let c=0;while(used.has
   loan:{bal:null,rate:6.2,io:false,yrs:25,off:null,rep:null},rent:{pw:null,fee:7,costs:null},det:{beds:null,baths:null,cars:null,land:null,view:"",beach:null}};};
 
 // ---------- data the estimates need ----------
-async function pfRecLoad(h){if(!h.st)return null;try{if(!(window.PR&&window.PR[h.loc]))await loadJS(`data/props/${pslug(h.loc)}.js`);}catch(e){return null;}
+async function pfRecLoad(h){if(!h.st)return null;try{if(!(window.PR&&window.PR[h.loc]))await Promise.all([loadJS(`data/props/${pslug(h.loc)}.js`),mvGet(h.loc)]);else await mvGet(h.loc);}catch(e){return null;}
  return pfRec(h);}
 function pfRec(h){const R=window.PR&&window.PR[h.loc];if(!R||!h.st)return null;const nk=skey(h.st);
  const sis=new Set(R.st.map((x,i)=>skey(x)===nk?i:-1).filter(i=>i>=0));
@@ -6242,7 +6242,24 @@ const PF_WORKS={reno:"renovation",rebuilt:"rebuild"},PF_PREM=.38;
 // One home's value from one recorded sale: the method used everywhere a home's value shows (map panel, Portfolio with
 // no inputs, budget tab). Last single sale moved with the suburb's chained 12-month median (pfIndex: region where the
 // suburb jumps or is missing), the houses' above/below-median correction (PF_PREM), and the Portfolio range rule.
-function homeValue(loc,unit,price,day){if(!MS||!MS.ad||!(price>0))return null;const h={loc,uflag:unit?1:0},i0=pfMi(day),{idx,share}=pfIndex(h,i0);
+// The model value (tools/model_values.py, data/mv): Plotted's price model for this home (land value, land size, building
+// outline, zoning, location, suburb and street), for the middle of the year of the suburb's latest level, moved to today
+// with the same index. Blended with the last-sale value in log terms, the last sale's share by years since it (MVM.blend:
+// on 2019-26 resales of Sydney houses, 13% typical miss for the model alone, 11-17% for the last sale alone, 10-11% blended).
+const MVL={};const mvGet=loc=>window.MV&&window.MV[loc]?Promise.resolve(window.MV[loc]):MVL[loc]||(MVL[loc]=Promise.all([loadJS(`data/mv/${pslug(loc)}.js`),window.MVM?0:loadJS("data/mv/meta.js").catch(()=>0)]).then(()=>window.MV&&window.MV[loc]||null,()=>null));
+function mvOf(loc,p){const R=window.PR&&window.PR[loc],M=window.MV&&window.MV[loc];if(!R||!M||!p||M.v.length!==R.p.length)return null;
+ const i=R.p.indexOf(p),v=i>=0?M.v[i]:0,y=M.y&&M.y[p[5]===1?"u":"h"];return v>0&&y?{v:v*1000,d:pfDay(`${y}-07-01`)}:null;}
+function mvNow(loc,unit,mv){if(!mv||!MS||!MS.ad||mv.d==null)return null;const i=pfMi(mv.d),{idx,share}=pfIndex({loc,uflag:unit?1:0},i);
+ return idx[TL]&&idx[i]?{v:mv.v*idx[TL]/idx[i],share}:null;}
+const MV_BLEND={house:[[2,.5],[15,.25],[99,.15]],unit:[[99,.35]]};
+const mvW=(unit,yrs)=>{const B=MV_BLEND[unit?"unit":"house"];return(B.find(b=>yrs<b[0])||B[B.length-1])[1];};
+function homeValue(loc,unit,price,day,mv){if(!MS||!MS.ad)return null;
+ const a=price>0&&day!=null?homeAnchor(loc,unit,price,day):null,m=mvNow(loc,unit,mv);
+ if(!m)return a&&a.yrs<=20?a:null;
+ if(!a||a.yrs>20){const band=.15+(m.share<.8?.03:0);return{v:m.v,ch:price>0?m.v/price-1:null,band,lo:m.v*(1-band),hi:m.v*(1+band),ev:"Fair evidence",src:"model",prem:null,yrs:a?a.yrs:null,mv:m.v,an:null};}
+ const w=mvW(unit,a.yrs),v=Math.exp(w*Math.log(a.v)+(1-w)*Math.log(m.v)),band=Math.min(.2,.07+.003*a.yrs+(m.share<.8?.03:0));
+ return{...a,v,ch:v/price-1,band,lo:v*(1-band),hi:v*(1+band),ev:band<.1?"Good evidence":band<.16?"Fair evidence":"Rough",mv:m.v,an:a.v,w};}
+function homeAnchor(loc,unit,price,day){if(!MS||!MS.ad||!(price>0))return null;const h={loc,uflag:unit?1:0},i0=pfMi(day),{idx,share}=pfIndex(h,i0);
  if(!idx[TL]||!idx[i0])return null;let v=price*idx[TL]/idx[i0],prem=null;
  if(!unit){const m=sv(loc+"|house",1,i0);if(m>0){prem=Math.max(-1.2,Math.min(1.2,Math.log(price/m)));v*=Math.exp(-PF_PREM*prem*Math.min(1,(TL-i0)/12));}}
  const yrs=Math.max(0,(MS.ad[TL]-day)/365.25),band=Math.min(.25,.06+.006*yrs+(share<.8?.04:0));
@@ -6264,9 +6281,14 @@ function pfCalc(h){if(!MS)return null;const bd=pfDay(h.buy.d);if(bd==null||!(h.b
  // typical error 12.0% -> 10.9% on 2025-26 resales). Units showed no gain, so they're left alone; your own value is never adjusted.
  let prem=null;if(!last.own&&!h.uflag){const m=sv(h.loc+"|house",1,last.i);if(m>0){prem=Math.max(-1.2,Math.min(1.2,Math.log(last.p/m)));
   for(let i=last.i+1;i<=TL;i++)v[i]*=Math.exp(-PF_PREM*prem*Math.min(1,(i-last.i)/12));}}
- const yrs=Math.max(0,(MS.ad[TL]-last.d)/365.25),band=Math.min(.25,(last.own?.04:.06)+.006*yrs+(share<.8?.04:0)+(miss?.06:0));
+ // Plotted's model value for the home (not with your own value, nor after works the records don't show yet): the path from
+ // the last known price bends evenly to the blend of the two, as homeValue does.
+ const yrs=Math.max(0,(MS.ad[TL]-last.d)/365.25),mt=!last.own&&!miss?mvNow(h.loc,h.uflag,mvOf(h.loc,pfRec(h))):null;let blend=null;
+ if(mt&&v[TL]>0){const w=mvW(h.uflag,yrs),tgt=Math.exp(w*Math.log(v[TL])+(1-w)*Math.log(mt.v)),k=tgt/v[TL],n=TL-last.i;
+  if(n>0)for(let i=last.i+1;i<=TL;i++)v[i]*=Math.pow(k,(i-last.i)/n);else v[TL]=tgt;blend={mv:mt.v,w};}
+ const band=blend?Math.min(.2,.07+.003*yrs+(share<.8?.03:0)):Math.min(.25,(last.own?.04:.06)+.006*yrs+(share<.8?.04:0)+(miss?.06:0));
  const now=v[TL],ev=miss?"rough":band<.1?"good":band<.16?"fair":"rough";
- return{v,now,lo:now*(1-band),hi:now*(1+band),band,ev,an:last,pins,anchors:A,share,ib,miss,wd,prem,early:bd<MS.ad[0]-200};}
+ return{v,now,lo:now*(1-band),hi:now*(1+band),band,ev,an:last,pins,anchors:A,share,ib,miss,wd,prem,blend,early:bd<MS.ad[0]-200};}
 function pfMoney(h,val){const L=h.loan,bal=L.bal||0,off=Math.min(L.off||0,bal),r=(L.rate||0)/100,net=Math.max(0,bal-off);
  const rep=L.rep>0?L.rep:bal<=0?0:L.io?net*r/12:bal*pmt(r,Math.max(1,L.yrs||25)),int=net*r;
  const inv=h.use==="inv",rentY=inv?(h.rent.pw||0)*52:0,fee=inv?rentY*(h.rent.fee||0)/100:0,costs=h.rent.costs||0;
@@ -6369,7 +6391,7 @@ const pfF=(lab,f,v,o={})=>`<label class="pf-f${o.w?" w":""}"><span>${lab}</span>
 function pfValTab(h,s){if(!s)return`<p class="pf-empty2">Add the purchase date and price under Details to see an estimate.</p>${pfDetTab(h,s)}`;
  const own=h.vmode==="own",later=s.pins.filter(x=>x.t==="Recorded sale").length,w=h.works&&h.works.t?PF_WORKS[h.works.t]:"";
  const how=own&&s.an.own?`Your value of ${dollars(s.an.p)} at ${dday(s.an.d).replace(/^\d+ /,"")}${s.an.i<TL?`, moved with the ${esc(title(h.loc))} median ${pfSeg(h)} price since`:""}. From your purchase to then, the line follows the market's ups and downs and meets your figure.`
-  :`Your purchase of ${dollars(h.buy.p)}${later?` and ${later} later recorded ${later===1?"sale":"sales"}`:""}, moved with ${s.share>=.8?`the ${esc(title(h.loc))} median ${pfSeg(h)} price`:`the ${esc(title(h.loc))} median where it has enough sales, else the regional median`}.${s.prem!=null&&Math.abs(s.prem)>=.1?` The last known price was ${pct(Math.abs(Math.exp(s.prem)-1),0)} ${s.prem>0?"above":"below"} the suburb's median house price; houses like that usually keep only about 60% of the gap, so the estimate allows for that.`:""} Condition and the particular home can move it either way.`;
+  :`Your purchase of ${dollars(h.buy.p)}${later?` and ${later} later recorded ${later===1?"sale":"sales"}`:""}, moved with ${s.share>=.8?`the ${esc(title(h.loc))} median ${pfSeg(h)} price`:`the ${esc(title(h.loc))} median where it has enough sales, else the regional median`}.${s.prem!=null&&Math.abs(s.prem)>=.1?` The last known price was ${pct(Math.abs(Math.exp(s.prem)-1),0)} ${s.prem>0?"above":"below"} the suburb's median house price; houses like that usually keep only about 60% of the gap, so the estimate allows for that.`:""}${s.blend?` Then blended with Plotted's model of this home (land value, land size, building, zoning and location: ${money(s.blend.mv)} today), ${pct(1-s.blend.w,0)} model to ${pct(s.blend.w,0)} last price, which on past resales lands closer than either alone.`:""} Condition and the particular home can move it either way.`;
  return`<div class="seg pf-vm" role="group" aria-label="Value from"><button data-vmode="est" aria-pressed="${!own}">Plotted estimate</button><button data-vmode="own" aria-pressed="${own}">My own value</button></div>
  ${own?`<div class="pf-row">${pfF("Your value","val.p",h.val&&h.val.p,{money:1,ph:"e.g. a bank or agent figure"})}${pfF("As at","val.d",h.val&&h.val.d||pfToday(),{type:"date"})}</div>`:""}
  ${s.miss?`<div class="pf-warn"><b>Your ${w} in ${Math.round(h.works.y)} isn't in this figure yet.</b> No sale or value since then includes it, so this is the home as it was. ${own?"Set your value above (as at after the works) to include it.":`<button class="pf-lk" data-vmode="own">Add your own value</button> to include it.`}</div>`:""}
