@@ -2335,6 +2335,26 @@ html:not([data-theme=dark]) .tb .t tbody tr.sel,html:not([data-theme=dark]) .tb 
 .lgopts button:hover{background:var(--wash)}.lgopts button[aria-pressed=true]{border-color:var(--focus);background:var(--wash)}.lgopts i{flex:none;width:64px;height:10px;border-radius:3px}.lgopts small{color:var(--slate)}
 .lgcust{display:flex;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--hair)}.lgcust label{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--slate)}.lgcust input{width:40px;height:24px;border:0;padding:0;background:none;cursor:pointer}
 .c2-li .n{min-width:70px}.c2-li .pos,.c2-li .neg{white-space:nowrap}
+/* the value card (Dan, 3 Dec): low, the estimate in the middle, high, on a range bar */
+.vc{border:1px solid color-mix(in srgb,var(--focus) 30%,var(--hair));background:color-mix(in srgb,var(--focus) 7%,var(--sheet));border-radius:12px;padding:12px 14px 10px;margin:14px 0}
+.vc-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.vc-b{background:var(--focus);color:var(--sheet);font:600 13px var(--sans);padding:3px 10px;border-radius:7px}
+.vc-r{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:8px}
+.vc-r>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.vc-r span{font:500 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--slate)}
+.vc-e b{font:600 15px/1.1 var(--sans);color:var(--slate)}
+.vc-e.hi{align-items:flex-end;text-align:right}
+.vc-m{align-items:center;text-align:center}
+.vc-m b{font:600 27px/1 var(--sans);letter-spacing:-.01em;color:var(--ink)}
+.vc-bar{position:relative;height:6px;border-radius:99px;margin:12px 6px 4px;background:linear-gradient(90deg,color-mix(in srgb,var(--focus) 18%,transparent),var(--focus) 50%,color-mix(in srgb,var(--focus) 18%,transparent))}
+.vc-bar i{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--sheet);border:3px solid var(--focus);transform:translate(-50%,-50%);box-sizing:border-box}
+.vc .vc.alt{border:0;border-top:1px dashed color-mix(in srgb,var(--focus) 30%,var(--hair));border-radius:0;background:none;padding:12px 0 0;margin:12px 0 0}
+.vc .vc.alt .vc-b{background:none;color:var(--focus);border:1.5px solid var(--focus);padding:2px 9px}
+.vc .vc.alt .vc-m b{font-size:20px}
+.vc-how{margin:10px 0 0}.vc-how summary{cursor:pointer}
+.vc.sm{margin:8px 0;padding:9px 10px 7px}.vc.sm .vc-h{margin-bottom:7px}.vc.sm .vc-b{font-size:12px;padding:2px 8px}
+.vc.sm .vc-m b{font-size:19px}.vc.sm .vc-e b{font-size:13px}.vc.sm .vc-bar{margin:9px 5px 3px}
+.pm-ls{margin:6px 0 2px}.pm-ls .l{display:block;font:500 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--slate)}.pm-ls .pr{margin:2px 0 0}.pm-ls small{color:var(--slate)}
 </style></head><body>
 <header class="top"><div class="top-in">
 <div class="sb-head"><button type="button" class="pt-logo top-logo" data-tab="market" aria-label="Plotted, home"><svg class="pl-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 10.5 23.5 5.5 27 25 8 27.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 10.5 27 25" stroke="currentColor" stroke-width="1" stroke-dasharray="1.6 2.2" opacity=".55"/><circle cx="23.5" cy="5.5" r="4" class="pl-dot"/></svg><span class="pl-word">plotted</span></button><button type="button" class="sbBtn" id="sbBtn" aria-label="Collapse sidebar" title="Collapse sidebar"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 2.5v11" stroke="currentColor" stroke-width="1.5"/></svg></button></div>
@@ -3062,14 +3082,14 @@ if(window.maplibregl){
   map.addLayer({id:"sel",type:"line",source:"sub",filter:["==",["get","n"],""],paint:{"line-color":hiC(),"line-width":6}},firstSym);
   map.addLayer({id:"sel2",type:"line",source:"sub",filter:["==",["get","n"],""],paint:{"line-color":"#0E1A16","line-width":1.6}},firstSym);   // the chosen suburb: lime with a dark core
   pmInit();ready=true;paintMap();if(typeof plApply==="function")plApply();});
- map.on("mousemove","fill",e=>{if(spHover(e)||pmHover(e))return;
-  if(map.getZoom()>=PM_Z){map.getCanvas().style.cursor="";if(hoverId!=null)map.setFeatureState({source:"sub",id:hoverId},{hover:false});hoverId=null;hoverBar.remove();return;}   // street level: homes, not suburbs
+ map.on("mousemove","fill",e=>{if(spHover(e)||pmHover(e)){rdHov(null);return;}
+  if(map.getZoom()>=PM_Z){if(rdHover(e)){if(hoverId!=null)map.setFeatureState({source:"sub",id:hoverId},{hover:false});hoverId=null;return;}map.getCanvas().style.cursor="";if(hoverId!=null)map.setFeatureState({source:"sub",id:hoverId},{hover:false});hoverId=null;hoverBar.remove();return;}   // street level: homes, not suburbs
   const f=e.features[0];if(!f)return;map.getCanvas().style.cursor="pointer";
   if(hoverId!==f.id){if(hoverId!=null)map.setFeatureState({source:"sub",id:hoverId},{hover:false});hoverId=f.id;map.setFeatureState({source:"sub",id:hoverId},{hover:true});}
   hoverBar.setLngLat(e.lngLat).setHTML(tipHtml(f.properties.n)).addTo(map);});
- map.on("mouseleave","fill",()=>{map.getCanvas().style.cursor="";if(hoverId!=null)map.setFeatureState({source:"sub",id:hoverId},{hover:false});hoverId=null;hoverBar.remove();});
+ map.on("mouseleave","fill",()=>{rdHov(null);map.getCanvas().style.cursor="";if(hoverId!=null)map.setFeatureState({source:"sub",id:hoverId},{hover:false});hoverId=null;hoverBar.remove();});
  map.on("click",e=>{if(spPop&&spPop.isOpen()&&!spAt(e))spPop.remove();pmBlank(e);const M=document.querySelector(".main.full.open:not(.pin)");if(M&&!map.queryRenderedFeatures(e.point,{layers:["fill"]}).length)M.classList.remove("open");});   // full width: clicking off a suburb slides the panel away
- map.on("click","fill",e=>{if(spClick(e)||plClick(e)||pmClick(e))return;if(map.getZoom()>=PM_Z)return;const f=e.features[0];if(!f)return;
+ map.on("click","fill",e=>{if(spClick(e)||plClick(e)||pmClick(e))return;if(map.getZoom()>=PM_Z){rdClick(e);return;}const f=e.features[0];if(!f)return;
  // a click on a suburb clears any chosen sale or address pin
  const wasAddr=!!P_SEL;if(spCur!=null)spUnpin();if(P_SEL){P_SEL=null;if(pMarker)pMarker.remove();}
  if(f.properties.n===sel&&!wasAddr)closeSel();else select(f.properties.n,false);});
@@ -3346,9 +3366,10 @@ function pmShowCard(f){const P=f.properties,R=window.PR[P.l],loc=P.l,ll=f.geomet
   const med=n3.length?n3[n3.length>>1]:null;
   h=`<b>${esc(pmBName(R,ix))}</b><span>${esc(title(loc))} · Apartment building</span><dl class="num">`+row("Units with a sale",ix.length)+row("Sales on record",B.sales.length)+
    (med?row("Median sale, last 3 years",`${money(med)} <small>${n3.length} sales</small>`):"")+`</dl><div class="ft"><a href="#" data-pmfull="1">Every sale in this building</a><a href="#" data-sub="${esc(loc)}">${esc(title(loc))} →</a></div>`;}
- else{const p=R.p[P.i],xs=p[7],s=xs[xs.length-1],b=xs.length>1?xs[xs.length-2]:null;
-  h=`<b>${esc(pmAddr(R,p))}</b><span>${esc(title(loc))} · House</span><div class="pr num">${dollars(s[2])}</div><dl class="num">`+row("Last sold",dday(s[0]))+
-   (s[3]>1?row("Note",`One sale of ${s[3]} properties`):"")+(b?row("Sold before that",`${dollars(b[2])} <small>${dday(b[0])}</small>`):row("Sold before that","No earlier sale on record"))+
+ else{const p=R.p[P.i],xs=p[7],s=xs[xs.length-1],b=xs.length>1?xs[xs.length-2]:null,E=pEst(loc,p).est;   // Dan, 3 Dec: the last sale, then the value range under it
+  h=`<b>${esc(pmAddr(R,p))}</b><span>${esc(title(loc))} · ${p[5]===1?"Unit":"House"}</span><div class="pm-ls"><span class="l">Last sold${s[3]>1?` · one sale of ${s[3]} properties`:""}</span><div class="pr num">${dollars(s[2])}</div><small>${dday(s[0])}</small></div>`+
+   (E?vCard("Estimated value today",E.v,E.v*(1-E.band),E.v*(1+E.band),"","sm"):"")+`<dl class="num">`+
+   (b?row("Sold before that",`${dollars(b[2])} <small>${dday(b[0])}</small>`):row("Sold before that","No earlier sale on record"))+
    row("Sales on record",xs.length)+`</dl><div class="ft"><a href="#" data-pmfull="1">Full history</a><a href="#" data-sub="${esc(loc)}">${esc(title(loc))} →</a></div>`;}
  pmCard=P.l+"|"+P.t+"|"+(P.t?P.k:P.i);pmPin(ll);
  pmPop.setLngLat(ll).setHTML(h).addTo(map);const el=pmPop.getElement();
@@ -3549,6 +3570,27 @@ function roadHi(st){if(typeof map==="undefined"||!map||!ready||!map.getSource("o
  const dir=w.length>2&&DF[w[w.length-1]]?DF[w.pop()]:"",ds=dir?["",dir,dir[0]]:[""];   // "Alfred St N" = "Alfred Street North" on the base map
  const last=w[w.length-1],full=RDFULL[last]||last,base=w.slice(0,-1).join(" "),cap=s=>s.trim().replace(/\b[a-z]/g,c=>c.toUpperCase()),V=[...new Set([w.join(" "),base+" "+full,base+" "+last].flatMap(x=>ds.map(d=>x+" "+d)).map(cap))];
  map.setFilter("roadhi",["in",["get","name"],["literal",V]]);}
+// Any street on the map can be clicked at street zoom, for its page: every sale on it (Dan, 3 Dec). An invisible wide line
+// over the base map's named roads takes the clicks; the road under the mouse lights up faintly.
+const RD_W=["interpolate",["linear"],["zoom"],13,10,16,16,18,22];
+function rdInit(){if(map.getLayer("roadhit"))return true;if(!map.getSource("openmaptiles"))return false;const before=(map.getStyle().layers.find(l=>l.type==="symbol")||{}).id;
+ map.addLayer({id:"roadhov",type:"line",source:"openmaptiles","source-layer":"transportation_name",filter:["==",["get","name"],"\u0000"],layout:{"line-cap":"round","line-join":"round"},
+  paint:{"line-color":"#F5C542","line-opacity":.35,"line-width":["interpolate",["linear"],["zoom"],11,3,14,6,16,10,18,16]}},before);
+ map.addLayer({id:"roadhit",type:"line",source:"openmaptiles","source-layer":"transportation_name",minzoom:13,layout:{"line-cap":"round"},paint:{"line-color":"#000","line-opacity":.01,"line-width":RD_W}},before);return true;}
+function rdAt(e){if(typeof map==="undefined"||!map||!ready||map.getZoom()<PM_Z||!rdInit())return null;const b=3;
+ return map.queryRenderedFeatures([[e.point.x-b,e.point.y-b],[e.point.x+b,e.point.y+b]],{layers:["roadhit"]}).find(f=>f.properties.name)||null;}
+let rdK=null;
+const rdHov=n=>{if(n===rdK)return;rdK=n;if(map.getLayer("roadhov"))map.setFilter("roadhov",["==",["get","name"],n||"\u0000"]);};
+function rdHover(e){const f=rdAt(e);rdHov(f?f.properties.name:null);if(!f)return false;map.getCanvas().style.cursor="pointer";
+ hoverBar.setLngLat(e.lngLat).setHTML(`<b>${esc(f.properties.name)}</b><span>Click for every sale on this street</span>`).addTo(map);return true;}
+function rdClick(e){const f=rdAt(e);if(!f)return false;const n=f.properties.name,b=60;hoverBar.remove();if(typeof pmPop!=="undefined"&&pmPop)pmPop.remove();if(spCur!=null)spUnpin();
+ // the suburb under the click first, then those around it (a street on a boundary is on record under either)
+ const here=map.queryRenderedFeatures(e.point,{layers:["fill"]}).map(g=>g.properties.n),near=map.queryRenderedFeatures([[e.point.x-b,e.point.y-b],[e.point.x+b,e.point.y+b]],{layers:["fill"]}).map(g=>g.properties.n);
+ rdOpen(n,[...new Set([...here,...near])]);return true;}
+const rdNone=[];
+async function rdOpen(n,locs){for(const l of locs){const R=await propsGet(l),A=await addrsGet(l);
+  if((R&&onStreet(R,n).length)||(A&&gaSt(A,n).size)){await openAddress(l,n,"","");if(typeof pmReveal==="function")pmReveal();return;}}
+ if(locs[0]){P_SEL={loc:locs[0],st:n,num:"",unit:"",R:{st:[],p:[]},street:rdNone,list:rdNone,p:null,miss:false};sel=locs[0];paintMap();detail();if(typeof pmReveal==="function")pmReveal();}}
 /* ---- the list of sales on a street or in a building (Dan, 3 Dec): sorted newest first, by number or by price, and cut off
    a week, month, year, 5 or 10 years back (or every sale since 1990). One setting for every list, kept in this browser. ---- */
 let slSort=store.get("hs_slsort")||"date",slPer=store.get("hs_slper")||"all";
@@ -3581,16 +3623,25 @@ function gaValue(S){const loc=S.loc,now=MS&&MS.ad?MS.ad[MS.ad.length-1]:0,vs=[];
  const r=byKey[loc+"|house"];if(r&&r[C.med_now])return{v:r[C.med_now],lo:r[C.p25],hi:r[C.p75],src:"suburb",n:r[C.n_now]};return null;}
 function gaHtml(S){const loc=S.loc,e=gaValue(S),ad=`${S.num} ${S.st}`;
  let h=`<div class="prop"><div class="dhead"><div><h2>${esc(ad)}</h2><p class="sub">${esc(title(loc))} · No sale on record since 1990</p></div>${propX()}</div>`;
- if(e&&e.src==="model"){const rb=homeRebuilt({v:e.v,mv:e.v},e.unit,null),L=x=>`<div class="l" style="font-size:12.5px;color:var(--slate)">${x}</div>`;
-  h+=`<div class="est">${L(e.unit?"Estimated value of a typical unit here":"Estimated value")}<div class="v num">${money(e.v)}</div><div class="note num" style="margin:2px 0 0">Likely ${money(e.lo)} to ${money(e.hi)}</div>
-  <p class="note" style="margin:4px 0 0">No sale on record since 1990, so we can't tell its condition${e.unit?" or the unit's size":""}.</p>
-  ${rb?`<div style="margin-top:10px">${L("If it's been rebuilt or fully renovated")}<div class="v num">${money(rb.v)}</div><div class="note num" style="margin:2px 0 0">Likely ${money(rb.lo)} to ${money(rb.hi)}</div></div>`:""}
-  <details class="note" style="margin-top:6px"><summary>How it's worked out</summary>Plotted's price model: ${e.unit?"the building's":"this lot's"} land value, ${e.unit?"":"land size, "}zoning and location, compared with sales nearby.${rb?` Rebuilt or fully renovated homes typically sell about ${pct(mvNew(),0)} above the model's value for the location.`:""}</details></div>`;}
- else h+=e?`<div class="est"><div class="l" style="font-size:12.5px;color:var(--slate)">Rough value today</div><div class="v num">${money(e.v)}</div>${e.lo&&e.hi?`<div class="note num" style="margin:2px 0 0">Likely ${money(e.lo)} to ${money(e.hi)}</div>`:""}
-  <p class="note" style="margin:4px 0 0">${e.src==="model"?`From Plotted's price model: ${e.unit?"this strata building's":"this lot's"} land value, ${e.unit?"":"land size, "}zoning and location, compared with sales in ${esc(title(loc))} and on ${esc(S.st)}${e.unit?". It's for a typical unit here: the unit's own size isn't on record":""}. It hasn't sold since 1990, so the building, its size and condition can move it a long way either side.`:e.src==="street"?`The middle of ${e.n} house sales on ${esc(S.st)} in the last 10 years, each moved with ${esc(title(loc))}'s median house price to today.`:`The median ${esc(title(loc))} house price over the last 12 months (${e.n} sales).`}${e.src==="model"?"":" This home hasn't sold since 1990, so nothing about the home itself is known: its land size, size, condition and whether it's a house or units can move it a long way either side."}</p></div>`
-  :`<p class="note">This address hasn't sold since 1990, and there aren't enough sales nearby for a rough value.</p>`;
- if(S.street&&S.street.length)h+=`<h3 class="tl-t">Sales on ${esc(S.st)}</h3>`+slHtml(slRows(S.street,S.R),"plist",p=>`${p[2]?p[2].replace(/\s+/g,"")+"/":""}${p[1]?p[1]+" ":""}${S.R.st[p[0]]}`);
- return h+`<p class="note">The address is from G-NAF, Australia's national address file; sales from NSW Valuer General records.</p></div>`;}
+ // just this home (Dan, 3 Dec): no list of the street's other sales under it
+ if(!e)return h+`<p class="note">This address hasn't sold since 1990, and there aren't enough sales nearby for a rough value.</p></div>`;
+ const rb=e.src==="model"?homeRebuilt({v:e.v,mv:e.v},e.unit,null):null;
+ const how=e.src==="model"?`Plotted's price model: ${e.unit?"the building's":"this lot's"} land value, ${e.unit?"":"land size, "}zoning and location, compared with sales nearby.${e.unit?" It's for a typical unit here: the unit's own size isn't on record.":""}${rb?` Rebuilt or fully renovated homes typically sell about ${pct(mvNew(),0)} above the model's value for the location.`:""}`
+  :e.src==="street"?`The middle of ${e.n} house sales on ${esc(S.st)} in the last 10 years, each moved with ${esc(title(loc))}'s median house price to today. Nothing about this home itself is on record, so its land size and condition can move it either side.`
+  :`The median ${esc(title(loc))} house price over the last 12 months (${e.n} sales). Nothing about this home itself is on record, so its land size and condition can move it either side.`;
+ h+=vCard(e.unit?"Estimated value, a typical unit here":"Estimated value",e.v,e.lo,e.hi,(rb?vCard("If it's been rebuilt or fully renovated",rb.v,rb.lo,rb.hi,"","alt"):"")+vHow(how));
+ return h+`<p class="note">The address is from G-NAF, Australia's national address file.</p></div>`;}
+// The value card (Dan, 3 Dec): the likely range with the estimate in the middle, a little colour so it stands out,
+// in the style of the sale history cards. Also on the map's small home card (06c, cls "sm").
+function vCard(lab,v,lo,hi,more,cls){if(!(lo>0&&hi>0)){lo=v;hi=v;}const f=hi>lo?Math.max(0,Math.min(1,(v-lo)/(hi-lo))):.5;
+ return`<div class="vc${cls?" "+cls:""}"><div class="vc-h"><span class="vc-b">${lab}</span></div>
+  <div class="vc-r num"><div class="vc-e"><b>${money(lo)}</b><span>Low</span></div><div class="vc-m"><b>${money(v)}</b><span>Estimate</span></div><div class="vc-e hi"><b>${money(hi)}</b><span>High</span></div></div>
+  <div class="vc-bar"><i style="left:${(f*100).toFixed(1)}%"></i></div>${more||""}</div>`;}
+const vHow=x=>`<details class="note vc-how"><summary>How it's worked out</summary>${x}</details>`;
+// a home's value estimate and the sales it rests on (the panel and the map's small card)
+function pEst(loc,p){const unit=p[5]===1,sales=p[7],single=sales.filter(x=>!x[3]),latest=sales[sales.length-1],sub=p[8]||null,last=single.length?single[single.length-1]:latest,mvx=typeof mvOf==="function"?mvOf(loc,p):null,
+  est=!(latest[3]>1)&&!(sub&&sub[0]==="p")&&(single.length||mvx)?homeValue(loc,unit,single.length?last[2]:0,single.length?last[0]:null,mvx):null;   // the shared method (23-portfolio.js)
+ return{unit,sales,single,latest,sub,last,est};}
 // the addresses on a street with no sale on record, to open one
 function gaList(S){const A=S.A;if(!A)return"";const G=gaSt(A,S.st),L=A.a.filter(a=>G.has(a[0])).sort((a,b)=>a[1]-b[1]);if(!L.length)return"";
  return`<details class="gal"${S.street&&S.street.length?"":" open"}><summary>${L.length} ${L.length===1?"address":"addresses"} on this street with no sale on record</summary><div class="galn">${L.slice(0,600).map(a=>`<button type="button" data-ga="${A.a.indexOf(a)}">${a[1]}</button>`).join("")}</div></details>`;}
@@ -3600,7 +3651,7 @@ function propHtml(){const S=P_SEL,loc=S.loc;if(S.bld&&S.R)return pmBldHtml(S);if
  if(!S.p){const whole=S.list===S.street,hd=whole?S.st:`${qNum({num:S.num,num2:S.num2})} ${S.st}`;
   return`<div class="dhead"><div><h2>${esc(hd)}</h2><p class="sub" style="margin-bottom:0">${esc(title(loc))} · ${S.list.length} ${S.list.length===1?"home":"homes"} with a sale on record</p></div>${propX()}</div>${whole?gaList(S):""}
   ${altNote(S)}${S.miss&&S.num?`<p class="note">No sale on record at ${esc(qNum(S))} ${esc(S.st)} since 1990, so here's every sale on the street.</p>`:""}${S.list.length?slHtml(slRows(S.list,R),"plist",addr):""}`;}
- const p=S.p,unit=p[5]===1,sales=p[7],single=sales.filter(x=>!x[3]),latest=sales[sales.length-1],sub=p[8]||null,last=single.length?single[single.length-1]:latest,estAge=single.length?(MS&&MS.ad?(MS.ad[MS.ad.length-1]-last[0])/365.25:0):0,tooOld=estAge>20,mvx=typeof mvOf==="function"?mvOf(loc,p):null,est=!(latest[3]>1)&&!(sub&&sub[0]==="p")&&(single.length||mvx)?homeValue(loc,unit,single.length?last[2]:0,single.length?last[0]:null,mvx):null;   // the shared method (23-portfolio.js); last sale over 20 years old: the model alone, else no estimate
+ const p=S.p,{unit,sales,single,latest,sub,last,est}=pEst(loc,p),estAge=single.length?(MS&&MS.ad?(MS.ad[MS.ad.length-1]-last[0])/365.25:0):0,tooOld=estAge>20;
  // Sale history as a timeline, newest first: a dated node per sale and a card with the price, change on the sale before, and dates.
  const MON=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"],L=sales.length;
  let rows="";sales.slice().reverse().forEach((x,k)=>{const j=L-1-k,pv=sales[j-1],ok=pv&&!x[3]&&!pv[3],yrs=pv?(x[0]-pv[0])/365.25:0,ch=ok?x[2]/pv[2]-1:null,pa=ok&&yrs>=1?Math.pow(x[2]/pv[2],1/yrs)-1:null;
@@ -3615,11 +3666,9 @@ function propHtml(){const S=P_SEL,loc=S.loc;if(S.bld&&S.R)return pmBldHtml(S);if
  else if(sub&&sub[0]==="c")h+=`<p class="note" style="margin:0 0 10px">Built after the original lot, ${esc(sAddr(sub[2]))}, was subdivided around ${sub[1]}. <a href="#" data-sub="${esc(JSON.stringify(sub[2]))}">See its earlier sales</a>.</p>`;
  const skipped=latest!==last&&latest[3]<0?`The latest sale (${dollars(latest[2])}, ${new Date(SP_EP+latest[0]*864e5).getUTCFullYear()}) was unusual for the suburb, so it isn't used here. `:"";
  if(tooOld&&!est&&!(latest[3]>1)&&!(sub&&sub[0]==="p"))h+=`<div class="est"><div class="l" style="font-size:12.5px;color:var(--slate)">No value estimate</div><p class="note" style="margin:4px 0 0">${skipped}The last usable sale was in ${new Date(SP_EP+last[0]*864e5).getUTCFullYear()}, too long ago for a useful estimate: the home may have been renovated or rebuilt since.</p></div>`;
- if(est){const ySold=single.length?new Date(SP_EP+last[0]*864e5).getUTCFullYear():null,rb=homeRebuilt(est,unit,single.length&&MS&&MS.ad?(MS.ad[TL]-last[0])/365.25:null),L=t=>`<div class="l" style="font-size:12.5px;color:var(--slate)">${t}</div>`;
-  h+=`<div class="est">${L("Estimated value")}<div class="v num">${money(est.v)}</div><div class="note num" style="margin:2px 0 0">Likely ${money(est.v*(1-est.band))} to ${money(est.v*(1+est.band))}</div>
-  <p class="note" style="margin:4px 0 0">${skipped}${ySold?`Last sold for ${dollars(last[2])} in ${ySold}. `:""}We can't tell whether it's been ${unit?"renovated":"renovated or rebuilt"} since.</p>
-  ${rb?`<div style="margin-top:10px">${L("If it's been rebuilt or fully renovated")}<div class="v num">${money(rb.v)}</div><div class="note num" style="margin:2px 0 0">Likely ${money(rb.lo)} to ${money(rb.hi)}</div></div>`:""}
-  <details class="note" style="margin-top:6px"><summary>How it's worked out</summary>${est.src==="model"?`Plotted's price model: land value, ${est.rough?"":"land size, building, "}zoning and location, compared with sales nearby.`:`The last sale moved with the ${unit?"unit":"house"} market since${est.mv?`, blended with Plotted's price model for this home (land value, ${est.rough?"":"land size, building, "}zoning and location)`:""}.`}${rb?` Rebuilt or fully renovated homes typically sell about ${pct(mvNew(),0)} above the model's value for the location.`:""}</details></div>`;}
+ if(est){const rb=homeRebuilt(est,unit,single.length&&MS&&MS.ad?(MS.ad[TL]-last[0])/365.25:null);
+  h+=vCard("Estimated value",est.v,est.v*(1-est.band),est.v*(1+est.band),(skipped?`<p class="note" style="margin:8px 0 0">${skipped}</p>`:"")+(rb?vCard("If it's been rebuilt or fully renovated",rb.v,rb.lo,rb.hi,"","alt"):"")
+   +vHow(`${est.src==="model"?`Plotted's price model: land value, ${est.rough?"":"land size, building, "}zoning and location, compared with sales nearby.`:`The last sale moved with the ${unit?"unit":"house"} market since${est.mv?`, blended with Plotted's price model for this home (land value, ${est.rough?"":"land size, building, "}zoning and location)`:""}.`}${rb?` Rebuilt or fully renovated homes typically sell about ${pct(mvNew(),0)} above the model's value for the location.`:""}`));}
  
  h+=`<h3 class="tl-t">Sale history</h3><ol class="tl">${rows}</ol>
   <p class="note">${latest[3]>1?`Last sold ${dday(latest[0]).replace(/^\d+ /,"")} as one of ${latest[3]} properties in a single sale (often a developer buying a site), so there's no estimate: the home may since have been redeveloped. `:`Contract signed ${dday(latest[1])} for the latest sale. `} NSW Valuer General records from 1990. Sales before 2001 have estimated settlement dates (contract + 6 weeks).</p></div>`;
