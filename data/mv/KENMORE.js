@@ -1,1 +1,1 @@
-(window.MV=window.MV||{})["KENMORE"]={"y":{},"v":[0,0]};
+(window.PMV=window.PMV||{})["KENMORE"]={"y":{},"v":[0,0],"a":[]};

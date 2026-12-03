@@ -1,1 +1,1 @@
-(window.MV=window.MV||{})["BULLATALE"]={"y":{},"v":[0,0]};
+(window.PMV=window.PMV||{})["BULLATALE"]={"y":{},"v":[0,0],"a":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]};

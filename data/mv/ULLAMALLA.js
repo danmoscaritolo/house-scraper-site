@@ -1,1 +1,1 @@
-(window.MV=window.MV||{})["ULLAMALLA"]={"y":{},"v":[0,0]};
+(window.PMV=window.PMV||{})["ULLAMALLA"]={"y":{},"v":[0,0],"a":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]};

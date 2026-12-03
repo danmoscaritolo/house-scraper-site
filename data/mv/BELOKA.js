@@ -1,1 +1,1 @@
-(window.MV=window.MV||{})["BELOKA"]={"y":{},"v":[0]};
+(window.PMV=window.PMV||{})["BELOKA"]={"y":{},"v":[0],"a":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]};

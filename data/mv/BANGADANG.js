@@ -1,1 +1,1 @@
-(window.MV=window.MV||{})["BANGADANG"]={"y":{},"v":[0,0,0]};
+(window.PMV=window.PMV||{})["BANGADANG"]={"y":{},"v":[0,0,0],"a":[0,0,0,0,0,0,0,0,0]};

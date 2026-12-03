@@ -1,1 +1,1 @@
-(window.MV=window.MV||{})["QUIDONG"]={"y":{},"v":[0,0]};
+(window.PMV=window.PMV||{})["QUIDONG"]={"y":{},"v":[0,0],"a":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]};

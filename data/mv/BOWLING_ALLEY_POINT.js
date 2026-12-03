@@ -1,1 +1,1 @@
-(window.MV=window.MV||{})["BOWLING ALLEY POINT"]={"y":{},"v":[0,0,0]};
+(window.PMV=window.PMV||{})["BOWLING ALLEY POINT"]={"y":{},"v":[0,0,0],"a":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]};

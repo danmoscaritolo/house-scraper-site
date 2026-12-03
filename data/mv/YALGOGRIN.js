@@ -1,1 +1,1 @@
-(window.MV=window.MV||{})["YALGOGRIN"]={"y":{},"v":[0,0]};
+(window.PMV=window.PMV||{})["YALGOGRIN"]={"y":{},"v":[0,0],"a":[]};

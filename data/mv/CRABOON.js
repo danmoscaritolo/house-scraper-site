@@ -1,1 +1,1 @@
-(window.MV=window.MV||{})["CRABOON"]={"y":{},"v":[0,0]};
+(window.PMV=window.PMV||{})["CRABOON"]={"y":{},"v":[0,0],"a":[]};

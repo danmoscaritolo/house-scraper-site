@@ -1,1 +1,1 @@
-(window.MV=window.MV||{})["BULGONG"]={"y":{},"v":[0]};
+(window.PMV=window.PMV||{})["BULGONG"]={"y":{},"v":[0],"a":[]};

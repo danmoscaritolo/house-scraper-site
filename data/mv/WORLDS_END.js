@@ -1,1 +1,1 @@
-(window.MV=window.MV||{})["WORLDS END"]={"y":{},"v":[0,0,0,0,0]};
+(window.PMV=window.PMV||{})["WORLDS END"]={"y":{},"v":[0,0,0,0,0],"a":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]};

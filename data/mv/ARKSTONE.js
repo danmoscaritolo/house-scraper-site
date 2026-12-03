@@ -1,1 +1,1 @@
-(window.MV=window.MV||{})["ARKSTONE"]={"y":{},"v":[0,0,0,0]};
+(window.PMV=window.PMV||{})["ARKSTONE"]={"y":{},"v":[0,0,0,0],"a":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]};

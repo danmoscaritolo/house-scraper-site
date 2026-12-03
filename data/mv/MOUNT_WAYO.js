@@ -1,1 +1,1 @@
-(window.MV=window.MV||{})["MOUNT WAYO"]={"y":{},"v":[0,0]};
+(window.PMV=window.PMV||{})["MOUNT WAYO"]={"y":{},"v":[0,0],"a":[]};

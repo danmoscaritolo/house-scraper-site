@@ -1,1 +1,1 @@
-(window.MV=window.MV||{})["BULYEROI"]={"y":{},"v":[0]};
+(window.PMV=window.PMV||{})["BULYEROI"]={"y":{},"v":[0],"a":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]};

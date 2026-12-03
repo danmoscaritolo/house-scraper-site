@@ -1,1 +1,1 @@
-(window.MV=window.MV||{})["LONGARM"]={"y":{},"v":[0,0]};
+(window.PMV=window.PMV||{})["LONGARM"]={"y":{},"v":[0,0],"a":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]};

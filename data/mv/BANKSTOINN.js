@@ -1,1 +1,1 @@
-(window.MV=window.MV||{})["BANKSTOINN"]={"y":{},"v":[0]};
+(window.PMV=window.PMV||{})["BANKSTOINN"]={"y":{},"v":[0],"a":[]};

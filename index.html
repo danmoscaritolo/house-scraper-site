@@ -3430,7 +3430,7 @@ async function streetIndex(){if(PSI)return PSI;try{if(!window.PS)await loadJS("d
  return PSI=window.PS.concat(window.PS2||[]).map(([st,loc])=>{const c=skey(st);return{st,loc,s:norm(st),c,cw:c.split(" "),l:norm(loc),m:/^[0-9'"]|\b(off|unit|lot)\b/i.test(st)};});}
 // a suburb's property file, loaded once (the search checks typed numbers against it)
 // every address with no sale on record (G-NAF, tools/build_addrs.py), per suburb: {st:[names], a:[[street, number, x, y]]}
-const PAL={};const addrsGet=loc=>window.PA&&window.PA[loc]?Promise.resolve(window.PA[loc]):PAL[loc]||(PAL[loc]=loadJS(`data/addrs/${pslug(loc)}.js`).then(()=>window.PA&&window.PA[loc]||null,()=>null));
+const PAL={};const addrsGet=loc=>window.PA&&window.PA[loc]?Promise.resolve(window.PA[loc]):PAL[loc]||(PAL[loc]=Promise.all([loadJS(`data/addrs/${pslug(loc)}.js`),typeof mvGet==="function"?mvGet(loc):0]).then(()=>window.PA&&window.PA[loc]||null,()=>null));
 // a street without its direction ("Alfred St N" -> "alfred st"): G-NAF leaves the direction off
 const bkey=st=>{const w=skey(st).split(" ");if(w.length>2&&/^[nsew]$/.test(w[w.length-1]))w.pop();return w.join(" ");};
 const gaSt=(A,st)=>{const k=bkey(st);A._bk=A._bk||A.st.map(bkey);return new Set(A._bk.map((x,i)=>x===k?i:-1).filter(i=>i>=0));};
@@ -3574,13 +3574,15 @@ const propX=()=>`<button class="dclose" id="propX" aria-label="Close this addres
 // its street in the last 10 years, each moved to today the way a home's own last sale is (homeValue), when there are 3 or
 // more; else the suburb's typical house. Nothing is known about the home itself (G-NAF has no land size or rooms).
 function gaValue(S){const loc=S.loc,now=MS&&MS.ad?MS.ad[MS.ad.length-1]:0,vs=[];
+ const mvx=typeof mvOfAddr==="function"&&S.A?mvOfAddr(loc,gaAt(S.A,S.st,S.num)):null,mn=mvx?mvNow(loc,mvx.unit,mvx):null;   // the price model, from its land value record
+ if(mn){const band=(mn.rough?.22:.15)+(mn.share<.8?.03:0);return{v:mn.v,lo:mn.v*(1-band),hi:mn.v*(1+band),src:"model",unit:mvx.unit};}
  for(const p of S.street||[]){if(p[5]===1)continue;for(const x of p[7]){if(x[3]||x[0]<now-3652.5)continue;const e=typeof homeValue==="function"?homeValue(loc,false,x[2],x[0]):null;if(e&&e.v)vs.push(e.v);}}
  vs.sort((a,b)=>a-b);if(vs.length>=3){const q=f=>vs[Math.min(vs.length-1,Math.floor(f*vs.length))];return{v:q(.5),lo:q(.25),hi:q(.75),src:"street",n:vs.length};}
  const r=byKey[loc+"|house"];if(r&&r[C.med_now])return{v:r[C.med_now],lo:r[C.p25],hi:r[C.p75],src:"suburb",n:r[C.n_now]};return null;}
 function gaHtml(S){const loc=S.loc,e=gaValue(S),ad=`${S.num} ${S.st}`;
  let h=`<div class="prop"><div class="dhead"><div><h2>${esc(ad)}</h2><p class="sub">${esc(title(loc))} · No sale on record since 1990</p></div>${propX()}</div>`;
  h+=e?`<div class="est"><div class="l" style="font-size:12.5px;color:var(--slate)">Rough value today</div><div class="v num">${money(e.v)}</div>${e.lo&&e.hi?`<div class="note num" style="margin:2px 0 0">Likely ${money(e.lo)} to ${money(e.hi)}</div>`:""}
-  <p class="note" style="margin:4px 0 0">${e.src==="street"?`The middle of ${e.n} house sales on ${esc(S.st)} in the last 10 years, each moved with ${esc(title(loc))}'s median house price to today.`:`The median ${esc(title(loc))} house price over the last 12 months (${e.n} sales).`} This home hasn't sold since 1990, so nothing about the home itself is known: its land size, size, condition and whether it's a house or units can move it a long way either side.</p></div>`
+  <p class="note" style="margin:4px 0 0">${e.src==="model"?`From Plotted's price model: ${e.unit?"this strata building's":"this lot's"} land value, ${e.unit?"":"land size, "}zoning and location, compared with sales in ${esc(title(loc))} and on ${esc(S.st)}${e.unit?". It's for a typical unit here: the unit's own size isn't on record":""}. It hasn't sold since 1990, so the building, its size and condition can move it a long way either side.`:e.src==="street"?`The middle of ${e.n} house sales on ${esc(S.st)} in the last 10 years, each moved with ${esc(title(loc))}'s median house price to today.`:`The median ${esc(title(loc))} house price over the last 12 months (${e.n} sales).`}${e.src==="model"?"":" This home hasn't sold since 1990, so nothing about the home itself is known: its land size, size, condition and whether it's a house or units can move it a long way either side."}</p></div>`
   :`<p class="note">This address hasn't sold since 1990, and there aren't enough sales nearby for a rough value.</p>`;
  if(S.street&&S.street.length)h+=`<h3 class="tl-t">Sales on ${esc(S.st)}</h3>`+slHtml(slRows(S.street,S.R),"plist",p=>`${p[2]?p[2].replace(/\s+/g,"")+"/":""}${p[1]?p[1]+" ":""}${S.R.st[p[0]]}`);
  return h+`<p class="note">The address is from G-NAF, Australia's national address file; sales from NSW Valuer General records.</p></div>`;}
@@ -3608,7 +3610,7 @@ function propHtml(){const S=P_SEL,loc=S.loc;if(S.bld&&S.R)return pmBldHtml(S);if
  else if(sub&&sub[0]==="c")h+=`<p class="note" style="margin:0 0 10px">Built after the original lot, ${esc(sAddr(sub[2]))}, was subdivided around ${sub[1]}. <a href="#" data-sub="${esc(JSON.stringify(sub[2]))}">See its earlier sales</a>.</p>`;
  const skipped=latest!==last&&latest[3]<0?`The latest sale (${dollars(latest[2])}, ${new Date(SP_EP+latest[0]*864e5).getUTCFullYear()}) was unusual for the suburb, so it isn't used here. `:"";
  if(tooOld&&!est&&!(latest[3]>1)&&!(sub&&sub[0]==="p"))h+=`<div class="est"><div class="l" style="font-size:12.5px;color:var(--slate)">No value estimate</div><p class="note" style="margin:4px 0 0">${skipped}The last usable sale was in ${new Date(SP_EP+last[0]*864e5).getUTCFullYear()}, too long ago for a useful estimate: the home may have been renovated or rebuilt since.</p></div>`;
- if(est)h+=`<div class="est"><div class="l" style="font-size:12.5px;color:var(--slate)">Rough value today</div><div class="v num">${money(est.v)}</div><div class="note num" style="margin:2px 0 0">Likely ${money(est.v*(1-est.band))} to ${money(est.v*(1+est.band))} · ${est.ev}</div><p class="note" style="margin:4px 0 0">${skipped}${est.src==="model"?`From Plotted's price model for homes like this: land value, land size, building, zoning and location, compared with sales in the suburb and street.${single.length?` The last sale, in ${new Date(SP_EP+last[0]*864e5).getUTCFullYear()}, is too long ago to lean on.`:""}`:`The last sale of ${dollars(last[2])} moved with ${est.src==="suburb"?esc(title(loc))+"'s median "+(unit?"unit":"house"):"the suburb's and region's median"} price since then${est.prem!=null&&Math.abs(est.prem)>=.1?`, allowing for part of its ${est.prem>0?"premium over":"discount to"} the suburb median fading, as it usually does`:""}${est.mv?` (${money(est.an)}), blended with Plotted's price model for this home (land value, land size, building, zoning and location: ${money(est.mv)})`:""}: ${signed(est.ch,0)} on the sale.`} Same method as Portfolio. Renovations, condition and the particular home can move it a long way either side.</p></div>`;
+ if(est)h+=`<div class="est"><div class="l" style="font-size:12.5px;color:var(--slate)">Rough value today</div><div class="v num">${money(est.v)}</div><div class="note num" style="margin:2px 0 0">Likely ${money(est.v*(1-est.band))} to ${money(est.v*(1+est.band))} · ${est.ev}</div><p class="note" style="margin:4px 0 0">${skipped}${est.src==="model"?`From Plotted's price model for homes like this: ${est.rough?"land value, zoning and location (its lot size isn't on record)":"land value, land size, building, zoning and location"}, compared with sales in the suburb and street.${single.length?` The last sale, in ${new Date(SP_EP+last[0]*864e5).getUTCFullYear()}, is too long ago to lean on.`:""}`:`The last sale of ${dollars(last[2])} moved with ${est.src==="suburb"?esc(title(loc))+"'s median "+(unit?"unit":"house"):"the suburb's and region's median"} price since then${est.prem!=null&&Math.abs(est.prem)>=.1?`, allowing for part of its ${est.prem>0?"premium over":"discount to"} the suburb median fading, as it usually does`:""}${est.mv?` (${money(est.an)}), blended with Plotted's price model for this home (${est.rough?"land value, zoning and location; its lot size isn't on record":"land value, land size, building, zoning and location"}: ${money(est.mv)})`:""}: ${signed(est.ch,0)} on the sale.`} Same method as Portfolio. Renovations, condition and the particular home can move it a long way either side.</p></div>`;
  
  h+=`<h3 class="tl-t">Sale history</h3><ol class="tl">${rows}</ol>
   <p class="note">${latest[3]>1?`Last sold ${dday(latest[0]).replace(/^\d+ /,"")} as one of ${latest[3]} properties in a single sale (often a developer buying a site), so there's no estimate: the home may since have been redeveloped. `:`Contract signed ${dday(latest[1])} for the latest sale. `} NSW Valuer General records from 1990. Sales before 2001 have estimated settlement dates (contract + 6 weeks).</p></div>`;
@@ -6246,19 +6248,22 @@ const PF_WORKS={reno:"renovation",rebuilt:"rebuild"},PF_PREM=.38;
 // outline, zoning, location, suburb and street), for the middle of the year of the suburb's latest level, moved to today
 // with the same index. Blended with the last-sale value in log terms, the last sale's share by years since it (MVM.blend:
 // on 2019-26 resales of Sydney houses, 13% typical miss for the model alone, 11-17% for the last sale alone, 10-11% blended).
-const MVL={};const mvGet=loc=>window.MV&&window.MV[loc]?Promise.resolve(window.MV[loc]):MVL[loc]||(MVL[loc]=Promise.all([loadJS(`data/mv/${pslug(loc)}.js`),window.MVM?0:loadJS("data/mv/meta.js").catch(()=>0)]).then(()=>window.MV&&window.MV[loc]||null,()=>null));
-function mvOf(loc,p){const R=window.PR&&window.PR[loc],M=window.MV&&window.MV[loc];if(!R||!M||!p||M.v.length!==R.p.length)return null;
- const i=R.p.indexOf(p),v=i>=0?M.v[i]:0,y=M.y&&M.y[p[5]===1?"u":"h"];return v>0&&y?{v:v*1000,d:pfDay(`${y}-07-01`)}:null;}
+const MVL={};const mvGet=loc=>window.PMV&&window.PMV[loc]?Promise.resolve(window.PMV[loc]):MVL[loc]||(MVL[loc]=Promise.all([loadJS(`data/mv/${pslug(loc)}.js`),window.PMVM?0:loadJS("data/mv/meta.js").catch(()=>0)]).then(()=>window.PMV&&window.PMV[loc]||null,()=>null));
+// Negative = a unit valued without its lot size (rough). Addresses with no sale (data/addrs): MV.a, negative = a strata building.
+function mvOf(loc,p){const R=window.PR&&window.PR[loc],M=window.PMV&&window.PMV[loc];if(!R||!M||!p||M.v.length!==R.p.length)return null;
+ const i=R.p.indexOf(p),v=i>=0?M.v[i]:0,y=M.y&&M.y[p[5]===1?"u":"h"];return v&&y?{v:Math.abs(v)*1000,d:pfDay(`${y}-07-01`),rough:v<0}:null;}
+function mvOfAddr(loc,a){const A=window.PA&&window.PA[loc],M=window.PMV&&window.PMV[loc];if(!A||!M||!M.a||!a||M.a.length!==A.a.length)return null;
+ const i=A.a.indexOf(a),v=i>=0?M.a[i]:0,y=M.y&&M.y[v<0?"u":"h"];return v&&y?{v:Math.abs(v)*1000,d:pfDay(`${y}-07-01`),rough:v<0,unit:v<0}:null;}
 function mvNow(loc,unit,mv){if(!mv||!MS||!MS.ad||mv.d==null)return null;const i=pfMi(mv.d),{idx,share}=pfIndex({loc,uflag:unit?1:0},i);
- return idx[TL]&&idx[i]?{v:mv.v*idx[TL]/idx[i],share}:null;}
+ return idx[TL]&&idx[i]?{v:mv.v*idx[TL]/idx[i],share,rough:!!mv.rough}:null;}
 const MV_BLEND={house:[[2,.5],[15,.25],[99,.15]],unit:[[99,.35]]};
-const mvW=(unit,yrs)=>{const B=MV_BLEND[unit?"unit":"house"];return(B.find(b=>yrs<b[0])||B[B.length-1])[1];};
+const mvW=(unit,yrs,rough)=>{if(rough)return .7;const B=MV_BLEND[unit?"unit":"house"];return(B.find(b=>yrs<b[0])||B[B.length-1])[1];};
 function homeValue(loc,unit,price,day,mv){if(!MS||!MS.ad)return null;
  const a=price>0&&day!=null?homeAnchor(loc,unit,price,day):null,m=mvNow(loc,unit,mv);
  if(!m)return a&&a.yrs<=20?a:null;
- if(!a||a.yrs>20){const band=.15+(m.share<.8?.03:0);return{v:m.v,ch:price>0?m.v/price-1:null,band,lo:m.v*(1-band),hi:m.v*(1+band),ev:"Fair evidence",src:"model",prem:null,yrs:a?a.yrs:null,mv:m.v,an:null};}
- const w=mvW(unit,a.yrs),v=Math.exp(w*Math.log(a.v)+(1-w)*Math.log(m.v)),band=Math.min(.2,.07+.003*a.yrs+(m.share<.8?.03:0));
- return{...a,v,ch:v/price-1,band,lo:v*(1-band),hi:v*(1+band),ev:band<.1?"Good evidence":band<.16?"Fair evidence":"Rough",mv:m.v,an:a.v,w};}
+ if(!a||a.yrs>20){const band=(m.rough?.22:.15)+(m.share<.8?.03:0);return{v:m.v,ch:price>0?m.v/price-1:null,band,lo:m.v*(1-band),hi:m.v*(1+band),ev:m.rough?"Rough":"Fair evidence",src:"model",prem:null,yrs:a?a.yrs:null,mv:m.v,an:null,rough:m.rough};}
+ const w=mvW(unit,a.yrs,m.rough),v=Math.exp(w*Math.log(a.v)+(1-w)*Math.log(m.v)),band=Math.min(.2,.07+.003*a.yrs+(m.share<.8?.03:0)+(m.rough?.03:0));
+ return{...a,v,ch:v/price-1,band,lo:v*(1-band),hi:v*(1+band),ev:band<.1?"Good evidence":band<.16?"Fair evidence":"Rough",mv:m.v,an:a.v,w,rough:m.rough};}
 function homeAnchor(loc,unit,price,day){if(!MS||!MS.ad||!(price>0))return null;const h={loc,uflag:unit?1:0},i0=pfMi(day),{idx,share}=pfIndex(h,i0);
  if(!idx[TL]||!idx[i0])return null;let v=price*idx[TL]/idx[i0],prem=null;
  if(!unit){const m=sv(loc+"|house",1,i0);if(m>0){prem=Math.max(-1.2,Math.min(1.2,Math.log(price/m)));v*=Math.exp(-PF_PREM*prem*Math.min(1,(TL-i0)/12));}}
@@ -6284,7 +6289,7 @@ function pfCalc(h){if(!MS)return null;const bd=pfDay(h.buy.d);if(bd==null||!(h.b
  // Plotted's model value for the home (not with your own value, nor after works the records don't show yet): the path from
  // the last known price bends evenly to the blend of the two, as homeValue does.
  const yrs=Math.max(0,(MS.ad[TL]-last.d)/365.25),mt=!last.own&&!miss?mvNow(h.loc,h.uflag,mvOf(h.loc,pfRec(h))):null;let blend=null;
- if(mt&&v[TL]>0){const w=mvW(h.uflag,yrs),tgt=Math.exp(w*Math.log(v[TL])+(1-w)*Math.log(mt.v)),k=tgt/v[TL],n=TL-last.i;
+ if(mt&&v[TL]>0){const w=mvW(h.uflag,yrs,mt.rough),tgt=Math.exp(w*Math.log(v[TL])+(1-w)*Math.log(mt.v)),k=tgt/v[TL],n=TL-last.i;
   if(n>0)for(let i=last.i+1;i<=TL;i++)v[i]*=Math.pow(k,(i-last.i)/n);else v[TL]=tgt;blend={mv:mt.v,w};}
  const band=blend?Math.min(.2,.07+.003*yrs+(share<.8?.03:0)):Math.min(.25,(last.own?.04:.06)+.006*yrs+(share<.8?.04:0)+(miss?.06:0));
  const now=v[TL],ev=miss?"rough":band<.1?"good":band<.16?"fair":"rough";
