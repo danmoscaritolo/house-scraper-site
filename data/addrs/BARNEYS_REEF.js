@@ -1,0 +1,1 @@
+(window.PA=window.PA||{})["BARNEYS REEF"]={"st":["Barneys Reef Rd"],"a":[[0,1919,-48117,180841],[0,2314,-50578,182742]]};

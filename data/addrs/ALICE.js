@@ -1,0 +1,1 @@
+(window.PA=window.PA||{})["ALICE"]={"st":["Clarence Way","Kimbin-pikapene Rd"],"a":[[0,9494,259395,495042],[0,9593,260066,495027],[1,4,260627,493908]]};

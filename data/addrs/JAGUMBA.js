@@ -1,0 +1,1 @@
+(window.PA=window.PA||{})["JAGUMBA"]={"st":["Black Jack Rd","Tooma Rd"],"a":[[0,225,-168651,-197449],[1,142,-172288,-205029]]};

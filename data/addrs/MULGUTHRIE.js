@@ -1,0 +1,1 @@
+(window.PA=window.PA||{})["MULGUTHRIE"]={"st":["Bomobbin Lane","Henry Parkes Way","Lachlan Valley Way","Mulguthrie Rd","North Condobolin Rd","North Forbes Rd"],"a":[[0,381,-263918,78933],[1,7661,-260973,86539],[2,7018,-267198,78831],[3,474,-258129,84488],[3,568,-258217,82952],[4,1551,-262430,80929],[4,2241,-260254,81171],[5,1551,-269014,86039]]};

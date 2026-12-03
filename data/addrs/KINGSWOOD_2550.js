@@ -1,0 +1,1 @@
+(window.PA=window.PA||{})["KINGSWOOD 2550"]={"st":["Candelo Bega Rd","Princes Hwy"],"a":[[0,93,-18992,-273519],[1,722,-17892,-273656]]};

@@ -1,0 +1,1 @@
+(window.PA=window.PA||{})["QUIERA"]={"st":["Tolwong Rd"],"a":[[0,419,15261,-97561]]};

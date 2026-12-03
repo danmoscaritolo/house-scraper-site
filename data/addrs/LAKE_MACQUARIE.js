@@ -1,0 +1,1 @@
+(window.PA=window.PA||{})["LAKE MACQUARIE"]={"st":["Main Rd","Narara St","Sunshine Pde","Trinity Point Dr"],"a":[[0,14,159796,100303],[1,1,158671,100688],[2,27,156621,88744],[3,81,154148,87824]]};

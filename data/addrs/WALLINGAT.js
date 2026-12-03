@@ -1,0 +1,1 @@
+(window.PA=window.PA||{})["WALLINGAT"]={"st":["Shallow Bay Rd","Yarric Rd"],"a":[[0,225,240693,175161],[1,150,245867,169401]]};

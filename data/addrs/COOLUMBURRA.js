@@ -1,0 +1,1 @@
+(window.PA=window.PA||{})["COOLUMBURRA"]={"st":["Douglass Paddock Rd"],"a":[[0,55,11300,-108489],[0,320,12118,-106486]]};

@@ -1,0 +1,1 @@
+(window.PA=window.PA||{})["THE GULF"]={"st":["Paddy Ross Tr","Paddysland Rd"],"a":[[0,303,216513,395896],[1,1633,215244,392990],[1,1809,216636,392702]]};

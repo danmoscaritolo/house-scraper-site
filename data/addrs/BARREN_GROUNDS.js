@@ -1,0 +1,1 @@
+(window.PA=window.PA||{})["BARREN GROUNDS"]={"st":["Barren Grounds Rd","Jamberoo Mountain Rd","Stone Bridge Tr"],"a":[[0,8,71079,-66866],[1,923,72430,-67705],[1,963,71077,-66865],[2,7,71196,-67495]]};

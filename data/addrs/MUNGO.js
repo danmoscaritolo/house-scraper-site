@@ -1,0 +1,1 @@
+(window.PA=window.PA||{})["MUNGO"]={"st":["Leaghur Homestead Dr","Marma Box Creek Rd","Turlee Leaghur Rd"],"a":[[0,62,-696584,38074],[1,6068,-694685,5500],[2,677,-700885,9734],[2,3046,-697340,27686]]};

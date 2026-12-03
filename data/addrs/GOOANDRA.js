@@ -1,0 +1,1 @@
+(window.PA=window.PA||{})["GOOANDRA"]={"st":["Snowy Mountains Hwy","Tantangara Rd"],"a":[[0,9650,-150361,-181400],[0,9851,-150037,-179631],[1,1703,-134190,-179814]]};

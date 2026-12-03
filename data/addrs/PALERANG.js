@@ -1,0 +1,1 @@
+(window.PA=window.PA||{})["PALERANG"]={"st":["Mulloon Firetrail"],"a":[[0,310,-42986,-143775]]};

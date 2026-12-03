@@ -1,0 +1,1 @@
+(window.PA=window.PA||{})["BERLANG"]={"st":["Berlang Forest Rd","Brittle Gum Rd","Neringla Rd","Telowar Rd"],"a":[[0,690,-30835,-163616],[1,101,-32767,-174489],[2,2,-28287,-171537],[3,84,-28287,-171537]]};

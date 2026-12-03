@@ -1,0 +1,1 @@
+(window.PA=window.PA||{})["SNOWBALL"]={"st":["Cooma Rd","Currambene Rd","Middle Mountain Rd"],"a":[[0,49,-36077,-193598],[0,53747,-43002,-193932],[1,2,-38171,-193245],[2,44,-41254,-194473]]};

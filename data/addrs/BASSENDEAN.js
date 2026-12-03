@@ -1,0 +1,1 @@
+(window.PA=window.PA||{})["BASSENDEAN"]={"st":["Bassendean Rd","Tower Tr","Weidermans Rd"],"a":[[0,123,115710,395889],[0,666,118424,392919],[1,440,125548,390836],[2,237,120984,394638]]};

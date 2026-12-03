@@ -1,0 +1,1 @@
+(window.PA=window.PA||{})["KU-RING-GAI CHASE"]={"st":["Diggers Cres","General San Martin Dr","Notting Lane"],"a":[[0,1,129666,41013],[0,3,129663,41049],[0,9,129683,41088],[1,350,123526,35456],[2,1,120707,38369]]};

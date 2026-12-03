@@ -1,0 +1,1 @@
+(window.PA=window.PA||{})["YENGO NATIONAL PARK"]={"st":["Big Yengo Loop Tr","Yango Track"],"a":[[0,7,90198,103273],[1,697,99681,100095],[1,699,101334,102118],[1,701,97474,101925]]};

@@ -1,0 +1,1 @@
+(window.PA=window.PA||{})["MOUNT WERONG"]={"st":["Mount Werong Firetrail","Mount Werong Rd"],"a":[[0,61,-8653,-7887],[0,1339,-9389,-9595],[1,1190,-9900,-6145],[1,1339,-7244,-7972]]};
