@@ -6358,6 +6358,8 @@ function pfMv(h){const rec=pfRec(h);if(rec)return mvOf(h.loc,rec);const A=window
  return A&&h.st&&h.num&&typeof gaAt==="function"?mvOfAddr(h.loc,gaAt(A,h.st,h.num)):null;}
 // The rebuild premium (mvNew) is for homes that are new: in full for works finished in the last 10 years, fading to none
 // at 25 years (a home rebuilt in 1995 is a 30-year-old home today, valued as the model values the home that's there).
+const PF_RENO=.5,pfWkShare=w=>w.t==="reno"?PF_RENO:1;   // share of the cost a renovation adds to the value
+const pfWkFade=yrs=>Math.max(0,Math.min(1,(25-yrs)/15));
 const pfPremAt=yrs=>mvNew()*Math.max(0,Math.min(1,(25-yrs)/15));
 // Today's value, Plotted's estimate (Dan, 3 Dec): the same figure the map gives this home, from its last known price (the
 // latest recorded sale, or your purchase if it's later) blended with the model value (homeValue). Renovations or a rebuild
@@ -6369,10 +6371,16 @@ function pfEst(h){const rec=pfRec(h),mv=pfMv(h),unit=!!h.uflag,sales=rec?rec[7].
  if(!h.buy.unk&&h.buy.p>0&&bd!=null&&(!last||bd>last.d+45))last={d:bd,p:h.buy.p};
  const e=homeValue(h.loc,unit,last?last.p:0,last?last.d:null,mv),W=pfWk(h).filter(w=>!last||w.d>last.d);
  if(!W.length)return e?{v:e.v,band:e.band,ev:e.band<.1?"good":e.band<.16?"fair":"rough",src:e.mv?(e.an?"blend":"model"):"sale",asis:e.v,last}:null;
- const wl=W[W.length-1],yrs=Math.max(0,(MS.ad[TL]-wl.d)/365.25),m=mv?mvNow(h.loc,unit,mv):null;
- if(m&&!unit){const prem=pfPremAt(yrs),v=Math.max(e?e.v:0,m.v*(1+prem));return{v,band:.15,ev:"fair",src:"works",prem,asis:m.v,last,wl};}
- if(!e)return null;const{idx}=pfIndex(h,pfMi(W[0].d));let add=0;for(const w of W)add+=w.c*idx[TL]/idx[pfMi(w.d)];
- return{v:e.v+add,band:Math.min(.25,e.band+.05),ev:"rough",src:"cost",asis:e.v,last,wl,noCost:W.some(w=>!w.c)};}
+ const wl=W[W.length-1],yrs=Math.max(0,(MS.ad[TL]-wl.d)/365.25),m=mv?mvNow(h.loc,unit,mv):null,base=e?e.v:m?m.v:null;
+ if(!(base>0))return null;
+ // With costs (Dan, 3 Dec: the model can't see what's been built, e.g. villas on a house lot): a new build or development adds
+ // its full cost, a renovation about half (PF_RENO), each moved with the market from when it finished, in full for 10 years and
+ // fading to none at 25 (by then the building has aged, and the model values the home that's there). A general guess.
+ const{idx}=pfIndex(h,pfMi(W[0].d));let add=0;for(const w of W)add+=w.c*pfWkShare(w)*idx[TL]/idx[pfMi(w.d)]*pfWkFade((MS.ad[TL]-w.d)/365.25);
+ const pv=m&&!unit&&W.some(w=>!w.c)?m.v*(1+pfPremAt(yrs)):0;   // works with no cost given: the model's rebuilt value, as before
+ if(add>0&&base+add>=pv)return{v:base+add,band:.18,ev:"rough",src:"cost",asis:base,last,wl,noCost:W.some(w=>!w.c)};
+ if(pv)return{v:Math.max(base,pv),band:.15,ev:"fair",src:"works",prem:pfPremAt(yrs),asis:m.v,last,wl};
+ return{v:base,band:Math.min(.25,(e?e.band:.15)+.05),ev:"rough",src:"cost",asis:base,last,wl,noCost:W.some(w=>!w.c)};}
 // The line: from your purchase (or, price unknown, what the home was likely worth then: today's as-is estimate moved back with
 // the market) through each later recorded sale to today's estimate (or your own value). Between two prices it follows the
 // market's ups and downs, bent evenly so it meets both; works costs are added when they finish; renovations or a rebuild
@@ -6393,7 +6401,7 @@ function pfCalc(h){if(!MS)return null;const bd=pfDay(h.buy.d);if(bd==null||!(h.b
  pins=pins.filter((x,k)=>!(pins[k+1]&&pins[k+1].i===x.i));
  const v=new Array(TL+1).fill(null);
  for(let k=0;k<pins.length;k++){const a=pins[k],b=pins[k+1],end=b?b.i:TL;
-  const base=i=>{let x=a.p*idx[i]/idx[a.i];for(const w of W)if(w.i>a.i&&w.i<=i)x+=w.c*idx[i]/idx[w.i];return x;};
+  const base=i=>{let x=a.p*idx[i]/idx[a.i];for(const w of W)if(w.i>a.i&&w.i<=i)x+=w.c*pfWkShare(w)*idx[i]/idx[w.i];return x;};
   const wIn=b?W.filter(w=>w.i>a.i&&w.i<=b.i):[],wl=wIn[wIn.length-1];
   for(let i=a.i;i<=end;i++){if(!b){v[i]=base(i);continue;}
    if(wl)v[i]=i<wl.i?base(i):b.p*idx[i]/idx[b.i];
@@ -6525,7 +6533,7 @@ function pfValTab(h,s){if(!s)return`<p class="pf-empty2">Add when you bought it 
     model:"Plotted's estimate for this home, the same as on the map: Plotted's price model (land value, land size, building, zoning and location), as its last sale is too old to help.",
     sale:"Plotted's estimate for this home: its last sale moved with the market.",
     works:`Plotted's price model for this home${E.prem>.005?`, plus about ${pct(E.prem,0)} for your ${(E.wl.t==="rebuilt"?"rebuild":"renovation")} in ${Math.round(E.wl.y)}: new and fully renovated homes typically sell above the model's value for the location, less so as they age`:`. Your ${(E.wl.t==="rebuilt"?"rebuild":"renovation")} in ${Math.round(E.wl.y)} is old enough that the model's value for the home that's there now covers it`}.`,
-    cost:`This home's last price moved with the market, plus what your works cost${E.noCost?" (add a cost to each one under Details to include it)":""}.`}[E.src])+" "+start;
+    cost:`This home's value before the works (${dollars(E.asis)} today), plus ${E.wl&&s.W.every(w=>w.t!=="reno")?"what the works cost":s.W.every(w=>w.t==="reno")?"about half of what the renovations cost":"the full cost of new builds and about half of renovations"}, moved with the market since they finished${s.W.some(w=>(MS.ad[TL]-w.d)/365.25>10)?" (works over 10 years old count for less each year, and nothing after 25, as the building ages)":""}. A rough guess: ${E.noCost?"add a cost to each item under Details to include it, or ":""}set your own value if you know better.`}[E.src])+" "+start;
  return`<div class="seg pf-vm" role="group" aria-label="Value from"><button data-vmode="est" aria-pressed="${!own}">Plotted estimate</button><button data-vmode="own" aria-pressed="${h.vmode==="own"}">My own value</button></div>
  ${h.vmode==="own"?`<div class="pf-row">${pfF("Your value","val.p",h.val&&h.val.p,{money:1,ph:"e.g. a bank or agent figure"})}${pfDateF("As at","val.d",h.val&&h.val.d||pfToday())}</div>`:""}
  <div class="pf-est"><span class="l">${own?"Your value, moved to today":"Estimated value today"}</span><b class="num">${money(s.now)}</b><span class="s">Likely ${money(s.lo)} to ${money(s.hi)} · ${pfEvL(s)}</span>
@@ -6533,8 +6541,9 @@ function pfValTab(h,s){if(!s)return`<p class="pf-empty2">Add when you bought it 
  <div class="pf-mini" id="pfMini"></div>
  ${s.anchors.filter(a=>a.k.startsWith("sale")).length?`<h4 class="pf-t4">Recorded sales of this home</h4><div class="pf-anc">${s.anchors.filter(a=>a.k.startsWith("sale")).reverse().map(x=>`<div class="pf-ar2"><span><b>${x.t.replace("Recorded sale","Sold")}</b><small>${dday(x.d)}</small></span><b class="num">${dollars(x.p)}</b></div>`).join("")}</div>`:""}`;}
 // Renovations and changes: a list, each a type, the year it finished and roughly what it cost
-const pfWkRow=(w,k)=>`<div class="pf-wk"><div class="pf-row"><div class="pf-f w"><span>What was done</span><div class="seg">${[["reno","Renovated"],["rebuilt","Rebuilt"]].map(([t,l])=>`<button data-wkt="${k}:${t}" aria-pressed="${w.t===t}">${l}</button>`).join("")}</div></div></div>
+const pfWkRow=(w,k)=>`<div class="pf-wk"><div class="pf-row"><div class="pf-f w"><span>What was done</span><div class="seg">${[["reno","Renovation"],["rebuilt","New build or development"]].map(([t,l])=>`<button data-wkt="${k}:${t}" aria-pressed="${w.t===t}">${l}</button>`).join("")}</div></div></div>
  <div class="pf-row">${pfF("Year finished","wk."+k+".y",w.y,{int:1,ph:String(new Date().getFullYear()-2)})}${pfF("Roughly what it cost","wk."+k+".c",w.c,{money:1,ph:"Not sure? Leave it blank"})}</div>
+ <p class="pf-sm">${w.t==="reno"?"A renovation adds about half its cost to the value.":"A new build, rebuild or development adds its full cost to the value."}</p>
  <p class="pf-sm"><button class="pf-lk neg" data-wkdel="${k}">Remove</button></p></div>`;
 const pfWorksF=h=>`${(h.wk||[]).map(pfWkRow).join("")}<p class="pf-sm"><button class="pf-lk" data-pf="wkadd">+ Add a renovation or rebuild</button></p>`;
 const pfLoanX=L=>!(L.bal>0);
@@ -6574,7 +6583,7 @@ function pfMini(h,s){const box=$("pfMini");if(!box)return;const W=Math.max(280,b
  const yl=W-r-70;
  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><path d="${d}" fill="none" style="stroke:var(--pf${h.c+1})" stroke-width="2"/>
  ${dots.map(z=>`<circle cx="${x(pfMi(z[0]))}" cy="${y(z[2])}" r="4.5" class="pf-dot"><title>Sold ${dollars(z[2])}, ${dday(z[0])}</title></circle>`).join("")}
- ${s.W.filter(w=>w.i>=i0).map(w=>`<line x1="${x(w.i)}" x2="${x(w.i)}" y1="${t}" y2="${H-b}" class="pf-wl"/><text x="${x(w.i)+4}" y="${t+9}" class="pf-ax">${w.t==="rebuilt"?"Rebuilt":"Renovated"}</text>`).join("")}
+ ${s.W.filter(w=>w.i>=i0).map(w=>`<line x1="${x(w.i)}" x2="${x(w.i)}" y1="${t}" y2="${H-b}" class="pf-wl"/><text x="${x(w.i)+4}" y="${t+9}" class="pf-ax">${w.t==="rebuilt"?"Built":"Renovated"}</text>`).join("")}
  ${s.pins.filter(z=>z.own).map(z=>`<circle cx="${x(z.i)}" cy="${y(z.p)}" r="4.5" class="pf-dot own"><title>Your value ${dollars(z.p)}</title></circle>`).join("")}
  <line x1="${yl}" x2="${yl}" y1="${y(s.hi)}" y2="${y(s.lo)}" style="stroke:var(--pf${h.c+1})" stroke-width="6" stroke-linecap="round" opacity=".25"/><circle cx="${yl}" cy="${y(s.now)}" r="4.5" style="fill:var(--pf${h.c+1})" class="pf-end"/>
  <text x="${yl+12}" y="${y(s.now)+4}" class="pf-ax pf-ink">${money(s.now)}</text>${y(s.now)-y(s.hi)>=12?`<text x="${yl+12}" y="${y(s.hi)+4}" class="pf-ax">${money(s.hi)}</text><text x="${yl+12}" y="${y(s.lo)+4}" class="pf-ax">${money(s.lo)}</text>`:""}
@@ -6594,7 +6603,7 @@ function pfModal(){let m=$("pfAdd");const A=PFV.add;if(!A){if(m)m.remove();retur
   ${A.last&&!(h.buy.p===A.last[2]&&pfDay(h.buy.d)===A.last[0])?`<div class="pf-q"><span>Did you buy it in ${dday(A.last[0]).replace(/^\d+ /,"")} for ${dollars(A.last[2])}?</span><button class="pf-btn" data-pf="uselast">Yes, that's it</button></div>`:""}
   ${pfBuyF(h,null)}${nav("next","Next",okBuy)}`
  :st===2?`<p class="pf-sm pf-lead">Have you renovated or rebuilt since you bought it? It's fine to skip this.</p>
-  ${(h.wk||[]).length?pfWorksF(h):`<div class="seg pf-wq">${[["","No"],["reno","Renovated"],["rebuilt","Rebuilt"]].map(([k,l])=>`<button data-wkfirst="${k}" aria-pressed="${!k}">${l}</button>`).join("")}</div>`}${nav("next","Next")}`
+  ${(h.wk||[]).length?pfWorksF(h):`<div class="seg pf-wq">${[["","No"],["reno","Renovation"],["rebuilt","New build or development"]].map(([k,l])=>`<button data-wkfirst="${k}" aria-pressed="${!k}">${l}</button>`).join("")}</div>`}${nav("next","Next")}`
  :`<div class="pf-row"><div class="pf-f w"><span>Is it your home or an investment?</span><div class="seg"><button data-use="home" aria-pressed="${!inv}">Home I live in</button><button data-use="inv" aria-pressed="${inv}">Investment</button></div></div></div>
   <div class="pf-row">${pfF("Loan still owing","loan.bal",h.loan.bal,{money:1,ph:"0",hint:"Leave at 0 if there's no loan"})}</div>
   <div class="pf-loanx"${pfLoanX(h.loan)?" hidden":""}><div class="pf-row">${pfF("Interest rate","loan.rate",h.loan.rate,{suf:"%"})}${pfF("Years left","loan.yrs",h.loan.yrs)}</div></div>
