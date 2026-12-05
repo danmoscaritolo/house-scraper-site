@@ -1,0 +1,1 @@
+(window.SP=window.SP||{})["2010/601_-131"]={"loc":["BAERAMI","DENMAN"],"st":["Baerami Creek Rd","Widden Valley Rd"],"x":[36532,45322],"y":[148211,147376],"p":[30000,560000],"d":[3663,3912],"c":[3663,3861],"u":[0,0],"l":[1,0],"s":[1,0],"n":["1592","1820"],"un":["",""],"a":[14060,767300],"r":[null,1.31],"ra":[null,null],"pp":[null,null],"pd":[null,null],"m":[-1,null]};

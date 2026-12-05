@@ -1,0 +1,1 @@
+(window.SP=window.SP||{})["2004/601_-131"]={"loc":["BAERAMI CREEK"],"st":["Baerami Creek Rd \"taraglen\""],"x":[45436],"y":[148591],"p":[315000],"d":[1571],"c":[1522],"u":[0],"l":[0],"s":[0],"n":["1650"],"un":[""],"a":[400000],"r":[1.0],"ra":[null],"pp":[null],"pd":[null],"m":[null]};
